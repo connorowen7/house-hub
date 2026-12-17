@@ -118,8 +118,14 @@ export default function TvShow() {
       else return;
       e.preventDefault();
     };
+    // A click or tap anywhere (mouse, touch screen, or a TV browser's pointer) moves to the next slide.
+    const onClick = () => go(1);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('click', onClick);
+    };
   });
 
   const clock = clockParts(tz, now);
