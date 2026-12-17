@@ -5,7 +5,7 @@ import type { House, HouseSecret, Tables } from './types';
 import { uid } from './util';
 
 // Bump the version when the sample data changes, so saved demos start fresh.
-export const DEMO_KEY = 'hh.demo.v3';
+export const DEMO_KEY = 'hh.demo.v4';
 export const DEMO_HOUSE_ID = 'demo-house';
 
 export interface DemoState {
@@ -22,6 +22,7 @@ export function makeDemo(): DemoState {
   const connor = { ...base, id: uid(), name: 'Connor', color: '#f97316', avatar_url: null };
   const sam = { ...base, id: uid(), name: 'Sam', color: '#22c55e', avatar_url: null };
   const people = [aaron, connor, sam];
+  const mike = { ...base, id: uid(), name: 'Mike', color: '#a855f7', avatar_url: null };
 
   const monthly = [
     ['Air vent across Aaron\'s room', null], ['Power wash the patio', null], ['Wipe ivory couch', 'Bucket, wet rag, then dry'],
@@ -52,7 +53,7 @@ export function makeDemo(): DemoState {
     },
     secret: { house_id: h, join_code: 'DEMO42', display_token: 'demo', wifi_name: '1728 House', wifi_password: 'chores-before-scores' },
     t: {
-      person: people,
+      person: [...people, mike],
       chore,
       chore_done,
       expense: [
@@ -69,7 +70,7 @@ export function makeDemo(): DemoState {
         'Bake banana bread', 'Buy a living room rug on Marketplace', 'Wine glasses', 'Clean cars in the driveway #noshirts #hotboycarwash',
       ].map((title) => ({ ...base, id: uid(), title, done: false })),
       announcement: [
-        { ...base, id: uid(), text: 'Date with Sammy 12/18', author_id: connor.id, expires_at: null },
+        { ...base, id: uid(), text: 'Date with Sammy 12/18', author_id: mike.id, expires_at: null },
         { ...base, id: uid(), text: 'Plumber coming Thursday morning, please leave the side gate unlocked 🔧', author_id: aaron.id, expires_at: null },
         { ...base, id: uid(), text: 'Bins go out tonight!', author_id: connor.id, expires_at: null, created_at: new Date(Date.now() - 3 * 3600e3).toISOString() },
       ],
