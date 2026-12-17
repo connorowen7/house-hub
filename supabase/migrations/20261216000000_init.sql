@@ -230,13 +230,22 @@ create policy secret_update on public.house_secret for update using (public.is_m
 alter table public.house_member enable row level security;
 create policy member_self on public.house_member for select using (user_id = auth.uid());
 
+alter table public.person enable row level security;
+alter table public.chore enable row level security;
+alter table public.chore_done enable row level security;
+alter table public.expense enable row level security;
+alter table public.event enable row level security;
+alter table public.fun_item enable row level security;
+alter table public.announcement enable row level security;
+alter table public.dinner_pick enable row level security;
+alter table public.dinner_idea enable row level security;
+
 do $$
 declare
   t text;
 begin
   foreach t in array array['person','chore','chore_done','expense','event','fun_item','announcement','dinner_pick','dinner_idea']
   loop
-    execute format('alter table public.%I enable row level security', t);
     execute format('create policy %I on public.%I for select using (public.can_view(house_id))', t || '_select', t);
     execute format('create policy %I on public.%I for insert with check (public.is_member(house_id))', t || '_insert', t);
     execute format('create policy %I on public.%I for update using (public.is_member(house_id)) with check (public.is_member(house_id))', t || '_update', t);
