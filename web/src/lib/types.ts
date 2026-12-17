@@ -1,0 +1,132 @@
+export type Frequency = 'weekly' | 'monthly';
+
+export interface House {
+  id: string;
+  name: string;
+  city: string | null;
+  lat: number | null;
+  lon: number | null;
+  timezone: string | null;
+  temp_unit: 'celsius' | 'fahrenheit';
+  background_url: string | null;
+}
+
+export interface HouseSecret {
+  house_id: string;
+  join_code: string;
+  display_token: string;
+}
+
+export interface Person {
+  id: string;
+  house_id: string;
+  name: string;
+  color: string;
+  avatar_url: string | null;
+  created_at: string;
+}
+
+export interface Chore {
+  id: string;
+  house_id: string;
+  name: string;
+  frequency: Frequency;
+  assignee_id: string | null;
+  notes: string | null;
+  created_at: string;
+}
+
+export interface ChoreDone {
+  id: string;
+  house_id: string;
+  chore_id: string;
+  period_key: string;
+  done_by: string | null;
+  done_at: string;
+}
+
+export interface Expense {
+  id: string;
+  house_id: string;
+  description: string;
+  amount_cents: number;
+  paid_by: string;
+  split_between: string[];
+  date: string;
+  kind: 'expense' | 'settle_up';
+  created_at: string;
+}
+
+export interface HouseEvent {
+  id: string;
+  house_id: string;
+  title: string;
+  date: string; // YYYY-MM-DD
+  kind: 'birthday' | 'event';
+  repeats_yearly: boolean;
+  has_year: boolean;
+  notes: string | null;
+  created_at: string;
+}
+
+export interface FunItem {
+  id: string;
+  house_id: string;
+  title: string;
+  done: boolean;
+  created_at: string;
+}
+
+export interface Announcement {
+  id: string;
+  house_id: string;
+  text: string;
+  author_id: string | null;
+  expires_at: string | null;
+  created_at: string;
+}
+
+export interface DinnerPick {
+  id: string;
+  house_id: string;
+  date: string;
+  meal: string;
+  created_at: string;
+}
+
+export interface DinnerIdea {
+  id: string;
+  house_id: string;
+  name: string;
+  created_at: string;
+}
+
+/** Subset of an Open-Meteo forecast response (temperatures always in °C). */
+export interface WeatherData {
+  current?: { time: string; temperature_2m: number; weather_code: number; is_day?: number };
+  hourly?: { time: string[]; temperature_2m: number[]; weather_code: number[] };
+  daily?: { time: string[]; weather_code: number[]; temperature_2m_max: number[]; temperature_2m_min: number[] };
+}
+
+export interface Tables {
+  person: Person[];
+  chore: Chore[];
+  chore_done: ChoreDone[];
+  expense: Expense[];
+  event: HouseEvent[];
+  fun_item: FunItem[];
+  announcement: Announcement[];
+  dinner_pick: DinnerPick[];
+  dinner_idea: DinnerIdea[];
+}
+
+export type TableName = keyof Tables;
+export type Row<T extends TableName> = Tables[T][number];
+
+export const TABLE_NAMES: TableName[] = [
+  'person', 'chore', 'chore_done', 'expense', 'event', 'fun_item', 'announcement', 'dinner_pick', 'dinner_idea',
+];
+
+export const emptyTables = (): Tables => ({
+  person: [], chore: [], chore_done: [], expense: [], event: [], fun_item: [], announcement: [], dinner_pick: [], dinner_idea: [],
+});

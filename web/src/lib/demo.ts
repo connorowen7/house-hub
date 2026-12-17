@@ -1,0 +1,99 @@
+// Sample data for demo mode (?demo or "Try the demo"): lives in localStorage, no Supabase needed.
+// Open / and /tv?demo in two tabs of the same browser and changes sync between them.
+import { periodKey, todayStr, ymd, localNow } from './dates';
+import type { House, HouseSecret, Tables } from './types';
+import { uid } from './util';
+
+export const DEMO_KEY = 'hh.demo.v1';
+export const DEMO_HOUSE_ID = 'demo-house';
+
+export interface DemoState {
+  house: House;
+  secret: HouseSecret;
+  t: Tables;
+}
+
+export function makeDemo(): DemoState {
+  const h = DEMO_HOUSE_ID;
+  const now = new Date().toISOString();
+  const base = { house_id: h, created_at: now };
+  const aaron = { ...base, id: uid(), name: 'Aaron', color: '#3b82f6', avatar_url: null };
+  const connor = { ...base, id: uid(), name: 'Connor', color: '#f97316', avatar_url: null };
+  const sam = { ...base, id: uid(), name: 'Sam', color: '#22c55e', avatar_url: null };
+  const people = [aaron, connor, sam];
+
+  const monthly = [
+    ['Air vent across Aaron\'s room', null], ['Power wash the patio', null], ['Wipe ivory couch', 'Bucket, wet rag, then dry'],
+    ['Deep clean oven', null], ['Wipe microwave inside and out', null], ['Clean air fryer', 'Remove the parts'],
+    ['Descale dishwasher', 'Use a descaler product'], ['Organize and wipe cupboards', null],
+  ];
+  const weekly = [['Wipe fridge', null], ['Vacuum and hot mop house', null], ['Aaron and Connor\'s bathroom', null], ['Organize pantry, check expiry dates', null]];
+  const chore = [
+    ...weekly.map(([name, notes], i) => ({ ...base, id: uid(), name: name!, notes, frequency: 'weekly' as const, assignee_id: people[i % 3].id })),
+    ...monthly.map(([name, notes], i) => ({ ...base, id: uid(), name: name!, notes, frequency: 'monthly' as const, assignee_id: people[i % 3].id })),
+  ];
+  const tz = 'Australia/Brisbane';
+  const chore_done = [chore[0], chore[2], chore[4], chore[6]].map((c) => ({
+    id: uid(), house_id: h, chore_id: c.id, period_key: periodKey(c.frequency, tz), done_by: c.assignee_id, done_at: now,
+  }));
+
+  const n = localNow(tz);
+  const inDays = (d: number) => {
+    const dt = new Date(Date.UTC(n.y, n.m - 1, n.d + d));
+    return ymd(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  };
+  const bday = inDays(4);
+
+  return {
+    house: {
+      id: h, name: '1728 House (demo)', city: 'Brisbane', lat: -27.4679, lon: 153.0281, timezone: 'Australia/Brisbane',
+      temp_unit: 'celsius', background_url: null,
+    },
+    secret: { house_id: h, join_code: 'DEMO42', display_token: 'demo' },
+    t: {
+      person: people,
+      chore,
+      chore_done,
+      expense: [
+        { ...base, id: uid(), description: 'Groceries', amount_cents: 9000, paid_by: connor.id, split_between: people.map((p) => p.id), date: todayStr(tz), kind: 'expense' },
+        { ...base, id: uid(), description: 'Internet', amount_cents: 7500, paid_by: aaron.id, split_between: people.map((p) => p.id), date: inDays(-3), kind: 'expense' },
+        { ...base, id: uid(), description: 'Dishwasher tablets', amount_cents: 1499, paid_by: sam.id, split_between: [sam.id, connor.id], date: inDays(-6), kind: 'expense' },
+      ],
+      event: [
+        { ...base, id: uid(), title: 'Sam', date: '1999' + bday.slice(4), kind: 'birthday', repeats_yearly: true, has_year: true, notes: null },
+        { ...base, id: uid(), title: 'House BBQ', date: inDays(9), kind: 'event', repeats_yearly: false, has_year: true, notes: null },
+        { ...base, id: uid(), title: 'Rent due', date: inDays(1), kind: 'event', repeats_yearly: false, has_year: true, notes: null },
+      ],
+      fun_item: [
+        'Bake banana bread', 'Buy a living room rug on Marketplace', 'Wine glasses', 'Clean cars in the driveway #noshirts #hotboycarwash',
+      ].map((title) => ({ ...base, id: uid(), title, done: false })),
+      announcement: [
+        { ...base, id: uid(), text: 'Plumber coming Thursday morning, please leave the side gate unlocked 🔧', author_id: aaron.id, expires_at: null },
+        { ...base, id: uid(), text: 'Bins go out tonight!', author_id: connor.id, expires_at: null, created_at: new Date(Date.now() - 3 * 3600e3).toISOString() },
+      ],
+      dinner_pick: [{ ...base, id: uid(), date: todayStr(tz), meal: 'Tacos' }],
+      dinner_idea: ['Tacos', 'Stir-fry', 'Homemade pizza', 'Chili', 'Chicken curry', 'Burrito bowls', 'Pasta bake', 'Fajitas', 'Ramen night', 'Breakfast for dinner']
+        .map((name) => ({ ...base, id: uid(), name })),
+    },
+  };
+}
+
+export function loadDemo(): DemoState {
+  try {
+    const raw = localStorage.getItem(DEMO_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {
+    /* fall through */
+  }
+  const d = makeDemo();
+  saveDemo(d);
+  return d;
+}
+
+export function saveDemo(d: DemoState) {
+  try {
+    localStorage.setItem(DEMO_KEY, JSON.stringify(d));
+  } catch {
+    /* storage full or blocked: demo just won't persist */
+  }
+}

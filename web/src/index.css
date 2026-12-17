@@ -1,0 +1,140 @@
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/600.css';
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/nunito/800.css';
+@import '@fontsource/fredoka/500.css';
+@import '@fontsource/fredoka/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: Nunito, system-ui, sans-serif;
+}
+
+/* Visible focus for keyboards and the TV remote. */
+:focus-visible {
+  outline: 3px solid #f97316;
+  outline-offset: 2px;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@keyframes hh-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hh-rise {
+  from { opacity: 0; -webkit-transform: translateY(12px); transform: translateY(12px); }
+  to { opacity: 1; -webkit-transform: none; transform: none; }
+}
+
+.anim-fade {
+  -webkit-animation: hh-fade-in 0.9s ease both;
+  animation: hh-fade-in 0.9s ease both;
+}
+
+.anim-rise {
+  -webkit-animation: hh-rise 0.25s ease-out both;
+  animation: hh-rise 0.25s ease-out both;
+}
+
+/* ---------------------------------------------------------------- TV */
+/* A fixed 1920x1080 stage, scaled to the screen, so every TV looks the same. */
+.tv-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  background: #0b1020;
+  cursor: none;
+}
+
+.tv-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  -webkit-transform-origin: 0 0;
+  transform-origin: 0 0;
+  color: #fff;
+  font-family: Nunito, system-ui, sans-serif;
+  font-size: 40px;
+  line-height: 1.25;
+}
+
+.tv-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.tv-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 12, 28, 0.72);
+}
+
+.tv-gradient {
+  background: #1e1b4b;
+  background: -webkit-linear-gradient(315deg, #1e1b4b 0%, #312e81 40%, #9a3412 100%);
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #9a3412 100%);
+}
+
+.tv-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 36px;
+}
+
+.tv-title {
+  font-family: Fredoka, Nunito, sans-serif;
+  font-weight: 600;
+  font-size: 84px;
+  line-height: 1.05;
+}
+
+.tv-drift {
+  -webkit-transition: -webkit-transform 20s ease-in-out;
+  transition: transform 20s ease-in-out;
+}
+
+.tv-bar {
+  height: 22px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.tv-bar > div {
+  height: 100%;
+  border-radius: 11px;
+  -webkit-transition: width 0.8s ease;
+  transition: width 0.8s ease;
+}
+
+.tv-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

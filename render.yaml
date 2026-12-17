@@ -1,0 +1,43 @@
+# Render blueprint: two services from this monorepo.
+services:
+  # Phone app + TV view: a free static site.
+  - type: web
+    name: house-hub-web
+    runtime: static
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      # Send every path (e.g. /tv) to the single-page app so refreshes work.
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+
+  # Helper: keep-awake + weather cache. Runs on a paid (always-on) instance.
+  - type: web
+    name: house-hub-helper
+    runtime: node
+    plan: starter
+    rootDir: helper
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: KEEPALIVE_PROJECTS
+        sync: false
