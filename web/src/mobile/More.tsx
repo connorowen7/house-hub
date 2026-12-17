@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { timeAgo, todayStr } from '../lib/dates';
+import { DEMO_KEY } from '../lib/demo';
 import { useHouse } from '../lib/store';
 import { errorMessage, supabase } from '../lib/supabase';
 import type { Person } from '../lib/types';
@@ -13,6 +14,7 @@ export default function More() {
       <PageTitle>More</PageTitle>
       <Dinner />
       <Announcements />
+      <Wifi />
       <Housemates />
       <HouseSettings />
       <TvAndAccess />
@@ -345,6 +347,85 @@ function HouseSettings() {
   );
 }
 
+// ------------------------------------------------------------------ Wi-Fi (members only: never shown on the TV)
+
+function Wifi() {
+  const { secret, updateSecret } = useHouse();
+  const toast = useToast();
+  const [show, setShow] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [name, setName] = useState('');
+  const [password, setPassword] = useState('');
+  if (!secret) return null;
+  const hasWifi = !!(secret.wifi_name || secret.wifi_password);
+
+  const copy = async (text: string, what: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(`${what} copied`);
+    } catch {
+      prompt(`Copy the ${what.toLowerCase()}:`, text);
+    }
+  };
+  const startEdit = () => {
+    setName(secret.wifi_name || '');
+    setPassword(secret.wifi_password || '');
+    setEditing(true);
+  };
+  const save = async () => {
+    try {
+      await updateSecret({ wifi_name: name.trim() || null, wifi_password: password || null });
+      setEditing(false);
+      toast('Wi-Fi saved');
+    } catch (e) {
+      toast(errorMessage(e), { error: true });
+    }
+  };
+
+  return (
+    <Card title="📶 Wi-Fi">
+      {!hasWifi ? (
+        <Empty>No Wi-Fi saved yet. Add it so housemates can find it here.</Empty>
+      ) : (
+        <div className="space-y-3">
+          {secret.wifi_name && (
+            <div>
+              <p className="text-sm font-bold text-slate-500">Network</p>
+              <div className="flex items-center gap-2">
+                <span className="min-w-0 flex-1 truncate text-lg font-bold">{secret.wifi_name}</span>
+                <Button variant="soft" onClick={() => copy(secret.wifi_name!, 'Network name')}>Copy</Button>
+              </div>
+            </div>
+          )}
+          {secret.wifi_password && (
+            <div>
+              <p className="text-sm font-bold text-slate-500">Password</p>
+              <div className="flex items-center gap-2">
+                <span className={`min-w-0 flex-1 font-mono text-lg ${show ? 'break-all' : 'truncate'}`}>{show ? secret.wifi_password : '•'.repeat(10)}</span>
+                <Button variant="ghost" onClick={() => setShow((v) => !v)}>{show ? 'Hide' : 'Show'}</Button>
+                <Button variant="soft" onClick={() => copy(secret.wifi_password!, 'Password')}>Copy</Button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+      <Button variant="ghost" className="mt-2 w-full text-sm" onClick={startEdit}>{hasWifi ? 'Edit Wi-Fi' : 'Add Wi-Fi'}</Button>
+      <p className="mt-1 text-xs text-slate-500">Only housemates who joined with the house code can see this. It never shows on the TV.</p>
+      <Sheet open={editing} onClose={() => setEditing(false)} title="Wi-Fi">
+        <div className="space-y-3">
+          <Field label="Network name">
+            <Input value={name} onChange={(e) => setName(e.target.value)} autoCapitalize="off" autoCorrect="off" />
+          </Field>
+          <Field label="Password">
+            <Input value={password} onChange={(e) => setPassword(e.target.value)} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+          </Field>
+          <Button className="w-full" onClick={save}>Save</Button>
+        </div>
+      </Sheet>
+    </Card>
+  );
+}
+
 // ------------------------------------------------------------------ TV link + join code
 
 function TvAndAccess() {
@@ -401,7 +482,7 @@ function Appearance() {
       <Segmented value={theme} onChange={change} options={[{ value: 'system', label: 'Auto' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
       {mode === 'demo' && (
         <div className="mt-4 flex gap-2">
-          <Button variant="soft" className="flex-1 text-sm" onClick={() => { localStorage.removeItem('hh.demo.v1'); location.reload(); }}>Reset demo data</Button>
+          <Button variant="soft" className="flex-1 text-sm" onClick={() => { localStorage.removeItem(DEMO_KEY); location.reload(); }}>Reset demo data</Button>
           <Button variant="soft" className="flex-1 text-sm" onClick={leaveHouse}>Exit demo</Button>
         </div>
       )}

@@ -4,7 +4,8 @@ import { periodKey, todayStr, ymd, localNow } from './dates';
 import type { House, HouseSecret, Tables } from './types';
 import { uid } from './util';
 
-export const DEMO_KEY = 'hh.demo.v1';
+// Bump the version when the sample data changes, so saved demos start fresh.
+export const DEMO_KEY = 'hh.demo.v2';
 export const DEMO_HOUSE_ID = 'demo-house';
 
 export interface DemoState {
@@ -32,7 +33,7 @@ export function makeDemo(): DemoState {
     ...weekly.map(([name, notes], i) => ({ ...base, id: uid(), name: name!, notes, frequency: 'weekly' as const, assignee_id: people[i % 3].id })),
     ...monthly.map(([name, notes], i) => ({ ...base, id: uid(), name: name!, notes, frequency: 'monthly' as const, assignee_id: people[i % 3].id })),
   ];
-  const tz = 'Australia/Brisbane';
+  const tz = 'America/New_York';
   const chore_done = [chore[0], chore[2], chore[4], chore[6]].map((c) => ({
     id: uid(), house_id: h, chore_id: c.id, period_key: periodKey(c.frequency, tz), done_by: c.assignee_id, done_at: now,
   }));
@@ -46,10 +47,10 @@ export function makeDemo(): DemoState {
 
   return {
     house: {
-      id: h, name: '1728 House (demo)', city: 'Brisbane', lat: -27.4679, lon: 153.0281, timezone: 'Australia/Brisbane',
-      temp_unit: 'celsius', background_url: null,
+      id: h, name: '1728 House (demo)', city: 'Fort Lauderdale', lat: 26.1224, lon: -80.1373, timezone: 'America/New_York',
+      temp_unit: 'fahrenheit', background_url: null,
     },
-    secret: { house_id: h, join_code: 'DEMO42', display_token: 'demo' },
+    secret: { house_id: h, join_code: 'DEMO42', display_token: 'demo', wifi_name: '1728 House', wifi_password: 'chores-before-scores' },
     t: {
       person: people,
       chore,

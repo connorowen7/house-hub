@@ -26,6 +26,7 @@ export interface HouseStore {
   remove(table: TableName, ids: string[]): Promise<Snapshot>;
   restore(snap: Snapshot): Promise<void>;
   updateHouse(patch: Partial<House>): Promise<void>;
+  updateSecret(patch: Partial<Pick<HouseSecret, 'wifi_name' | 'wifi_password'>>): Promise<void>;
   refresh(): Promise<void>;
 }
 
@@ -305,11 +306,26 @@ export function HouseProvider({ mode, houseId, readOnly = false, onError, childr
     }
   }, [mode, houseId, readOnly]);
 
+  const updateSecret = useCallback(async (patch: Partial<Pick<HouseSecret, 'wifi_name' | 'wifi_password'>>) => {
+    guard();
+    if (mode === 'demo') {
+      commitDemo((d) => ({ ...d, secret: { ...d.secret, ...patch } }));
+      return;
+    }
+    setSecret((s) => (s ? { ...s, ...patch } : s));
+    try {
+      await track('house_secret', () => supabase!.from('house_secret').update(patch).eq('house_id', houseId));
+    } catch (e) {
+      report(e);
+      throw e;
+    }
+  }, [mode, houseId, readOnly]);
+
   const value = useMemo<HouseStore>(() => ({
     mode, readOnly, status, error, house, secret, t, weatherCache,
     tz: house?.timezone || browserTimeZone(),
-    insert, update, remove, restore, updateHouse, refresh: loadAll,
-  }), [mode, readOnly, status, error, house, secret, t, weatherCache, insert, update, remove, restore, updateHouse, loadAll]);
+    insert, update, remove, restore, updateHouse, updateSecret, refresh: loadAll,
+  }), [mode, readOnly, status, error, house, secret, t, weatherCache, insert, update, remove, restore, updateHouse, updateSecret, loadAll]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

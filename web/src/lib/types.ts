@@ -15,6 +15,8 @@ export interface HouseSecret {
   house_id: string;
   join_code: string;
   display_token: string;
+  wifi_name?: string | null;
+  wifi_password?: string | null;
 }
 
 export interface Person {
