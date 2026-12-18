@@ -135,6 +135,7 @@ The bar along the bottom of the TV shows National Weather Service alerts, local 
 
 - **Headlines:** run `supabase/migrations/20261218000000_ticker.sql` in the Supabase SQL editor. The database then fetches Google News for the house's city every 30 minutes (personal, non-commercial use only). Until it's run, the ticker just leaves headlines out.
 - **Scores:** teams are listed in `web/src/lib/scores.ts` and come from TheSportsDB's free API. It covers the regular season; basketball and postseason games show only when played at home.
+- **Market prices:** the list is in `web/src/tv/Markets.tsx`, shown through TradingView's free widget (stocks can be delayed). Its logo and credit must stay visible.
 - **Hand-entered lines** (such as Stranahan results): the `notes` column of `ticker_cache`.
 
 ## Repeating expenses

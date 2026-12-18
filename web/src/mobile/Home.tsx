@@ -47,7 +47,7 @@ export default function Home({ go }: { go: (tab: Tab) => void }) {
 
       {latest && (
         <div className="rounded-3xl p-4" style={{ background: alpha(t.person.find((p) => p.id === latest.author_id)?.color || '#f97316', 0.15) }}>
-          <p className="text-xs font-bold uppercase tracking-wide text-slate-500">📣 {name(latest.author_id || '')} · {timeAgo(latest.created_at)}</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-500">📣 {latest.author_id ? name(latest.author_id) : 'The House'} · {timeAgo(latest.created_at)}</p>
           <p className="mt-1 font-semibold">{latest.text}</p>
         </div>
       )}

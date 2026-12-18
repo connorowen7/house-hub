@@ -117,6 +117,7 @@ function Announcements() {
   const toast = useToast();
   const [text, setText] = useState('');
   const [expiry, setExpiry] = useState('24');
+  const [asHouse, setAsHouse] = useState(false);
   const active = t.announcement
     .filter((a) => !a.expires_at || new Date(a.expires_at) > new Date())
     .sort((a, b) => b.created_at.localeCompare(a.created_at));
@@ -125,7 +126,7 @@ function Announcements() {
   const post = async () => {
     await insert('announcement', {
       text: text.trim(),
-      author_id: me.id,
+      author_id: asHouse ? null : me.id,
       expires_at: expiry ? new Date(Date.now() + parseInt(expiry, 10) * 3600e3).toISOString() : null,
     });
     setText('');
@@ -143,7 +144,11 @@ function Announcements() {
           className="w-full rounded-2xl border border-slate-300 bg-white p-3 text-base focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200 dark:border-slate-600 dark:bg-slate-900"
           aria-label="Announcement"
         />
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Select value={asHouse ? 'house' : 'me'} onChange={(e) => setAsHouse(e.target.value === 'house')} aria-label="Post as" className="!w-full">
+            <option value="me">From {me.name}</option>
+            <option value="house">🏠 From The House</option>
+          </Select>
           <Select value={expiry} onChange={(e) => setExpiry(e.target.value)} aria-label="Show for" className="flex-1">
             {EXPIRY.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </Select>
@@ -154,10 +159,10 @@ function Announcements() {
         <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-700">
           {active.map((a) => (
             <li key={a.id} className="flex items-start gap-3 py-2">
-              <PersonDot person={person(a.author_id)} size={28} />
+              {a.author_id ? <PersonDot person={person(a.author_id)} size={28} /> : <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center text-xl" aria-hidden>🏠</span>}
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{a.text}</p>
-                <p className="text-xs text-slate-500">{timeAgo(a.created_at)}{a.expires_at ? ` · until ${new Date(a.expires_at).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}</p>
+                <p className="text-xs text-slate-500">{a.author_id ? person(a.author_id)?.name || 'Someone' : 'The House'} · {timeAgo(a.created_at)}{a.expires_at ? ` · until ${new Date(a.expires_at).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}</p>
               </div>
               <IconButton label="Delete announcement" onClick={async () => {
                 const snap = await remove('announcement', [a.id]);

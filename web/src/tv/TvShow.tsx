@@ -302,11 +302,11 @@ function AnnouncementsSlide({ list, now }: { list: { id: string; text: string; a
       {list.map((a) => {
         const p = t.person.find((x) => x.id === a.author_id);
         return (
-          <div key={a.id} className="tv-card" style={{ padding: big ? '40px 50px' : '26px 44px', marginBottom: 28, borderLeft: `16px solid ${p?.color || '#94a3b8'}` }}>
+          <div key={a.id} className="tv-card" style={{ padding: big ? '40px 50px' : '26px 44px', marginBottom: 28, borderLeft: `16px solid ${a.author_id ? p?.color || '#94a3b8' : '#f97316'}` }}>
             <div className="tv-clamp-2" style={{ fontSize: big ? 64 : 48, fontWeight: 800, lineHeight: 1.2 }}>{a.text}</div>
             <div style={{ fontSize: 32, marginTop: 12, opacity: 0.8, display: 'flex', alignItems: 'center' }}>
-              <Dot person={p} size={40} />
-              <span style={{ marginLeft: 14, fontWeight: 700 }}>{p?.name || 'Someone'}</span>
+              {a.author_id ? <Dot person={p} size={40} /> : <span style={{ fontSize: 36 }}>🏠</span>}
+              <span style={{ marginLeft: 14, fontWeight: 700 }}>{a.author_id ? p?.name || 'Someone' : 'The House'}</span>
               <span style={{ marginLeft: 14 }}>· {timeAgo(a.created_at, now)}</span>
             </div>
           </div>

@@ -1,7 +1,8 @@
-// News-channel ticker along the bottom of the TV: weather alerts, local headlines, scores and house news.
+// News-channel ticker along the bottom of the TV: market prices, weather alerts, local headlines, scores and house news.
 import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useHouse } from '../lib/store';
 import { fetchScores, mergeScores, type Score } from '../lib/scores';
+import { Markets } from './Markets';
 import { fetchAlerts, fetchTickerCache, houseNews, type TickerCache, type TickerItem } from '../lib/ticker';
 
 export const TICKER_HEIGHT = 76;
@@ -78,12 +79,13 @@ const Track = memo(function Track({ json }: { json: string }) {
   const items: TickerItem[] = JSON.parse(json);
   const half = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
+  const [markets, setMarkets] = useState(false); // prices take up room only once they've loaded
   useEffect(() => {
     const measure = () => { if (half.current) setWidth(half.current.offsetWidth); };
     measure();
     const tm = setTimeout(measure, 3000); // again once the fonts have loaded
     return () => clearTimeout(tm);
-  }, [json]);
+  }, [json, markets]);
 
   const duration = `${Math.max(15, Math.round((width || 6000) / SPEED))}s`;
   const row = items.map((it, i) => (
@@ -101,8 +103,8 @@ const Track = memo(function Track({ json }: { json: string }) {
     <div className="tv-ticker">
       <div className="tv-ticker-track" style={{ animationDuration: duration, WebkitAnimationDuration: duration } as CSSProperties}>
         {/* Each half is at least a screen wide, so a short list never leaves a gap. */}
-        <div ref={half} style={{ minWidth: 1920 }}>{row}</div>
-        <div style={{ minWidth: 1920 }} aria-hidden="true">{row}</div>
+        <div ref={half} style={{ minWidth: 1920 }}><Markets ready={markets} onLoad={() => setMarkets(true)} />{row}</div>
+        <div style={{ minWidth: 1920 }} aria-hidden="true"><Markets ready={markets} onLoad={() => setMarkets(true)} />{row}</div>
       </div>
     </div>
   );

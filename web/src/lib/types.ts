@@ -96,7 +96,7 @@ export interface Announcement {
   id: string;
   house_id: string;
   text: string;
-  author_id: string | null;
+  author_id: string | null; // null: from the house itself
   expires_at: string | null;
   created_at: string;
 }
