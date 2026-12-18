@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { pickupReminder, pickupsOn } from './pickup';
+import { makeDemo } from './demo';
+import { pickupReminder, pickupsFor, pickupsOn } from './pickup';
 
 const tz = 'America/New_York';
-const names = (d: string) => pickupsOn(d).map((p) => p.name);
-const at = (iso: string) => pickupReminder(tz, new Date(iso))?.text ?? null;
+const schedule = pickupsFor(null);
+const names = (d: string) => pickupsOn(schedule, d).map((p) => p.name);
+const at = (iso: string) => pickupReminder(schedule, tz, new Date(iso))?.text ?? null;
 
 describe('trash pickup', () => {
   it('knows the schedule', () => {
@@ -26,6 +28,12 @@ describe('trash pickup', () => {
     expect(at('2026-07-31T16:30:00-04:00')).toContain('yard waste'); // summer time, month end
   });
   it('is dated from 4 pm', () => {
-    expect(pickupReminder(tz, new Date('2026-12-19T01:30:00-05:00'))!.created_at).toBe('2026-12-18T21:00:00.000Z');
+    expect(pickupReminder(schedule, tz, new Date('2026-12-19T01:30:00-05:00'))!.created_at).toBe('2026-12-18T21:00:00.000Z');
+  });
+  it("uses the house's own schedule once it has one", () => {
+    const house = { ...makeDemo().house, pickups: [{ name: 'glass', icon: '🍾', days: [1], week: null }] };
+    expect(pickupsOn(pickupsFor(house), '2026-12-21').map((p) => p.name)).toEqual(['glass']);
+    expect(pickupsFor({ ...house, pickups: [] })).toEqual([]);
+    expect(pickupsFor({ ...house, pickups: null })).toBe(schedule);
   });
 });

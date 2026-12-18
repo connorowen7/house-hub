@@ -144,4 +144,4 @@ Tick **Repeat every month** when adding an expense. Run `supabase/migrations/202
 
 ## Trash day
 
-The House announces each pickup on the TV and phones from 4 pm the day before until 7 am. The schedule is in `web/src/lib/pickup.ts`.
+The House announces each pickup on the TV and phones from 4 pm the day before until 7 am. Change the schedule under **More > Trash day** (run `supabase/migrations/20261218020000_pickups.sql` once first; until then the built-in schedule in `web/src/lib/pickup.ts` is used).

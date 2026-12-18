@@ -2,9 +2,8 @@
 import { choreState } from './chores';
 import { eventLabel, relativeDays, todayStr, upcoming } from './dates';
 import { balances, fmtMoney, settle } from './money';
-import { pickupReminder } from './pickup';
 import { supabase } from './supabase';
-import type { Tables } from './types';
+import type { Announcement, Tables } from './types';
 
 export interface TickerItem {
   label: string;
@@ -48,12 +47,11 @@ export async function fetchAlerts(lat: number, lon: number, tz: string): Promise
 }
 
 /** Headlines about the house itself. */
-export function houseNews(t: Tables, tz: string, now: Date): { icon: string; text: string }[] {
+export function houseNews(t: Tables, tz: string, now: Date, pickup: Announcement | null = null): { icon: string; text: string }[] {
   const out: { icon: string; text: string }[] = [];
   const today = todayStr(tz, now);
   const name = (id: string) => (t.person.find((p) => p.id === id) || { name: 'Someone' }).name;
 
-  const pickup = pickupReminder(tz, now);
   if (pickup) out.push({ icon: '🏠', text: pickup.text });
 
   const dinner = t.dinner_pick.find((d) => d.date === today);

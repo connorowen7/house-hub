@@ -3,7 +3,8 @@ import { timeAgo, todayStr } from '../lib/dates';
 import { DEMO_KEY } from '../lib/demo';
 import { useHouse } from '../lib/store';
 import { errorMessage, supabase } from '../lib/supabase';
-import type { Person } from '../lib/types';
+import { pickupsFor } from '../lib/pickup';
+import type { Person, Pickup } from '../lib/types';
 import { geocode, type GeoResult } from '../lib/weather';
 import { applyTheme, ColorPicker, useMe, type Theme } from './MobileApp';
 import { Button, Card, Empty, Field, IconButton, Input, PageTitle, PersonDot, Segmented, Select, Sheet, useToast } from './ui';
@@ -14,6 +15,7 @@ export default function More() {
       <PageTitle>More</PageTitle>
       <Dinner />
       <Announcements />
+      <TrashDay />
       <Wifi />
       <Housemates />
       <HouseSettings />
@@ -172,6 +174,86 @@ function Announcements() {
           ))}
         </ul>
       )}
+    </Card>
+  );
+}
+
+// ------------------------------------------------------------------ trash day
+
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const NTH = ['', '1st', '2nd', '3rd', '4th'];
+const capital = (s: string) => s.slice(0, 1).toUpperCase() + s.slice(1);
+
+function TrashDay() {
+  const { house, updateHouse } = useHouse();
+  const toast = useToast();
+  const [draft, setDraft] = useState<Pickup[] | null>(null);
+  if (!house) return null;
+  const when = (p: Pickup) => {
+    if (!p.days.length) return 'Off';
+    const days = p.days.map((d) => DAYS[d]).join(' and ');
+    return p.week ? `${NTH[p.week]} ${days} of the month` : days;
+  };
+  const change = (i: number, patch: Partial<Pickup>) => setDraft((d) => d && d.map((p, j) => (j === i ? { ...p, ...patch } : p)));
+  const save = async () => {
+    try {
+      await updateHouse({ pickups: draft!.map((p) => ({ ...p, name: p.name.trim() })) });
+      setDraft(null);
+      toast('Trash days saved');
+    } catch (e) {
+      toast(errorMessage(e), { error: true });
+    }
+  };
+
+  return (
+    <Card title="🗑️ Trash day">
+      <ul className="divide-y divide-slate-100 dark:divide-slate-700">
+        {pickupsFor(house).map((p, i) => (
+          <li key={i} className="flex items-center gap-3 py-2">
+            <span className="text-xl" aria-hidden>{p.icon}</span>
+            <span className="flex-1 font-semibold">{capital(p.name)}</span>
+            <span className="text-right text-sm text-slate-500">{when(p)}</span>
+          </li>
+        ))}
+      </ul>
+      <Button variant="ghost" className="mt-2 w-full text-sm" onClick={() => setDraft(pickupsFor(house))}>Edit trash days</Button>
+      <p className="mt-1 text-xs text-slate-500">The House reminds everyone from 4 pm the day before until 7 am.</p>
+      <Sheet open={!!draft} onClose={() => setDraft(null)} title="Trash days">
+        {draft && (
+          <div className="space-y-4">
+            {draft.map((p, i) => (
+              <div key={i} className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-900">
+                <div className="flex items-center gap-2">
+                  <span className="text-xl" aria-hidden>{p.icon}</span>
+                  <Input value={p.name} onChange={(e) => change(i, { name: e.target.value.slice(0, 30) })} placeholder="What's collected" aria-label="What's collected" />
+                  <IconButton label={`Remove ${p.name}`} onClick={() => setDraft(draft.filter((_, j) => j !== i))}>🗑</IconButton>
+                </div>
+                <div className="mt-2 flex gap-1">
+                  {DAYS.map((d, n) => {
+                    const on = p.days.indexOf(n) >= 0;
+                    return (
+                      <button
+                        key={d}
+                        type="button"
+                        aria-label={d}
+                        aria-pressed={on}
+                        onClick={() => change(i, { days: on ? p.days.filter((x) => x !== n) : [...p.days, n].sort() })}
+                        className={`min-h-[44px] min-w-0 flex-1 rounded-xl text-sm font-bold ${on ? 'bg-orange-500 text-white' : 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300'}`}
+                      >{d.slice(0, 2)}</button>
+                    );
+                  })}
+                </div>
+                <Select value={p.week || ''} onChange={(e) => change(i, { week: Number(e.target.value) || null })} aria-label={`How often: ${p.name}`} className="mt-2">
+                  <option value="">Every week</option>
+                  {NTH.slice(1).map((n, w) => <option key={n} value={w + 1}>{n} of the month only</option>)}
+                </Select>
+              </div>
+            ))}
+            <Button variant="soft" className="w-full" onClick={() => setDraft([...draft, { name: '', icon: '🚛', days: [], week: null }])}>+ Add a pickup</Button>
+            <Button className="w-full" disabled={draft.some((p) => !p.name.trim())} onClick={save}>Save</Button>
+          </div>
+        )}
+      </Sheet>
     </Card>
   );
 }

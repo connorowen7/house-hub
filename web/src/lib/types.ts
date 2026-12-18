@@ -9,6 +9,15 @@ export interface House {
   timezone: string | null;
   temp_unit: 'celsius' | 'fahrenheit';
   background_url: string | null;
+  pickups?: Pickup[] | null; // null or missing: the built-in schedule
+}
+
+/** A trash, recycling, etc. collection. */
+export interface Pickup {
+  name: string;
+  icon: string;
+  days: number[]; // 0-6, Sunday first
+  week?: number | null; // 2 = only the 2nd such weekday of the month
 }
 
 export interface HouseSecret {

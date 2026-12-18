@@ -2,6 +2,7 @@
 import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useHouse } from '../lib/store';
 import { fetchScores, mergeScores, type Score } from '../lib/scores';
+import { pickupReminder, pickupsFor } from '../lib/pickup';
 import { Markets } from './Markets';
 import { fetchAlerts, fetchTickerCache, houseNews, type TickerCache, type TickerItem } from '../lib/ticker';
 
@@ -68,7 +69,7 @@ export default function Ticker({ now }: { now: Date }) {
   if (mode === 'demo') items.push({ label: 'SCORES', color: '#15803d', icon: '🐉', text: 'Stranahan Mighty Dragons boys basketball lost to Cardinal Gibbons 69-59 (Dec 15), 1-5 this season' });
   if (cache) cache.notes.forEach((n) => items.push({ label: 'SCORES', color: '#15803d', icon: n.icon, text: n.text }));
   scores.forEach((s) => items.push({ label: 'SCORES', color: '#15803d', icon: s.icon, text: s.text }));
-  houseNews(t, tz, now).forEach((n) => items.push({ label: 'HOUSE NEWS', color: '#c2410c', icon: n.icon, text: n.text }));
+  houseNews(t, tz, now, pickupReminder(pickupsFor(house), tz, now)).forEach((n) => items.push({ label: 'HOUSE NEWS', color: '#c2410c', icon: n.icon, text: n.text }));
 
   if (!items.length) return null;
   return <Track json={JSON.stringify(items)} />;

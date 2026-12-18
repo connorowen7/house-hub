@@ -8,7 +8,7 @@ import { useHouse } from '../lib/store';
 import type { Frequency, Person, WeatherData } from '../lib/types';
 import { alpha, onColor } from '../lib/util';
 import { describe, fetchWeather, nextHours, temp } from '../lib/weather';
-import { pickupReminder } from '../lib/pickup';
+import { pickupReminder, pickupsFor } from '../lib/pickup';
 import Ticker, { TICKER_HEIGHT } from './Ticker';
 import words from '../lib/words.json';
 
@@ -81,7 +81,7 @@ export default function TvShow() {
   const people = t.person;
   const coming = upcoming(t.event, today, 30);
   const birthdays = coming.filter((o) => o.days === 0 && o.event.kind === 'birthday');
-  const pickup = pickupReminder(tz, now);
+  const pickup = pickupReminder(pickupsFor(house), tz, now);
   const posted = t.announcement
     .filter((a) => !a.expires_at || new Date(a.expires_at) > now)
     .sort((a, b) => b.created_at.localeCompare(a.created_at))

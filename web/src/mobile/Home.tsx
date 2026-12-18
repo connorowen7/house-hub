@@ -1,7 +1,7 @@
 import { byName, choreState } from '../lib/chores';
 import { eventLabel, greeting, localNow, relativeDays, timeAgo, todayStr, upcoming } from '../lib/dates';
 import { balances, fmtMoney, settle } from '../lib/money';
-import { pickupReminder } from '../lib/pickup';
+import { pickupReminder, pickupsFor } from '../lib/pickup';
 import { useHouse } from '../lib/store';
 import { alpha, onColor } from '../lib/util';
 import { useMe } from './MobileApp';
@@ -29,7 +29,7 @@ export default function Home({ go }: { go: (tab: Tab) => void }) {
     .filter((a) => !a.expires_at || new Date(a.expires_at) > new Date())
     .sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
 
-  const pickup = pickupReminder(tz);
+  const pickup = pickupReminder(pickupsFor(house), tz);
 
   const toggle = async (choreId: string) => {
     const c = t.chore.find((x) => x.id === choreId)!;
