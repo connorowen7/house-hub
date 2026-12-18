@@ -1,11 +1,11 @@
 // The TV slideshow. Laid out on a fixed 1920x1080 stage (see TvApp), using flexbox + margins
 // rather than newer CSS (flex gap, inset, etc.) so it renders on older smart-TV browsers.
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { byName, choreState, groupByPerson } from '../lib/chores';
+import { choreSections, choreViews, groupByPerson, type ChoreView } from '../lib/chores';
 import { clockParts, dayOfYear, eventLabel, prettyDate, relativeDays, timeAgo, todayStr, upcoming, type Occurrence } from '../lib/dates';
 import { balances, fmtMoney, settle } from '../lib/money';
 import { useHouse } from '../lib/store';
-import type { Frequency, Person, WeatherData } from '../lib/types';
+import type { Person, WeatherData } from '../lib/types';
 import { alpha, onColor } from '../lib/util';
 import { describe, fetchWeather, nextHours, temp } from '../lib/weather';
 import { pickupReminder, pickupsFor } from '../lib/pickup';
@@ -88,15 +88,15 @@ export default function TvShow() {
     .slice(0, pickup ? 3 : 4);
   const announcements = pickup ? [pickup, ...posted] : posted;
   const fun = t.fun_item.filter((f) => !f.done).sort((a, b) => a.created_at.localeCompare(b.created_at));
-  const weekly = t.chore.filter((c) => c.frequency === 'weekly');
-  const monthly = t.chore.filter((c) => c.frequency === 'monthly');
+  const chores = choreSections(choreViews(t.chore, t.chore_done, people, tz, now), today);
 
   const slides: Slide[] = [];
   if (birthdays.length) slides.push({ key: 'birthday', node: <BirthdaySlide list={birthdays} /> });
   slides.push({ key: 'home', node: <HomeSlide now={now} weather={weather} /> });
   if (announcements.length) slides.push({ key: 'news', title: '📣 Announcements', node: <AnnouncementsSlide list={announcements} now={now} /> });
-  if (weekly.length) slides.push({ key: 'weekly', title: '🧽 Chores this week', node: <ChoresSlide freq="weekly" now={now} /> });
-  if (monthly.length) slides.push({ key: 'monthly', title: '🧽 Chores this month', node: <ChoresSlide freq="monthly" now={now} /> });
+  if (chores.due.length) slides.push({ key: 'chores', title: '🧽 Chores today', node: <ChoresSlide chores={chores.due} /> });
+  if (chores.week.length) slides.push({ key: 'weekly', title: '🧽 Chores this week', node: <ChoresSlide chores={chores.week} /> });
+  if (chores.month.length) slides.push({ key: 'monthly', title: '🧽 Chores this month', node: <ChoresSlide chores={chores.month} /> });
   if (people.length > 1) slides.push({ key: 'money', title: '💸 Money', node: <MoneySlide /> });
   if (coming.length) slides.push({ key: 'dates', title: '📅 Coming up', node: <DatesSlide list={coming} /> });
   if (fun.length) slides.push({ key: 'fun', title: '🎉 Fun together', node: <FunSlide items={fun.map((f) => f.title)} /> });
@@ -321,11 +321,9 @@ function AnnouncementsSlide({ list, now }: { list: { id: string; text: string; a
 
 // ------------------------------------------------------------------ 3 & 4. chores
 
-function ChoresSlide({ freq, now }: { freq: Frequency; now: Date }) {
-  const { t, tz } = useHouse();
-  const state = choreState(t.chore_done, tz, now);
-  const chores = t.chore.filter((c) => c.frequency === freq).sort(byName);
-  const done = chores.filter((c) => state.doneRow(c)).length;
+function ChoresSlide({ chores }: { chores: ChoreView[] }) {
+  const { t } = useHouse();
+  const done = chores.filter((c) => c.doneRow).length;
   const groups = groupByPerson(chores, t.person);
   const maxRows = Math.max(...groups.map((g) => g.chores.length));
   const rowFont = maxRows > 7 ? 34 : 40;
@@ -342,7 +340,7 @@ function ChoresSlide({ freq, now }: { freq: Frequency; now: Date }) {
       <div style={{ display: 'flex' }}>
         {groups.map((g, gi) => {
           const color = g.person?.color || '#94a3b8';
-          const gDone = g.chores.filter((c) => state.doneRow(c)).length;
+          const gDone = g.chores.filter((c) => c.doneRow).length;
           return (
             <div key={g.person?.id || 'anyone'} className="tv-card" style={{ flex: '1 1 0', minWidth: 0, marginLeft: gi ? 30 : 0, padding: '28px 32px', borderTop: `12px solid ${color}` }}>
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 18 }}>
@@ -351,7 +349,7 @@ function ChoresSlide({ freq, now }: { freq: Frequency; now: Date }) {
                 <span style={{ fontSize: 36, fontWeight: 800, opacity: 0.8 }}>{gDone}/{g.chores.length}</span>
               </div>
               {g.chores.slice(0, limit).map((c) => {
-                const isDone = !!state.doneRow(c);
+                const isDone = !!c.doneRow;
                 return (
                   <div key={c.id} style={{ display: 'flex', alignItems: 'center', fontSize: rowFont, padding: '8px 0', opacity: isDone ? 0.6 : 1 }}>
                     <span
@@ -363,7 +361,7 @@ function ChoresSlide({ freq, now }: { freq: Frequency; now: Date }) {
                     >
                       {isDone ? '✓' : ''}
                     </span>
-                    <span style={{ fontWeight: 700, textDecoration: isDone ? 'line-through' : 'none', lineHeight: 1.15 }}>{c.name}</span>
+                    <span style={{ fontWeight: 700, textDecoration: isDone ? 'line-through' : 'none', lineHeight: 1.15 }}>{c.name}{c.status === 'overdue' && <span style={{ color: '#fca5a5', fontSize: rowFont * 0.75, marginLeft: 14, whiteSpace: 'nowrap' }}>overdue</span>}</span>
                   </div>
                 );
               })}

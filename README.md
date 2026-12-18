@@ -100,7 +100,7 @@ On the TV:
 
 **Access.** Each device gets an anonymous Supabase user. `join_house(code)` makes that user a *member* (read and write), and `register_display(token)` makes the TV a *display* (read only). Row-level security checks membership on every table. The join code and display token live in `house_secret`, which only members can read, so having the TV link doesn't reveal the join code.
 
-**Chores reset by themselves.** A chore counts as done when there's a `chore_done` row for its current period: `2026-W51` (ISO week, starting Monday) or `2026-12`. When a new week or month starts, the key changes and the ticks clear. No cron job is needed.
+**Chores reset by themselves.** A chore counts as done when there's a `chore_done` row for its current period: `2026-W51` (ISO week, starting Monday) or `2026-12`. When a new week or month starts, the key changes and the ticks clear. No cron job is needed. A chore can also have a due day, repeat every few weeks or months, and take turns between any housemates; a missed one stays up until it's done or due again (run `supabase/migrations/20261218030000_chore_schedule.sql` once to save those options).
 
 **Money is integer cents.** Each expense is split evenly between `split_between`, and leftover cents go to the first people so the totals always match. Balance = paid − share. "Who owes whom" uses a greedy settle-up, and **Mark paid** records a `settle_up` expense from debtor to creditor.
 

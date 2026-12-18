@@ -6,7 +6,7 @@ import type { House, HouseSecret, Tables } from './types';
 import { uid } from './util';
 
 // Bump the version when the sample data changes, so saved demos start fresh.
-export const DEMO_KEY = 'hh.demo.v8';
+export const DEMO_KEY = 'hh.demo.v9';
 export const DEMO_HOUSE_ID = 'demo-house';
 
 export interface DemoState {
@@ -25,26 +25,31 @@ export function makeDemo(): DemoState {
   const people = [aaron, connor, sam];
   const mike = { ...base, id: uid(), name: 'Mike', color: '#a855f7', avatar_url: null };
 
-  const monthly = [
-    ['Air vent across Aaron\'s room', null], ['Power wash the patio', null], ['Wipe ivory couch', 'Bucket, wet rag, then dry'],
-    ['Deep clean oven', null], ['Wipe microwave inside and out', null], ['Clean air fryer', 'Remove the parts'],
-    ['Descale dishwasher', 'Use a descaler product'], ['Organize and wipe cupboards', null],
-  ];
-  const weekly = [['Wipe fridge', null], ['Vacuum and hot mop house', null], ['Aaron and Connor\'s bathroom', null], ['Organize pantry, check expiry dates', null]];
-  const chore = [
-    ...weekly.map(([name, notes], i) => ({ ...base, id: uid(), name: name!, notes, frequency: 'weekly' as const, assignee_id: people[i % 3].id })),
-    ...monthly.map(([name, notes], i) => ({ ...base, id: uid(), name: name!, notes, frequency: 'monthly' as const, assignee_id: people[i % 3].id })),
-  ];
   const tz = 'America/New_York';
-  const chore_done = [chore[0], chore[2], chore[4], chore[6]].map((c) => ({
-    id: uid(), house_id: h, chore_id: c.id, period_key: periodKey(c.frequency, tz), done_by: c.assignee_id, done_at: now,
-  }));
-
   const n = localNow(tz);
   const inDays = (d: number) => {
     const dt = new Date(Date.UTC(n.y, n.m - 1, n.d + d));
     return ymd(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
   };
+  // Due days are relative to today, so the demo always has something to show.
+  const weekday = (date: string) => new Date(`${date}T12:00:00Z`).getUTCDay();
+  const weekly = (name: string, turns: string[], due: string) => ({
+    ...base, id: uid(), name, notes: null, frequency: 'weekly' as const, assignee_id: null, turns, due_day: weekday(due), due_week: null, every: 1, starts_on: todayStr(tz),
+  });
+  const monthly = (name: string, who: string, notes: string | null = null) => ({ ...base, id: uid(), name, notes, frequency: 'monthly' as const, assignee_id: who });
+  const chore = [
+    weekly('Kitchen and fridge', [connor.id, sam.id, aaron.id], inDays(0)),
+    weekly('Vacuum and hot mop house', [aaron.id, connor.id, sam.id], inDays(0)),
+    weekly('Bathroom: shower and floor', [connor.id, aaron.id], inDays(0)),
+    weekly('Bathroom: sink and toilet', [aaron.id, connor.id], inDays(0)),
+    weekly('Take out the bins', [sam.id, aaron.id, connor.id], inDays(1)),
+    monthly('Descale dishwasher', connor.id, 'Use a descaler product'),
+    monthly('Wipe ivory couch', sam.id, 'Bucket, wet rag, then dry'),
+    monthly('Power wash the patio', aaron.id),
+  ];
+  const chore_done = [chore[3], chore[6]].map((c) => ({
+    id: uid(), house_id: h, chore_id: c.id, period_key: periodKey(c.frequency, tz), done_by: c === chore[3] ? aaron.id : sam.id, done_at: now,
+  }));
   const bday = inDays(4);
 
   return {

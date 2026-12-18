@@ -40,7 +40,7 @@ describe('house news', () => {
     const d = makeDemo();
     const text = houseNews(d.t, 'America/New_York', new Date()).map((n) => n.text).join('\n');
     expect(text).toContain("Tonight's dinner: Tacos");
-    expect(text).toMatch(/left this week/);
+    expect(text).toMatch(/Connor is up today: Bathroom: shower and floor, Kitchen and fridge/);
     expect(text).toMatch(/Sam still owes/);
     expect(text).toMatch(/Sam's birthday: in 4 days/);
   });

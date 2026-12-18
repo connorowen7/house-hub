@@ -1,5 +1,5 @@
-import { byName, choreState } from '../lib/chores';
-import { eventLabel, greeting, localNow, relativeDays, timeAgo, todayStr, upcoming } from '../lib/dates';
+import { choreSections, choreViews, type ChoreView } from '../lib/chores';
+import { eventLabel, greeting, localNow, prettyDate, relativeDays, timeAgo, todayStr, upcoming } from '../lib/dates';
 import { balances, fmtMoney, settle } from '../lib/money';
 import { pickupReminder, pickupsFor } from '../lib/pickup';
 import { useHouse } from '../lib/store';
@@ -10,14 +10,16 @@ import { Card, Empty, PersonDot } from './ui';
 type Tab = 'home' | 'chores' | 'money' | 'dates' | 'fun' | 'more';
 
 export default function Home({ go }: { go: (tab: Tab) => void }) {
-  const { t, tz, house, insert, remove } = useHouse();
+  const { t, tz, house, insert } = useHouse();
   const { me } = useMe();
   const now = localNow(tz);
   const today = todayStr(tz);
 
-  const state = choreState(t.chore_done, tz);
-  const mine = t.chore.filter((c) => c.assignee_id === me.id).sort((a, b) => (a.frequency === b.frequency ? byName(a, b) : a.frequency === 'weekly' ? -1 : 1));
-  const minePending = mine.filter((c) => !state.doneRow(c));
+  const mine = choreViews(t.chore, t.chore_done, t.person, tz).filter((v) => v.assigneeId === me.id);
+  const sections = choreSections(mine, today);
+  const minePending = [...sections.due, ...sections.week, ...sections.month].filter((v) => !v.doneRow);
+  const next = sections.upcoming.find((v) => !v.doneRow);
+  const tag = (v: ChoreView) => (v.status === 'overdue' ? 'overdue' : v.status === 'today' ? 'today' : v.chore.frequency === 'weekly' ? 'this week' : 'this month');
 
   const bal = balances(t.expense, t.person.map((p) => p.id));
   const debts = settle(bal).filter((d) => d.from === me.id || d.to === me.id);
@@ -31,12 +33,7 @@ export default function Home({ go }: { go: (tab: Tab) => void }) {
 
   const pickup = pickupReminder(pickupsFor(house), tz);
 
-  const toggle = async (choreId: string) => {
-    const c = t.chore.find((x) => x.id === choreId)!;
-    const row = state.doneRow(c);
-    if (row) await remove('chore_done', [row.id]);
-    else await insert('chore_done', { chore_id: c.id, period_key: state.keys[c.frequency], done_by: me.id, done_at: new Date().toISOString() });
-  };
+  const tick = (v: ChoreView) => insert('chore_done', { chore_id: v.id, period_key: v.key, done_by: me.id, done_at: new Date().toISOString() });
 
   return (
     <div className="space-y-4">
@@ -66,15 +63,15 @@ export default function Home({ go }: { go: (tab: Tab) => void }) {
         {mine.length === 0 ? (
           <Empty>Nothing assigned to you.</Empty>
         ) : minePending.length === 0 ? (
-          <Empty>All done. Legend. 🏆</Empty>
+          <Empty>{next ? `Nothing to do today 🎉 Next: ${next.name}, ${prettyDate(next.due!)}.` : 'All done. Legend. 🏆'}</Empty>
         ) : (
           <ul className="space-y-1">
             {minePending.map((c) => (
               <li key={c.id}>
-                <button type="button" onClick={() => toggle(c.id)} className="flex min-h-[48px] w-full items-center gap-3 rounded-2xl px-2 text-left hover:bg-slate-50 dark:hover:bg-slate-700">
+                <button type="button" onClick={() => tick(c)} className="flex min-h-[48px] w-full items-center gap-3 rounded-2xl px-2 text-left hover:bg-slate-50 dark:hover:bg-slate-700">
                   <span className="h-7 w-7 shrink-0 rounded-full border-[3px]" style={{ borderColor: me.color, background: alpha(me.color, 0.08) }} />
                   <span className="flex-1 font-semibold">{c.name}</span>
-                  <span className="text-xs font-bold uppercase text-slate-400">{c.frequency === 'weekly' ? 'this week' : 'this month'}</span>
+                  <span className={`text-xs font-bold uppercase ${c.status === 'overdue' ? 'text-red-600' : 'text-slate-400'}`}>{tag(c)}</span>
                 </button>
               </li>
             ))}

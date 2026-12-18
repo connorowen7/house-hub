@@ -1,5 +1,5 @@
 // What the TV's news ticker says, and where it comes from.
-import { choreState } from './chores';
+import { choreSections, choreViews, type ChoreView } from './chores';
 import { eventLabel, relativeDays, todayStr, upcoming } from './dates';
 import { balances, fmtMoney, settle } from './money';
 import { supabase } from './supabase';
@@ -57,13 +57,16 @@ export function houseNews(t: Tables, tz: string, now: Date, pickup: Announcement
   const dinner = t.dinner_pick.find((d) => d.date === today);
   if (dinner) out.push({ icon: '🍽️', text: `Tonight's dinner: ${dinner.meal}` });
 
-  const state = choreState(t.chore_done, tz, now);
-  const weekly = t.chore.filter((c) => c.frequency === 'weekly');
-  const left = weekly.filter((c) => !state.doneRow(c));
-  if (weekly.length && !left.length) out.push({ icon: '🧽', text: "All of this week's chores are done" });
+  const chores = choreSections(choreViews(t.chore, t.chore_done, t.person, tz, now), today);
+  const names = (list: ChoreView[]) => list.map((c) => c.name).join(', ');
+  const all = [...chores.due, ...chores.week];
+  if (all.length && all.every((c) => c.doneRow)) out.push({ icon: '🧽', text: chores.week.length ? "All of this week's chores are done" : "All of today's chores are done" });
   for (const p of t.person) {
-    const mine = left.filter((c) => c.assignee_id === p.id);
-    if (mine.length) out.push({ icon: '🧽', text: `${p.name} has ${mine.length} chore${mine.length === 1 ? '' : 's'} left this week: ${mine.map((c) => c.name).join(', ')}` });
+    const mine = (list: ChoreView[]) => list.filter((c) => c.assigneeId === p.id && !c.doneRow);
+    const due = mine(chores.due);
+    const week = mine(chores.week);
+    if (due.length) out.push({ icon: '🧽', text: `${p.name} is up today: ${names(due)}` });
+    if (week.length) out.push({ icon: '🧽', text: `${p.name} has ${week.length} chore${week.length === 1 ? '' : 's'} left this week: ${names(week)}` });
   }
 
   for (const d of settle(balances(t.expense, t.person.map((p) => p.id))).slice(0, 4)) {
