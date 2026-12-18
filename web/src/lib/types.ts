@@ -59,6 +59,19 @@ export interface Expense {
   created_at: string;
 }
 
+/** An expense that adds itself to the history every month. */
+export interface RecurringExpense {
+  id: string;
+  house_id: string;
+  description: string;
+  amount_cents: number;
+  paid_by: string;
+  split_between: string[];
+  day_of_month: number;
+  next_date: string;
+  created_at: string;
+}
+
 export interface HouseEvent {
   id: string;
   house_id: string;
@@ -115,6 +128,7 @@ export interface Tables {
   chore: Chore[];
   chore_done: ChoreDone[];
   expense: Expense[];
+  recurring_expense: RecurringExpense[];
   event: HouseEvent[];
   fun_item: FunItem[];
   announcement: Announcement[];
@@ -126,9 +140,9 @@ export type TableName = keyof Tables;
 export type Row<T extends TableName> = Tables[T][number];
 
 export const TABLE_NAMES: TableName[] = [
-  'person', 'chore', 'chore_done', 'expense', 'event', 'fun_item', 'announcement', 'dinner_pick', 'dinner_idea',
+  'person', 'chore', 'chore_done', 'expense', 'recurring_expense', 'event', 'fun_item', 'announcement', 'dinner_pick', 'dinner_idea',
 ];
 
 export const emptyTables = (): Tables => ({
-  person: [], chore: [], chore_done: [], expense: [], event: [], fun_item: [], announcement: [], dinner_pick: [], dinner_idea: [],
+  person: [], chore: [], chore_done: [], expense: [], recurring_expense: [], event: [], fun_item: [], announcement: [], dinner_pick: [], dinner_idea: [],
 });

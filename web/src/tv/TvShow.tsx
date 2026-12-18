@@ -8,9 +8,11 @@ import { useHouse } from '../lib/store';
 import type { Frequency, Person, WeatherData } from '../lib/types';
 import { alpha, onColor } from '../lib/util';
 import { describe, fetchWeather, nextHours, temp } from '../lib/weather';
+import Ticker, { TICKER_HEIGHT } from './Ticker';
 import words from '../lib/words.json';
 
 const SLIDE_MS = 12000;
+const shrink = `scale(${(1080 - TICKER_HEIGHT) / 1080})`;
 const display: CSSProperties = { fontFamily: 'Fredoka, Nunito, sans-serif', fontWeight: 600 };
 
 // ------------------------------------------------------------------ hooks
@@ -142,6 +144,8 @@ export default function TvShow() {
         <div className="tv-bg tv-gradient" />
       )}
 
+      {/* Slides are designed for the full 1080px, so shrink them slightly to make room for the ticker. */}
+      <div style={{ position: 'absolute', top: 0, left: 0, width: 1920, height: 1080, transform: shrink, WebkitTransform: shrink, transformOrigin: '50% 0', WebkitTransformOrigin: '50% 0' } as CSSProperties}>
       <div className="tv-drift" style={{ position: 'absolute', top: 0, left: 0, width: 1920, height: 1080, transform: drift, WebkitTransform: drift } as CSSProperties}>
         {status === 'loading' ? (
           <Center><span style={{ fontSize: 140 }}>🏡</span></Center>
@@ -174,6 +178,9 @@ export default function TvShow() {
           {paused && <span style={{ marginLeft: 24, fontSize: 30, fontWeight: 800, verticalAlign: 'middle', opacity: 0.9 }}>⏸ Paused</span>}
         </div>
       </div>
+      </div>
+
+      {status !== 'loading' && <Ticker now={now} />}
     </>
   );
 }

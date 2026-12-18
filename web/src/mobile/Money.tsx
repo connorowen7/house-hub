@@ -2,16 +2,18 @@ import { useState } from 'react';
 import { shortDate, todayStr } from '../lib/dates';
 import { balances, fmtMoney, parseMoney, settle, shares } from '../lib/money';
 import { useHouse } from '../lib/store';
-import type { Expense } from '../lib/types';
+import { nextMonthly } from '../lib/recurring';
+import type { Expense, RecurringExpense } from '../lib/types';
 import { cx } from '../lib/util';
 import { useMe } from './MobileApp';
 import { Button, Card, Empty, Field, IconButton, Input, PageTitle, PersonDot, Select, Sheet, useToast } from './ui';
 
 export default function Money() {
-  const { t, tz, insert, remove, restore } = useHouse();
+  const { t, tz, insert, update, remove, restore } = useHouse();
   const { me } = useMe();
   const toast = useToast();
   const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState<RecurringExpense | null>(null);
   const [limit, setLimit] = useState(25);
 
   const people = t.person;
@@ -30,6 +32,15 @@ export default function Money() {
   const del = async (e: Expense) => {
     const snap = await remove('expense', [e.id]);
     toast(`Deleted "${e.description}"`, { undo: () => restore(snap) });
+  };
+
+  const recurring = t.recurring_expense.slice().sort((a, b) => a.next_date.localeCompare(b.next_date));
+  const dayOf = (date: string) => Number(date.slice(8));
+
+  const stop = async (r: RecurringExpense) => {
+    const snap = await remove('recurring_expense', [r.id]);
+    setEditing(null);
+    toast(`"${r.description}" won't repeat any more`, { undo: () => restore(snap) });
   };
 
   return (
@@ -70,6 +81,26 @@ export default function Money() {
         )}
       </Card>
 
+      <Card title="🔁 Every month">
+        {recurring.length === 0 ? (
+          <Empty>Nothing repeats yet. Add an expense and tick “Repeat every month”.</Empty>
+        ) : (
+          <ul className="divide-y divide-slate-100 dark:divide-slate-700">
+            {recurring.map((r) => (
+              <li key={r.id} className="flex items-center gap-3 py-2.5">
+                <PersonDot person={person(r.paid_by)} size={32} />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-semibold">{r.description}</div>
+                  <div className="text-xs text-slate-500">Next {shortDate(r.next_date)} · {name(r.paid_by)} pays · split {r.split_between.length} ways</div>
+                </div>
+                <span className="font-extrabold">{fmtMoney(r.amount_cents)}</span>
+                <Button variant="ghost" className="text-sm" onClick={() => setEditing(r)}>Edit</Button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+
       <Card title="History">
         {history.length === 0 ? (
           <Empty>No expenses yet.</Empty>
@@ -104,28 +135,57 @@ export default function Money() {
       <Sheet open={adding} onClose={() => setAdding(false)} title="Add expense">
         {adding && (
           <ExpenseForm
-            onSave={async (e) => {
-              await insert('expense', e);
+            onSave={async ({ repeat, ...e }) => {
+              // Repeat first: if it fails, nothing was added and trying again is safe.
+              if (repeat) {
+                const { date, ...rest } = e;
+                await insert('recurring_expense', { ...rest, day_of_month: dayOf(date), next_date: nextMonthly(date, dayOf(date)) });
+              }
+              await insert('expense', { ...e, kind: 'expense' });
               setAdding(false);
-              toast('Expense added');
+              toast(repeat ? 'Expense added. It will repeat every month.' : 'Expense added');
             }}
           />
+        )}
+      </Sheet>
+
+      <Sheet open={!!editing} onClose={() => setEditing(null)} title="Edit monthly expense">
+        {editing && (
+          <>
+            <ExpenseForm
+              key={editing.id}
+              initial={editing}
+              onSave={async ({ repeat, date, ...e }) => {
+                void repeat;
+                // Keep "the 31st" when the next date is only earlier because that month is short.
+                const day = date === editing.next_date ? editing.day_of_month : dayOf(date);
+                await update('recurring_expense', editing.id, { ...e, day_of_month: day, next_date: date });
+                setEditing(null);
+                toast('Saved. Past expenses stay as they were.');
+              }}
+            />
+            <Button variant="ghost" className="mt-2 w-full" onClick={() => stop(editing)}>Stop repeating</Button>
+          </>
         )}
       </Sheet>
     </div>
   );
 }
 
-function ExpenseForm({ onSave }: { onSave: (e: Partial<Expense>) => void }) {
+type ExpenseDraft = Pick<Expense, 'description' | 'amount_cents' | 'paid_by' | 'split_between' | 'date'> & { repeat: boolean };
+
+/** Adds an expense, or edits a monthly one when `initial` is given. */
+function ExpenseForm({ initial, onSave }: { initial?: RecurringExpense; onSave: (e: ExpenseDraft) => void }) {
   const { t, tz } = useHouse();
   const { me } = useMe();
-  const [description, setDescription] = useState('');
-  const [amount, setAmount] = useState('');
-  const [paidBy, setPaidBy] = useState(me.id);
-  const [split, setSplit] = useState<string[]>(t.person.map((p) => p.id));
-  const [date, setDate] = useState(todayStr(tz));
+  const [description, setDescription] = useState(initial ? initial.description : '');
+  const [amount, setAmount] = useState(initial ? (initial.amount_cents / 100).toFixed(2) : '');
+  const [repeat, setRepeat] = useState(false);
+  const [paidBy, setPaidBy] = useState(initial ? initial.paid_by : me.id);
+  const [split, setSplit] = useState<string[]>(initial ? initial.split_between : t.person.map((p) => p.id));
+  const [date, setDate] = useState(initial ? initial.next_date : todayStr(tz));
   const cents = parseMoney(amount);
-  const valid = description.trim() && cents && split.length > 0;
+  const valid = description.trim() && cents && split.length > 0 && date;
   const each = cents && split.length ? shares(cents, split) : {};
 
   return (
@@ -136,7 +196,7 @@ function ExpenseForm({ onSave }: { onSave: (e: Partial<Expense>) => void }) {
         if (!valid) return;
         // keep housemate order so leftover cents go to the same people every time
         const ordered = t.person.map((p) => p.id).filter((id) => split.indexOf(id) >= 0);
-        onSave({ description: description.trim(), amount_cents: cents!, paid_by: paidBy, split_between: ordered, date, kind: 'expense' });
+        onSave({ description: description.trim(), amount_cents: cents!, paid_by: paidBy, split_between: ordered, date, repeat });
       }}
     >
       <Field label="What for">
@@ -146,7 +206,7 @@ function ExpenseForm({ onSave }: { onSave: (e: Partial<Expense>) => void }) {
         <Field label="Amount">
           <Input value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="$0.00" inputMode="decimal" />
         </Field>
-        <Field label="Date">
+        <Field label={initial ? 'Next date' : 'Date'}>
           <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
         </Field>
       </div>
@@ -178,7 +238,16 @@ function ExpenseForm({ onSave }: { onSave: (e: Partial<Expense>) => void }) {
           })}
         </div>
       </fieldset>
-      <Button type="submit" className="w-full" disabled={!valid}>Add expense</Button>
+      {!initial && (
+        <label className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-2xl bg-slate-50 px-3 py-2 dark:bg-slate-900">
+          <input type="checkbox" className="h-5 w-5 accent-orange-500" checked={repeat} onChange={() => setRepeat(!repeat)} />
+          <span>
+            <span className="block font-semibold">🔁 Repeat every month</span>
+            {repeat && date && <span className="block text-xs text-slate-500">Next one {shortDate(nextMonthly(date, Number(date.slice(8))))}</span>}
+          </span>
+        </label>
+      )}
+      <Button type="submit" className="w-full" disabled={!valid}>{initial ? 'Save' : 'Add expense'}</Button>
     </form>
   );
 }

@@ -128,3 +128,15 @@ On the TV:
 ## Not built yet
 
 - **Daily reminders via Web Push** (spec v2): birthday today, chores due, open balances. The service worker is already registered, so this can be added to the helper later.
+
+## News ticker
+
+The bar along the bottom of the TV shows National Weather Service alerts, local headlines, team scores and house news.
+
+- **Headlines:** run `supabase/migrations/20261218000000_ticker.sql` in the Supabase SQL editor. The database then fetches Google News for the house's city every 30 minutes (personal, non-commercial use only). Until it's run, the ticker just leaves headlines out.
+- **Scores:** teams are listed in `web/src/lib/scores.ts` and come from TheSportsDB's free API. It covers the regular season; basketball and postseason games show only when played at home.
+- **Hand-entered lines** (such as Stranahan results): the `notes` column of `ticker_cache`.
+
+## Repeating expenses
+
+Tick **Repeat every month** when adding an expense. Run `supabase/migrations/20261218010000_recurring_expenses.sql` once in the Supabase SQL editor; the database then checks hourly and adds each bill on its day.

@@ -1,11 +1,12 @@
 // Sample data for demo mode (?demo or "Try the demo"): lives in localStorage, no Supabase needed.
 // Open / and /tv?demo in two tabs of the same browser and changes sync between them.
+import { nextMonthly } from './recurring';
 import { periodKey, todayStr, ymd, localNow } from './dates';
 import type { House, HouseSecret, Tables } from './types';
 import { uid } from './util';
 
 // Bump the version when the sample data changes, so saved demos start fresh.
-export const DEMO_KEY = 'hh.demo.v5';
+export const DEMO_KEY = 'hh.demo.v6';
 export const DEMO_HOUSE_ID = 'demo-house';
 
 export interface DemoState {
@@ -60,6 +61,9 @@ export function makeDemo(): DemoState {
         { ...base, id: uid(), description: 'Groceries', amount_cents: 9000, paid_by: connor.id, split_between: people.map((p) => p.id), date: todayStr(tz), kind: 'expense' },
         { ...base, id: uid(), description: 'Internet', amount_cents: 7500, paid_by: aaron.id, split_between: people.map((p) => p.id), date: inDays(-3), kind: 'expense' },
         { ...base, id: uid(), description: 'Dishwasher tablets', amount_cents: 1499, paid_by: sam.id, split_between: [sam.id, connor.id], date: inDays(-6), kind: 'expense' },
+      ],
+      recurring_expense: [
+        { ...base, id: uid(), description: 'Internet', amount_cents: 7500, paid_by: aaron.id, split_between: people.map((p) => p.id), day_of_month: Number(inDays(-3).slice(8)), next_date: nextMonthly(inDays(-3), Number(inDays(-3).slice(8))) },
       ],
       event: [
         { ...base, id: uid(), title: 'Sam', date: '1999' + bday.slice(4), kind: 'birthday', repeats_yearly: true, has_year: true, notes: null },

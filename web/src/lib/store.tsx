@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { browserTimeZone } from './dates';
+import { browserTimeZone, todayStr } from './dates';
 import { DEMO_KEY, loadDemo, saveDemo, type DemoState } from './demo';
+import { applyRecurring } from './recurring';
 import { supabase } from './supabase';
 import {
   emptyTables, TABLE_NAMES,
@@ -48,10 +49,18 @@ async function fetchAll(table: TableName, houseId: string): Promise<any[]> {
     let q = sb.from(table).select('*').eq('house_id', houseId);
     if (table === 'chore_done') q = q.gte('done_at', new Date(Date.now() - CHORE_DONE_DAYS * 864e5).toISOString());
     const { data, error } = await q.order('id').range(from, from + page - 1);
+    // Added after launch: an empty list until its SQL has been run, rather than breaking the whole app.
+    if (error && table === 'recurring_expense' && (error.code === 'PGRST205' || error.code === '42P01')) return [];
     if (error) throw error;
     out.push(...(data || []));
     if (!data || data.length < page) return out;
   }
+}
+
+/** Demo mode has no database to post repeating expenses, so do it here. */
+function withRecurring(d: DemoState): DemoState {
+  const t = applyRecurring(d.t, todayStr(d.house.timezone));
+  return t === d.t ? d : { ...d, t };
 }
 
 interface Props {
@@ -79,7 +88,7 @@ export function HouseProvider({ mode, houseId, readOnly = false, onError, childr
   // ---------------------------------------------------------------- demo mode
   const demoRef = useRef<DemoState | null>(null);
   const commitDemo = useCallback((fn: (d: DemoState) => DemoState) => {
-    const next = fn(demoRef.current || loadDemo());
+    const next = withRecurring(fn(demoRef.current || loadDemo()));
     demoRef.current = next;
     saveDemo(next);
     setHouse(next.house);
@@ -109,7 +118,9 @@ export function HouseProvider({ mode, houseId, readOnly = false, onError, childr
 
   const loadAll = useCallback(async () => {
     if (mode === 'demo') {
-      const d = loadDemo();
+      const saved = loadDemo();
+      const d = withRecurring(saved);
+      if (d !== saved) saveDemo(d);
       demoRef.current = d;
       setHouse(d.house);
       setSecret(d.secret);
@@ -171,7 +182,8 @@ export function HouseProvider({ mode, houseId, readOnly = false, onError, childr
     const channel = sb.channel(`house-${houseId}`);
     // Delete events can't be filtered server-side, so listen to whole tables (RLS still limits
     // inserts/updates to our house) and simply refetch the table that changed.
-    for (const name of [...TABLE_NAMES, 'house', 'weather_cache']) {
+    // recurring_expense isn't in the realtime publication; what it posts to expense is.
+    for (const name of [...TABLE_NAMES.filter((n) => n !== 'recurring_expense'), 'house', 'weather_cache']) {
       channel.on('postgres_changes' as any, { event: '*', schema: 'public', table: name }, () => scheduleLoad(name));
     }
     channel.subscribe((s: string) => {

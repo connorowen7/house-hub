@@ -180,7 +180,7 @@ function Housemates() {
   const [editing, setEditing] = useState<Person | 'new' | null>(null);
 
   const del = async (p: Person) => {
-    if (t.expense.some((e) => e.paid_by === p.id || e.split_between.indexOf(p.id) >= 0)) {
+    if ([...t.expense, ...t.recurring_expense].some((e) => e.paid_by === p.id || e.split_between.indexOf(p.id) >= 0)) {
       toast(`${p.name} still has expenses. Delete those first so balances stay right.`, { error: true });
       return;
     }
