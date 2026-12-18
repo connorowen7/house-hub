@@ -8,6 +8,7 @@ import { useHouse } from '../lib/store';
 import type { Frequency, Person, WeatherData } from '../lib/types';
 import { alpha, onColor } from '../lib/util';
 import { describe, fetchWeather, nextHours, temp } from '../lib/weather';
+import { pickupReminder } from '../lib/pickup';
 import Ticker, { TICKER_HEIGHT } from './Ticker';
 import words from '../lib/words.json';
 
@@ -80,10 +81,12 @@ export default function TvShow() {
   const people = t.person;
   const coming = upcoming(t.event, today, 30);
   const birthdays = coming.filter((o) => o.days === 0 && o.event.kind === 'birthday');
-  const announcements = t.announcement
+  const pickup = pickupReminder(tz, now);
+  const posted = t.announcement
     .filter((a) => !a.expires_at || new Date(a.expires_at) > now)
     .sort((a, b) => b.created_at.localeCompare(a.created_at))
-    .slice(0, 4);
+    .slice(0, pickup ? 3 : 4);
+  const announcements = pickup ? [pickup, ...posted] : posted;
   const fun = t.fun_item.filter((f) => !f.done).sort((a, b) => a.created_at.localeCompare(b.created_at));
   const weekly = t.chore.filter((c) => c.frequency === 'weekly');
   const monthly = t.chore.filter((c) => c.frequency === 'monthly');

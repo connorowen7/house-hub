@@ -1,6 +1,7 @@
 import { byName, choreState } from '../lib/chores';
 import { eventLabel, greeting, localNow, relativeDays, timeAgo, todayStr, upcoming } from '../lib/dates';
 import { balances, fmtMoney, settle } from '../lib/money';
+import { pickupReminder } from '../lib/pickup';
 import { useHouse } from '../lib/store';
 import { alpha, onColor } from '../lib/util';
 import { useMe } from './MobileApp';
@@ -28,6 +29,8 @@ export default function Home({ go }: { go: (tab: Tab) => void }) {
     .filter((a) => !a.expires_at || new Date(a.expires_at) > new Date())
     .sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
 
+  const pickup = pickupReminder(tz);
+
   const toggle = async (choreId: string) => {
     const c = t.chore.find((x) => x.id === choreId)!;
     const row = state.doneRow(c);
@@ -44,6 +47,13 @@ export default function Home({ go }: { go: (tab: Tab) => void }) {
           <h1 className="font-display text-3xl font-semibold leading-tight">{greeting(now.hour)}, {me.name}</h1>
         </div>
       </header>
+
+      {pickup && (
+        <div className="rounded-3xl p-4" style={{ background: alpha('#f97316', 0.15) }}>
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-500">🏠 The House</p>
+          <p className="mt-1 font-semibold">{pickup.text}</p>
+        </div>
+      )}
 
       {latest && (
         <div className="rounded-3xl p-4" style={{ background: alpha(t.person.find((p) => p.id === latest.author_id)?.color || '#f97316', 0.15) }}>

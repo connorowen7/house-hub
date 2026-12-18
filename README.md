@@ -141,3 +141,7 @@ The bar along the bottom of the TV shows National Weather Service alerts, local 
 ## Repeating expenses
 
 Tick **Repeat every month** when adding an expense. Run `supabase/migrations/20261218010000_recurring_expenses.sql` once in the Supabase SQL editor; the database then checks hourly and adds each bill on its day.
+
+## Trash day
+
+The House announces each pickup on the TV and phones from 4 pm the day before until 7 am. The schedule is in `web/src/lib/pickup.ts`.

@@ -6,7 +6,7 @@ import type { House, HouseSecret, Tables } from './types';
 import { uid } from './util';
 
 // Bump the version when the sample data changes, so saved demos start fresh.
-export const DEMO_KEY = 'hh.demo.v7';
+export const DEMO_KEY = 'hh.demo.v8';
 export const DEMO_HOUSE_ID = 'demo-house';
 
 export interface DemoState {
@@ -75,7 +75,6 @@ export function makeDemo(): DemoState {
       ].map((title) => ({ ...base, id: uid(), title, done: false })),
       announcement: [
         { ...base, id: uid(), text: 'Plumber coming Thursday morning, please leave the side gate unlocked 🔧', author_id: aaron.id, expires_at: null },
-        { ...base, id: uid(), text: 'Bins go out tonight!', author_id: null, expires_at: null, created_at: new Date(Date.now() - 3 * 3600e3).toISOString() },
       ],
       dinner_pick: [{ ...base, id: uid(), date: todayStr(tz), meal: 'Tacos' }],
       dinner_idea: ['Tacos', 'Stir-fry', 'Homemade pizza', 'Chili', 'Chicken curry', 'Burrito bowls', 'Pasta bake', 'Fajitas', 'Ramen night', 'Breakfast for dinner']
