@@ -4,8 +4,9 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { choreSections, choreViews, groupByPerson, type ChoreView } from '../lib/chores';
 import { clockParts, dayOfYear, eventLabel, prettyDate, relativeDays, timeAgo, todayStr, upcoming, type Occurrence } from '../lib/dates';
 import { balances, fmtMoney, settle } from '../lib/money';
+import { mixed, photosForRound, photoUrl } from '../lib/photos';
 import { useHouse } from '../lib/store';
-import type { Person, WeatherData } from '../lib/types';
+import type { Person, Photo, WeatherData } from '../lib/types';
 import { alpha, onColor } from '../lib/util';
 import { describe, fetchWeather, nextHours, temp } from '../lib/weather';
 import { pickupReminder, pickupsFor } from '../lib/pickup';
@@ -17,6 +18,25 @@ const shrink = `scale(${(1080 - TICKER_HEIGHT) / 1080})`;
 const display: CSSProperties = { fontFamily: 'Fredoka, Nunito, sans-serif', fontWeight: 600 };
 
 // ------------------------------------------------------------------ hooks
+
+let cantFill = false;
+
+/** Hides the browser's own bars. Browsers only allow this on a press, so the first press does it. False: nothing to do. */
+function fillScreen(): boolean {
+  const d = document as any;
+  const root = document.documentElement as any;
+  const ask = root.requestFullscreen || root.webkitRequestFullscreen;
+  if (cantFill || !ask || d.fullscreenElement || d.webkitFullscreenElement || window.innerHeight >= window.screen.height - 2) return false;
+  const failed = () => { cantFill = true; };
+  try {
+    const p = ask.call(root);
+    if (p && p.catch) p.catch(failed);
+  } catch {
+    failed();
+    return false;
+  }
+  return true;
+}
 
 function useNow(ms = 10000) {
   const [now, setNow] = useState(() => new Date());
@@ -61,12 +81,39 @@ function useDrift(range: number, ms: number) {
   return `translate(${d.x}px, ${d.y}px)`;
 }
 
+/** Loads photos ahead of time and says which are ready, so the TV never shows a half-loaded or missing one. */
+function useLoaded(urls: string[]) {
+  const [ready, setReady] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    urls.filter((u) => !ready[u]).forEach((u) => {
+      const img = new Image();
+      img.onload = () => setReady((r) => ({ ...r, [u]: true }));
+      img.src = u;
+    });
+  }, [urls.join('|')]);
+  return ready;
+}
+
+/** Asks the browser not to dim or start a screen saver. Ignored by browsers that can't. */
+function useKeepAwake() {
+  useEffect(() => {
+    const ask = () => {
+      const lock = (navigator as any).wakeLock;
+      if (lock && document.visibilityState === 'visible') lock.request('screen').catch(() => { /* not allowed here */ });
+    };
+    ask();
+    document.addEventListener('visibilitychange', ask);
+    return () => document.removeEventListener('visibilitychange', ask);
+  }, []);
+}
+
 // ------------------------------------------------------------------ show
 
 interface Slide {
   key: string;
   title?: string;
-  node: ReactNode;
+  node?: ReactNode;
+  photo?: string; // fills the screen instead of a node
 }
 
 export default function TvShow() {
@@ -76,6 +123,9 @@ export default function TvShow() {
   const drift = useDrift(8, 120e3);
   const [cur, setCur] = useState('home');
   const [paused, setPaused] = useState(false);
+  const [round, setRound] = useState(0); // trips around the slides so far
+  const [seed] = useState(() => Math.floor(Math.random() * 1e9));
+  useKeepAwake();
 
   const today = todayStr(tz, now);
   const people = t.person;
@@ -94,37 +144,51 @@ export default function TvShow() {
   if (birthdays.length) slides.push({ key: 'birthday', node: <BirthdaySlide list={birthdays} /> });
   slides.push({ key: 'home', node: <HomeSlide now={now} weather={weather} /> });
   if (announcements.length) slides.push({ key: 'news', title: '📣 Announcements', node: <AnnouncementsSlide list={announcements} now={now} /> });
-  if (chores.due.length) slides.push({ key: 'chores', title: '🧽 Chores today', node: <ChoresSlide chores={chores.due} /> });
-  if (chores.week.length) slides.push({ key: 'weekly', title: '🧽 Chores this week', node: <ChoresSlide chores={chores.week} /> });
-  if (chores.month.length) slides.push({ key: 'monthly', title: '🧽 Chores this month', node: <ChoresSlide chores={chores.month} /> });
+  if (chores.due.length) slides.push({ key: 'chores', title: '✅ Chores today', node: <ChoresSlide chores={chores.due} /> });
+  if (chores.week.length) slides.push({ key: 'weekly', title: '✅ Chores this week', node: <ChoresSlide chores={chores.week} /> });
+  if (chores.month.length) slides.push({ key: 'monthly', title: '✅ Chores this month', node: <ChoresSlide chores={chores.month} /> });
   if (people.length > 1) slides.push({ key: 'money', title: '💸 Money', node: <MoneySlide /> });
   if (coming.length) slides.push({ key: 'dates', title: '📅 Coming up', node: <DatesSlide list={coming} /> });
   if (fun.length) slides.push({ key: 'fun', title: '🎉 Fun together', node: <FunSlide items={fun.map((f) => f.title)} /> });
+
+  const album = mixed(t.photo, seed);
+  const every = house?.photo_every ?? 2;
+  const photos = photosForRound(album, round, every);
+  const loaded = useLoaded([...photos, ...photosForRound(album, round + 1, every)].map(photoUrl));
+  photos.forEach((p: Photo) => {
+    const url = photoUrl(p);
+    if (loaded[url]) slides.push({ key: `photo-${p.id}`, photo: url });
+  });
 
   const idx = Math.max(0, slides.findIndex((s) => s.key === cur));
   const slide = slides[idx];
   const keysSig = slides.map((s) => s.key).join(',');
 
-  const go = (delta: number) => setCur(slides[(idx + delta + slides.length) % slides.length].key);
+  const go = (delta: number) => {
+    if (delta > 0 && idx === slides.length - 1) setRound((r) => r + 1);
+    setCur(slides[(idx + delta + slides.length) % slides.length].key);
+  };
 
   useEffect(() => {
     if (paused) return;
     const tm = setTimeout(() => go(1), SLIDE_MS);
     return () => clearTimeout(tm);
-  }, [cur, idx, paused, keysSig]);
+  }, [cur, idx, paused, keysSig, round]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const k = e.key || '';
       const code = e.keyCode;
-      if (k === 'ArrowRight' || k === 'Right' || code === 39) go(1);
+      const ok = k === 'Enter' || code === 13;
+      if (ok && fillScreen()) { /* that press was for full screen */ }
+      else if (k === 'ArrowRight' || k === 'Right' || code === 39) go(1);
       else if (k === 'ArrowLeft' || k === 'Left' || code === 37) go(-1);
       else if (k === 'Enter' || k === ' ' || k === 'MediaPlayPause' || code === 13 || code === 179) setPaused((p) => !p);
       else return;
       e.preventDefault();
     };
     // A click or tap anywhere (mouse, touch screen, or a TV browser's pointer) moves to the next slide.
-    const onClick = () => go(1);
+    const onClick = () => { if (!fillScreen()) go(1); };
     window.addEventListener('keydown', onKey);
     window.addEventListener('click', onClick);
     return () => {
@@ -147,12 +211,23 @@ export default function TvShow() {
         <div className="tv-bg tv-gradient" />
       )}
 
+      {slide.photo && (
+        <div key={slide.key} className="anim-fade" style={{ position: 'absolute', top: 0, left: 0, width: 1920, height: 1080 - TICKER_HEIGHT, overflow: 'hidden', background: '#0b1020' }}>
+          {/* A faint, zoomed copy fills the sides of photos that aren't widescreen. */}
+          <div className="tv-bg" style={{ backgroundImage: `url("${slide.photo}")`, opacity: 0.3 }} />
+          <div className="tv-bg" style={{ backgroundImage: `url("${slide.photo}")`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat' }} />
+          <div style={{ position: 'absolute', right: 50, bottom: 30, padding: '8px 28px', borderRadius: 30, background: 'rgba(8,12,28,0.55)', fontSize: 52, ...display }}>
+            {clock.time}<span style={{ fontSize: 32 }}>{clock.ampm}</span>
+          </div>
+        </div>
+      )}
+
       {/* Slides are designed for the full 1080px, so shrink them slightly to make room for the ticker. */}
       <div style={{ position: 'absolute', top: 0, left: 0, width: 1920, height: 1080, transform: shrink, WebkitTransform: shrink, transformOrigin: '50% 0', WebkitTransformOrigin: '50% 0' } as CSSProperties}>
       <div className="tv-drift" style={{ position: 'absolute', top: 0, left: 0, width: 1920, height: 1080, transform: drift, WebkitTransform: drift } as CSSProperties}>
         {status === 'loading' ? (
           <Center><span style={{ fontSize: 140 }}>🏡</span></Center>
-        ) : (
+        ) : !slide.photo && (
           <div key={slide.key} className="anim-fade" style={{ position: 'absolute', top: 0, left: 0, width: 1920, height: 1000 }}>
             {slide.title && (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '70px 110px 0' }}>

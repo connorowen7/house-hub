@@ -7,6 +7,7 @@ import { pickupsFor } from '../lib/pickup';
 import type { Person, Pickup } from '../lib/types';
 import { geocode, type GeoResult } from '../lib/weather';
 import { applyTheme, ColorPicker, useMe, type Theme } from './MobileApp';
+import Photos from './Photos';
 import { Button, Card, Empty, Field, IconButton, Input, PageTitle, PersonDot, Segmented, Select, Sheet, useToast } from './ui';
 
 export default function More() {
@@ -15,6 +16,7 @@ export default function More() {
       <PageTitle>More</PageTitle>
       <Dinner />
       <Announcements />
+      <Photos />
       <TrashDay />
       <Wifi />
       <Housemates />

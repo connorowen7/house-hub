@@ -6,7 +6,7 @@ import type { House, HouseSecret, Tables } from './types';
 import { uid } from './util';
 
 // Bump the version when the sample data changes, so saved demos start fresh.
-export const DEMO_KEY = 'hh.demo.v9';
+export const DEMO_KEY = 'hh.demo.v10';
 export const DEMO_HOUSE_ID = 'demo-house';
 
 export interface DemoState {
@@ -14,6 +14,11 @@ export interface DemoState {
   secret: HouseSecret;
   t: Tables;
 }
+
+/** A little drawn scene to stand in for a photo. */
+const scene = (w: number, h: number, sky: string, sun: string, land: string) => 'data:image/svg+xml,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="${sky}"/><circle cx="${w * 0.7}" cy="${h * 0.4}" r="${h * 0.12}" fill="${sun}"/><ellipse cx="${w * 0.3}" cy="${h}" rx="${w * 0.7}" ry="${h * 0.35}" fill="${land}"/></svg>`,
+);
 
 export function makeDemo(): DemoState {
   const h = DEMO_HOUSE_ID;
@@ -84,6 +89,9 @@ export function makeDemo(): DemoState {
       dinner_pick: [{ ...base, id: uid(), date: todayStr(tz), meal: 'Tacos' }],
       dinner_idea: ['Tacos', 'Stir-fry', 'Homemade pizza', 'Chili', 'Chicken curry', 'Burrito bowls', 'Pasta bake', 'Fajitas', 'Ramen night', 'Breakfast for dinner']
         .map((name) => ({ ...base, id: uid(), name })),
+      photo: [
+        scene(1600, 900, '#fb923c', '#fef3c7', '#0f766e'), scene(900, 1600, '#38bdf8', '#fde047', '#16a34a'), scene(1600, 1200, '#1e3a8a', '#f1f5f9', '#312e81'),
+      ].map((path) => ({ ...base, id: uid(), path, added_by: connor.id })),
     },
   };
 }

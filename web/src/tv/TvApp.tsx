@@ -17,16 +17,21 @@ function useNightlyReload() {
   }, []);
 }
 
-/** Scale the 1920x1080 stage to whatever size the TV browser reports. */
+/** Scale the 1920x1080 stage to whatever size the TV browser reports, centered in any space left over. */
 function useStageScale() {
-  const calc = () => Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-  const [scale, setScale] = useState(calc);
+  const calc = () => {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    const x = Math.round((window.innerWidth - 1920 * scale) / 2);
+    const y = Math.round((window.innerHeight - 1080 * scale) / 2);
+    return `translate(${x}px, ${y}px) scale(${scale})`;
+  };
+  const [transform, setTransform] = useState(calc);
   useEffect(() => {
-    const onResize = () => setScale(calc());
+    const onResize = () => setTransform(calc());
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
-  return scale;
+  return transform;
 }
 
 export default function TvApp() {
@@ -35,7 +40,7 @@ export default function TvApp() {
   const demo = params.has('demo') || token === 'demo';
   const [houseId, setHouseId] = useState<string | null>(demo ? DEMO_HOUSE_ID : null);
   const [error, setError] = useState<string | null>(null);
-  const scale = useStageScale();
+  const transform = useStageScale();
   useNightlyReload();
 
   useEffect(() => {
@@ -77,7 +82,7 @@ export default function TvApp() {
 
   return (
     <div className="tv-root">
-      <div className="tv-stage" style={{ transform: `scale(${scale})`, WebkitTransform: `scale(${scale})` } as any}>
+      <div className="tv-stage" style={{ transform, WebkitTransform: transform } as any}>
         {houseId ? (
           <HouseProvider mode={demo ? 'demo' : 'live'} houseId={houseId} readOnly>
             <TvShow />

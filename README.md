@@ -48,6 +48,8 @@ Then in the app, go to **More → House settings** and:
 - pick °C or °F,
 - optionally upload a house photo for the TV background.
 
+**More → TV photos** is the album the TV shows like a picture frame: two photos every other time around the slides, unless you change how often.
+
 ## 3. Deploy on Render
 
 1. Push this repo to GitHub.

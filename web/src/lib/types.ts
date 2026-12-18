@@ -10,6 +10,7 @@ export interface House {
   temp_unit: 'celsius' | 'fahrenheit';
   background_url: string | null;
   pickups?: Pickup[] | null; // null or missing: the built-in schedule
+  photo_every?: number; // TV photos on every Nth time around; 0: never. Missing until the photo SQL has been run.
 }
 
 /** A trash, recycling, etc. collection. */
@@ -131,6 +132,15 @@ export interface DinnerIdea {
   created_at: string;
 }
 
+/** A picture in the TV album. */
+export interface Photo {
+  id: string;
+  house_id: string;
+  path: string; // in the house-photos bucket
+  added_by: string | null;
+  created_at: string;
+}
+
 /** Subset of an Open-Meteo forecast response (temperatures always in °C). */
 export interface WeatherData {
   current?: { time: string; temperature_2m: number; weather_code: number; is_day?: number };
@@ -149,15 +159,16 @@ export interface Tables {
   announcement: Announcement[];
   dinner_pick: DinnerPick[];
   dinner_idea: DinnerIdea[];
+  photo: Photo[];
 }
 
 export type TableName = keyof Tables;
 export type Row<T extends TableName> = Tables[T][number];
 
 export const TABLE_NAMES: TableName[] = [
-  'person', 'chore', 'chore_done', 'expense', 'recurring_expense', 'event', 'fun_item', 'announcement', 'dinner_pick', 'dinner_idea',
+  'person', 'chore', 'chore_done', 'expense', 'recurring_expense', 'event', 'fun_item', 'announcement', 'dinner_pick', 'dinner_idea', 'photo',
 ];
 
 export const emptyTables = (): Tables => ({
-  person: [], chore: [], chore_done: [], expense: [], recurring_expense: [], event: [], fun_item: [], announcement: [], dinner_pick: [], dinner_idea: [],
+  person: [], chore: [], chore_done: [], expense: [], recurring_expense: [], event: [], fun_item: [], announcement: [], dinner_pick: [], dinner_idea: [], photo: [],
 });

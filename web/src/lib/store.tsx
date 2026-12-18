@@ -39,6 +39,9 @@ export function useHouse(): HouseStore {
   return s;
 }
 
+// Added after launch and not in the realtime publication: the TV and phones see changes at the next refresh.
+const ADDED_LATER: TableName[] = ['recurring_expense', 'photo'];
+
 const CHORE_DONE_DAYS = 70; // older ticks are irrelevant (periods are a week or a month)
 
 async function fetchAll(table: TableName, houseId: string): Promise<any[]> {
@@ -49,8 +52,8 @@ async function fetchAll(table: TableName, houseId: string): Promise<any[]> {
     let q = sb.from(table).select('*').eq('house_id', houseId);
     if (table === 'chore_done') q = q.gte('done_at', new Date(Date.now() - CHORE_DONE_DAYS * 864e5).toISOString());
     const { data, error } = await q.order('id').range(from, from + page - 1);
-    // Added after launch: an empty list until its SQL has been run, rather than breaking the whole app.
-    if (error && table === 'recurring_expense' && (error.code === 'PGRST205' || error.code === '42P01')) return [];
+    // An empty list until its SQL has been run, rather than breaking the whole app.
+    if (error && ADDED_LATER.indexOf(table) >= 0 && (error.code === 'PGRST205' || error.code === '42P01')) return [];
     if (error) throw error;
     out.push(...(data || []));
     if (!data || data.length < page) return out;
@@ -182,8 +185,7 @@ export function HouseProvider({ mode, houseId, readOnly = false, onError, childr
     const channel = sb.channel(`house-${houseId}`);
     // Delete events can't be filtered server-side, so listen to whole tables (RLS still limits
     // inserts/updates to our house) and simply refetch the table that changed.
-    // recurring_expense isn't in the realtime publication; what it posts to expense is.
-    for (const name of [...TABLE_NAMES.filter((n) => n !== 'recurring_expense'), 'house', 'weather_cache']) {
+    for (const name of [...TABLE_NAMES.filter((n) => ADDED_LATER.indexOf(n) < 0), 'house', 'weather_cache']) {
       channel.on('postgres_changes' as any, { event: '*', schema: 'public', table: name }, () => scheduleLoad(name));
     }
     channel.subscribe((s: string) => {

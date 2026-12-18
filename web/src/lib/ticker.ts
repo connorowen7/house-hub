@@ -60,13 +60,13 @@ export function houseNews(t: Tables, tz: string, now: Date, pickup: Announcement
   const chores = choreSections(choreViews(t.chore, t.chore_done, t.person, tz, now), today);
   const names = (list: ChoreView[]) => list.map((c) => c.name).join(', ');
   const all = [...chores.due, ...chores.week];
-  if (all.length && all.every((c) => c.doneRow)) out.push({ icon: '🧽', text: chores.week.length ? "All of this week's chores are done" : "All of today's chores are done" });
+  if (all.length && all.every((c) => c.doneRow)) out.push({ icon: '✅', text: chores.week.length ? "All of this week's chores are done" : "All of today's chores are done" });
   for (const p of t.person) {
     const mine = (list: ChoreView[]) => list.filter((c) => c.assigneeId === p.id && !c.doneRow);
     const due = mine(chores.due);
     const week = mine(chores.week);
-    if (due.length) out.push({ icon: '🧽', text: `${p.name} is up today: ${names(due)}` });
-    if (week.length) out.push({ icon: '🧽', text: `${p.name} has ${week.length} chore${week.length === 1 ? '' : 's'} left this week: ${names(week)}` });
+    if (due.length) out.push({ icon: '✅', text: `${p.name} is up today: ${names(due)}` });
+    if (week.length) out.push({ icon: '✅', text: `${p.name} has ${week.length} chore${week.length === 1 ? '' : 's'} left this week: ${names(week)}` });
   }
 
   for (const d of settle(balances(t.expense, t.person.map((p) => p.id))).slice(0, 4)) {
