@@ -194,7 +194,7 @@ function Gate({ leaveHouse }: { leaveHouse: () => void }) {
   }
 
   const me = store.t.person.find((p) => p.id === meId);
-  if (!me) return <PickPerson onPick={setMeId} />;
+  if (!me) return <PickPerson onPick={setMeId} leaveHouse={leaveHouse} />;
 
   return (
     <Me.Provider value={{ me, setMeId, leaveHouse }}>
@@ -203,8 +203,8 @@ function Gate({ leaveHouse }: { leaveHouse: () => void }) {
   );
 }
 
-function PickPerson({ onPick }: { onPick: (id: string) => void }) {
-  const { t, house, insert } = useHouse();
+function PickPerson({ onPick, leaveHouse }: { onPick: (id: string) => void; leaveHouse: () => void }) {
+  const { t, house, secret, insert, mode } = useHouse();
   const [name, setName] = useState('');
   const used = new Set(t.person.map((p) => p.color));
   const [color, setColor] = useState(() => PERSON_COLORS.find((c) => !used.has(c)) || PERSON_COLORS[0]);
@@ -212,6 +212,17 @@ function PickPerson({ onPick }: { onPick: (id: string) => void }) {
   const add = async () => {
     const p = await insert('person', { name: name.trim(), color, avatar_url: null });
     onPick(p.id);
+  };
+
+  // The TV signs in as the house, not a person. It drops the member sign-in it just used and
+  // comes back with the display token, so the shared screen can only look (and never sees the Wi-Fi).
+  const openAsTv = async () => {
+    if (mode === 'demo') return location.assign('/tv?demo');
+    if (!secret) return;
+    const url = `/tv?token=${encodeURIComponent(secret.display_token)}`;
+    await supabase?.auth.signOut({ scope: 'local' });
+    leaveHouse();
+    location.assign(url);
   };
 
   return (
@@ -233,6 +244,18 @@ function PickPerson({ onPick }: { onPick: (id: string) => void }) {
             {p.name}
           </button>
         ))}
+        <button
+          type="button"
+          onClick={openAsTv}
+          disabled={mode === 'live' && !secret}
+          className="col-span-2 flex min-h-[64px] items-center gap-3 rounded-3xl bg-orange-100 p-3 text-left shadow-sm ring-1 ring-orange-200 hover:ring-orange-400 dark:bg-slate-800 dark:ring-slate-700"
+        >
+          <span className="text-4xl" aria-hidden>📺</span>
+          <span>
+            <span className="block text-lg font-bold">The House</span>
+            <span className="block text-sm text-slate-600 dark:text-slate-300">This screen is the house TV</span>
+          </span>
+        </button>
       </div>
       <Card title="Not listed? Add yourself">
         <form

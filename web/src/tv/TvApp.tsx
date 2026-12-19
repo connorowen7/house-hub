@@ -5,6 +5,8 @@ import { ensureSession, errorMessage, supabase, supabaseConfigured } from '../li
 import TvShow from './TvShow';
 
 const LOADED_AT = Date.now();
+/** Once a TV has connected it remembers its token, so plain /tv is enough from then on. */
+const LS_TOKEN = 'hh.tvToken';
 
 /** Reload once a night (~4am device time) to pick up new deploys and clear memory creep. */
 function useNightlyReload() {
@@ -36,8 +38,8 @@ function useStageScale() {
 
 export default function TvApp() {
   const params = new URLSearchParams(location.search);
-  const token = params.get('token') || '';
-  const demo = params.has('demo') || token === 'demo';
+  const demo = params.has('demo') || params.get('token') === 'demo';
+  const token = params.get('token') || localStorage.getItem(LS_TOKEN) || '';
   const [houseId, setHouseId] = useState<string | null>(demo ? DEMO_HOUSE_ID : null);
   const [error, setError] = useState<string | null>(null);
   const transform = useStageScale();
@@ -51,7 +53,7 @@ export default function TvApp() {
       return;
     }
     if (!token) {
-      setError('This TV link is missing its ?token=… part. Copy the TV link from the phone app (More → TV and invites).');
+      setError('This TV isn’t signed in yet.');
       return;
     }
     let cancelled = false;
@@ -61,6 +63,7 @@ export default function TvApp() {
         await ensureSession();
         const { data, error } = await supabase!.rpc('register_display', { p_token: token });
         if (error) throw error;
+        localStorage.setItem(LS_TOKEN, token);
         if (!cancelled) {
           setHouseId(data as string);
           setError(null);
@@ -70,7 +73,8 @@ export default function TvApp() {
         const msg = errorMessage(e);
         setError(msg);
         // Wi-Fi drops after a power cut etc.: keep trying, slower each time (max 5 min).
-        if (!/Unknown display token/i.test(msg)) retry = setTimeout(() => connect(attempt + 1), Math.min(300e3, 5e3 * Math.pow(2, attempt)));
+        if (/Unknown display token/i.test(msg)) localStorage.removeItem(LS_TOKEN);
+        else retry = setTimeout(() => connect(attempt + 1), Math.min(300e3, 5e3 * Math.pow(2, attempt)));
       }
     };
     connect(0);
@@ -93,6 +97,13 @@ export default function TvApp() {
               <div style={{ fontSize: 140 }}>🏡</div>
               <div className="tv-title">House Hub</div>
               <p style={{ marginTop: 32, opacity: 0.85 }}>{error || 'Connecting…'}</p>
+              {error && supabaseConfigured && (
+                <p style={{ marginTop: 48 }}>
+                  <a href="/" autoFocus style={{ display: 'inline-block', padding: '24px 48px', borderRadius: 24, background: '#fff', color: '#c2410c', fontWeight: 700 }}>
+                    Enter the house code
+                  </a>
+                </p>
+              )}
             </div>
           </div>
         )}

@@ -84,10 +84,10 @@ The TV reads weather from Supabase. If the cache is missing or more than 3 hours
 
 ## 4. Set up the TV
 
-The TV view is just a web page, so any TV with a real web browser works. Copy the TV link from the phone app (**More → TV and invites**). It looks like `https://your-site.onrender.com/tv?token=…`.
+The TV view is just a web page, so any TV with a real web browser works. On the TV, open your site's address, enter the house code and pick **📺 The House** when it asks who you are. The TV signs in read-only and remembers it, so `/tv` is all it needs after that. Or open the TV link from the phone app (**More → TV and invites**), which looks like `https://your-site.onrender.com/tv?token=…`.
 
-- **Fire TV Stick:** open the link in the **Silk** browser, bookmark it and use full screen. For a set-and-forget screen that opens the page by itself after a power cut, use a kiosk-style browser app that supports a start URL, launch on boot and full screen (Fully Kiosk Browser is a popular one).
-- **LG smart TV (webOS):** open the link in LG's built-in **Web Browser** app and bookmark it.
+- **Fire TV Stick:** open it in the **Silk** browser, bookmark it and use full screen. For a set-and-forget screen that opens the page by itself after a power cut, use a kiosk-style browser app that supports a start URL, launch on boot and full screen (Fully Kiosk Browser is a popular one).
+- **LG smart TV (webOS):** open it in LG's built-in **Web Browser** app and bookmark it.
 - **Roku: not supported.** Roku has no general web browser.
 - Optional later: wrap `/tv` in a tiny Android TV WebView app so it launches from the Fire TV home row.
 
