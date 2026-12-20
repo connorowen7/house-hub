@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { choreSections, choreViews, turnsFrom, type ChoreView } from '../lib/chores';
-import { prettyDate, todayStr } from '../lib/dates';
+import { daysBetween, prettyDate, todayStr } from '../lib/dates';
 import { useHouse } from '../lib/store';
 import type { Chore, Frequency, Person } from '../lib/types';
 import { alpha, cx, onColor, shuffle } from '../lib/util';
@@ -13,12 +13,17 @@ export default function Chores() {
   const toast = useToast();
   const [filter, setFilter] = useState<'mine' | 'all'>('all');
   const [editing, setEditing] = useState<Chore | 'new' | null>(null);
+  const [showLater, setShowLater] = useState(false);
 
   const people = t.person;
   const today = todayStr(tz);
   const views = choreViews(t.chore, t.chore_done, people, tz);
   const sections = choreSections(filter === 'mine' ? views.filter((v) => v.assigneeId === me.id) : views, today);
   const hasDueDays = views.some((v) => v.due);
+  // Only the next week is listed unless asked, so the page stays short.
+  const soon = sections.upcoming.filter((v) => daysBetween(today, v.due!) <= 7);
+  const later = sections.upcoming.length - soon.length;
+  const comingUp = showLater ? sections.upcoming : soon;
   const personById = (id: string | null) => people.find((p) => p.id === id) || null;
 
   const toggle = async (v: ChoreView) => {
@@ -51,7 +56,7 @@ export default function Chores() {
   const section = (title: string, list: ChoreView[], empty?: string) => {
     if (!list.length && !empty) return null;
     const done = list.filter((v) => v.doneRow).length;
-    const isUpcoming = list === sections.upcoming;
+    const isUpcoming = list === comingUp;
     return (
       <Card
         title={title}
@@ -128,7 +133,12 @@ export default function Chores() {
       {(hasDueDays || views.length === 0) && section('Today', sections.due, views.length === 0 ? 'No chores yet.' : filter === 'mine' ? 'Nothing due from you today 🎉' : 'Nothing due today 🎉')}
       {section('Any time this week', sections.week)}
       {section('Any time this month', sections.month)}
-      {section('Coming up', sections.upcoming)}
+      {section(showLater ? 'Coming up' : 'Next 7 days', comingUp)}
+      {later > 0 && (
+        <Button variant="ghost" className="w-full text-sm" onClick={() => setShowLater(!showLater)}>
+          {showLater ? 'Hide later chores' : `Show ${later} later ${later === 1 ? 'chore' : 'chores'}`}
+        </Button>
+      )}
       <p className="px-2 text-center text-xs text-slate-500">A missed chore stays up until it's done or due again. Chores without a day clear every Monday, or on the 1st if monthly.</p>
 
       <ChoreSheet
