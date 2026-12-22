@@ -7,7 +7,7 @@ import { balances, fmtMoney, settle } from '../lib/money';
 import { mixed, photosForRound, photoUrl } from '../lib/photos';
 import { useHouse } from '../lib/store';
 import type { Person, Photo, WeatherData } from '../lib/types';
-import { alpha, onColor } from '../lib/util';
+import { alpha, onColor, SHOW_FUN } from '../lib/util';
 import { describe, fetchWeather, nextHours, temp } from '../lib/weather';
 import { pickupReminder, pickupsFor } from '../lib/pickup';
 import Ticker, { TICKER_HEIGHT } from './Ticker';
@@ -149,7 +149,7 @@ export default function TvShow() {
   if (chores.month.length) slides.push({ key: 'monthly', title: '✅ Chores this month', node: <ChoresSlide chores={chores.month} /> });
   if (people.length > 1) slides.push({ key: 'money', title: '💸 Money', node: <MoneySlide /> });
   if (coming.length) slides.push({ key: 'dates', title: '📅 Coming up', node: <DatesSlide list={coming} /> });
-  if (fun.length) slides.push({ key: 'fun', title: '🎉 Fun together', node: <FunSlide items={fun.map((f) => f.title)} /> });
+  if (SHOW_FUN && fun.length) slides.push({ key: 'fun', title: '🎉 Fun together', node: <FunSlide items={fun.map((f) => f.title)} /> });
 
   const album = mixed(t.photo, seed);
   const every = house?.photo_every ?? 2;

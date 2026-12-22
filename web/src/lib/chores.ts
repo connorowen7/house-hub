@@ -17,6 +17,7 @@ export interface ChoreView {
 }
 
 const EPOCH = '1970-01-05'; // a Monday
+export const LAST_DAY = 7; // due_day for "the last day of the month"
 
 const addDays = (date: string, n: number) => {
   const { y, m, d } = parseYmd(date);
@@ -41,6 +42,7 @@ function keyOf(c: Chore, p: number): string {
 function dueIn(c: Chore, p: number): string {
   const start = periodStart(c, p);
   const day = c.due_day!;
+  if (day === LAST_DAY) return addDays(periodStart(c, p + 1), -1);
   if (c.frequency === 'weekly') return addDays(start, (day + 6) % 7);
   const { y, m, d } = parseYmd(start);
   const first = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
@@ -111,15 +113,27 @@ export function choreViews(chores: Chore[], done: ChoreDone[], people: Person[],
     .sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || (a.due || '').localeCompare(b.due || '') || byName(a, b));
 }
 
-/** Splits chores into what's due now, what can be done any time this week or month, and what's still to come. */
+/**
+ * Monthly chores only show on their own weekday (Sunday if they don't have one), so they don't hang around all week.
+ * A missed one comes back on that day the next week. Last-day-of-the-month ones stay up until they're done.
+ */
+function showsOn(c: Chore, today: string): boolean {
+  if (c.frequency !== 'monthly' || c.due_day === LAST_DAY) return true;
+  const { y, m, d } = parseYmd(today);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay() === (c.due_day ?? 0);
+}
+
+/** Splits chores into what's due now, what can be done any time this week or month, and what's still to come or not showing today. */
 export function choreSections(views: ChoreView[], today: string) {
   const anytime = (v: ChoreView) => v.due === null;
   const dueNow = (v: ChoreView) => v.status === 'overdue' || v.status === 'today' || (v.status === 'done' && v.due === today);
+  const showing = views.filter((v) => showsOn(v.chore, today));
+  const isUpcoming = (v: ChoreView) => !showsOn(v.chore, today) || (!anytime(v) && !dueNow(v));
   return {
-    due: views.filter((v) => !anytime(v) && dueNow(v)),
-    week: views.filter((v) => anytime(v) && v.chore.frequency === 'weekly'),
-    month: views.filter((v) => anytime(v) && v.chore.frequency === 'monthly'),
-    upcoming: views.filter((v) => !anytime(v) && !dueNow(v)).sort((a, b) => a.due!.localeCompare(b.due!) || byName(a, b)),
+    due: showing.filter((v) => !anytime(v) && dueNow(v)),
+    week: showing.filter((v) => anytime(v) && v.chore.frequency === 'weekly'),
+    month: showing.filter((v) => anytime(v) && v.chore.frequency === 'monthly'),
+    upcoming: views.filter(isUpcoming).sort((a, b) => (a.due || '').localeCompare(b.due || '') || byName(a, b)),
   };
 }
 

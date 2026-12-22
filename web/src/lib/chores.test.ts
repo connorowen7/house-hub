@@ -64,4 +64,25 @@ describe('chores', () => {
     expect([s.due.length, s.week.length, s.month.length, s.upcoming.length]).toEqual([0, 1, 0, 1]);
     expect(turnsFrom(kitchen, people, '2026-12-27')).toEqual(['A', 'M', 'C']);
   });
+  it('can be due on the last day of the month', () => {
+    const c = chore({ frequency: 'monthly', assignee_id: 'M', due_day: 7, starts_on: '2026-12-19' });
+    expect(see(c, '2026-12-30')).toEqual(['upcoming', 'M', '2026-12-31', '2026-12']);
+    expect(see(c, '2026-12-31')[0]).toBe('today');
+    expect(see(c, '2027-01-02')).toEqual(['overdue', 'M', '2026-12-31', '2026-12']);
+    expect(see(c, '2027-01-02', [tick('2026-12')])).toEqual(['upcoming', 'M', '2027-01-31', '2027-01']);
+    expect(see(c, '2027-02-28', [tick('2027-01')])).toEqual(['today', 'M', '2027-02-28', '2027-02']);
+    expect(choreSections(choreViews([c], [], people, 'America/New_York', new Date('2027-01-02T17:00:00Z')), '2027-01-02').due.length).toBe(1);
+  });
+  it('shows monthly chores only on their day, and brings a missed one back the next week', () => {
+    const fans = chore({ id: 'f', name: 'fans', frequency: 'monthly', due_day: 0, due_week: 3, starts_on: '2026-12-20' });
+    const oven = chore({ id: 'o', name: 'oven', frequency: 'monthly' }); // no day of its own: Sundays
+    const on = (today: string) => {
+      const s = choreSections(choreViews([fans, oven], [], people, 'America/New_York', new Date(`${today}T17:00:00Z`)), today);
+      return [s.due, s.month, s.upcoming].map((l) => l.map((v) => v.name).join());
+    };
+    expect(on('2026-12-19')).toEqual(['', '', 'oven,fans']);
+    expect(on('2026-12-20')).toEqual(['fans', 'oven', '']);
+    expect(on('2026-12-21')).toEqual(['', '', 'oven,fans']);
+    expect(on('2026-12-27')).toEqual(['fans', 'oven', '']);
+  });
 });

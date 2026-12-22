@@ -3,7 +3,7 @@ import { DEMO_HOUSE_ID } from '../lib/demo';
 import { HouseProvider, useHouse } from '../lib/store';
 import { ensureSession, errorMessage, supabase, supabaseConfigured } from '../lib/supabase';
 import type { Person } from '../lib/types';
-import { cx, PERSON_COLORS } from '../lib/util';
+import { cx, PERSON_COLORS, SHOW_FUN } from '../lib/util';
 import { Button, Card, Input, PersonDot, ToastProvider, useToast } from './ui';
 import Home from './Home';
 import Chores from './Chores';
@@ -295,7 +295,7 @@ export function ColorPicker({ value, onChange }: { value: string; onChange: (c: 
 
 // ------------------------------------------------------------------ tabs
 
-const TABS = [
+const ALL_TABS = [
   { id: 'home', label: 'Home', icon: '🏠' },
   { id: 'chores', label: 'Chores', icon: '🧽' },
   { id: 'money', label: 'Money', icon: '💸' },
@@ -303,7 +303,8 @@ const TABS = [
   { id: 'fun', label: 'Fun', icon: '🎉' },
   { id: 'more', label: 'More', icon: '⚙️' },
 ] as const;
-type TabId = (typeof TABS)[number]['id'];
+type TabId = (typeof ALL_TABS)[number]['id'];
+const TABS = ALL_TABS.filter((t) => t.id !== 'fun' || SHOW_FUN);
 
 function Tabs() {
   const store = useHouse();
@@ -331,7 +332,7 @@ function Tabs() {
         {tab === 'more' && <More />}
       </main>
       <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
-        <div className="mx-auto grid max-w-lg grid-cols-6">
+        <div className={cx('mx-auto grid max-w-lg', SHOW_FUN ? 'grid-cols-6' : 'grid-cols-5')}>
           {TABS.map((t) => (
             <button
               key={t.id}

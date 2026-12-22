@@ -47,7 +47,7 @@ export interface Chore {
   notes: string | null;
   // Missing until the chore schedule SQL has been run.
   turns?: string[] | null; // housemates who take turns, in order; otherwise always assignee_id
-  due_day?: number | null; // 0-6, Sunday first; null: any time in the week or month
+  due_day?: number | null; // 0-6, Sunday first; 7: last day of the month (monthly only); null: any time in the week or month
   due_week?: number | null; // monthly: the 1st-4th due_day of the month
   every?: number; // every N weeks or months
   starts_on?: string | null;

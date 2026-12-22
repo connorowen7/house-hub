@@ -10,6 +10,9 @@ export function uid(): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
+/** The "Fun together" list is off until it gets a better design. Its saved ideas stay in the database. */
+export const SHOW_FUN: boolean = false;
+
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
 
 export function shuffle<T>(arr: T[]): T[] {

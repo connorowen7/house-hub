@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { choreSections, choreViews, turnsFrom, type ChoreView } from '../lib/chores';
+import { choreSections, choreViews, LAST_DAY, turnsFrom, type ChoreView } from '../lib/chores';
 import { daysBetween, prettyDate, todayStr } from '../lib/dates';
 import { useHouse } from '../lib/store';
 import type { Chore, Frequency, Person } from '../lib/types';
@@ -20,8 +20,8 @@ export default function Chores() {
   const views = choreViews(t.chore, t.chore_done, people, tz);
   const sections = choreSections(filter === 'mine' ? views.filter((v) => v.assigneeId === me.id) : views, today);
   const hasDueDays = views.some((v) => v.due);
-  // Only the next week is listed unless asked, so the page stays short.
-  const soon = sections.upcoming.filter((v) => daysBetween(today, v.due!) <= 7);
+  // Only the next week is listed unless asked, so the page stays short. Monthly chores wait for their day.
+  const soon = sections.upcoming.filter((v) => v.chore.frequency === 'weekly' && daysBetween(today, v.due!) <= 7);
   const later = sections.upcoming.length - soon.length;
   const comingUp = showLater ? sections.upcoming : soon;
   const personById = (id: string | null) => people.find((p) => p.id === id) || null;
@@ -132,14 +132,14 @@ export default function Chores() {
       </div>
       {(hasDueDays || views.length === 0) && section('Today', sections.due, views.length === 0 ? 'No chores yet.' : filter === 'mine' ? 'Nothing due from you today 🎉' : 'Nothing due today 🎉')}
       {section('Any time this week', sections.week)}
-      {section('Any time this month', sections.month)}
+      {section('Any Sunday this month', sections.month)}
       {section(showLater ? 'Coming up' : 'Next 7 days', comingUp)}
       {later > 0 && (
         <Button variant="ghost" className="w-full text-sm" onClick={() => setShowLater(!showLater)}>
           {showLater ? 'Hide later chores' : `Show ${later} later ${later === 1 ? 'chore' : 'chores'}`}
         </Button>
       )}
-      <p className="px-2 text-center text-xs text-slate-500">A missed chore stays up until it's done or due again. Chores without a day clear every Monday, or on the 1st if monthly.</p>
+      <p className="px-2 text-center text-xs text-slate-500">Monthly chores only show on their day. Missed chores keep coming back until they're done or due again.</p>
 
       <ChoreSheet
         chore={editing}
@@ -205,7 +205,6 @@ function ChoreForm({ chore, people, onSave, onDelete }: {
 
   const [frequency, every] = [repeat.split('-')[0] as Frequency, Number(repeat.split('-')[1])];
   const monthly = frequency === 'monthly';
-  const period = monthly ? 'month' : 'week';
   const scheduled = sharing === 'turns' || day !== null || every > 1;
   const valid = !!name.trim() && !!starts && (sharing === 'one' || turns.length >= 2);
   const nameOf = (id: string) => people.find((p) => p.id === id)?.name || 'Someone';
@@ -219,7 +218,7 @@ function ChoreForm({ chore, people, onSave, onDelete }: {
       const startChanged = !!chore?.starts_on && chore.starts_on > today && starts !== chore.starts_on;
       // Only restart the turns when something about the schedule changed: fixing a typo shouldn't move anyone's turn.
       if (JSON.stringify(before) !== JSON.stringify(after) || startChanged || starts > today) {
-        Object.assign(data, { turns: sharing === 'turns' ? turns : null, due_day: day, due_week: monthly && day !== null ? week : null, every, starts_on: scheduled ? starts : null });
+        Object.assign(data, { turns: sharing === 'turns' ? turns : null, due_day: day, due_week: monthly && day !== null && day !== LAST_DAY ? week : null, every, starts_on: scheduled ? starts : null });
       }
     }
     onSave(data);
@@ -232,18 +231,22 @@ function ChoreForm({ chore, people, onSave, onDelete }: {
       </Field>
       <div className="grid grid-cols-2 gap-3">
         <Field label="How often">
-          <Select value={repeat} onChange={(e) => setRepeat(e.target.value)}>
+          <Select value={repeat} onChange={(e) => {
+            setRepeat(e.target.value);
+            if (e.target.value.startsWith('weekly') && day === LAST_DAY) setDay(null); // only months have a last day
+          }}>
             {REPEATS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
           </Select>
         </Field>
         <Field label="Due">
           <Select value={day === null ? '' : day} onChange={(e) => setDay(e.target.value === '' ? null : Number(e.target.value))}>
-            <option value="">Any time that {period}</option>
+            <option value="">{monthly ? 'Any Sunday that month' : 'Any time that week'}</option>
             {DAYS.map((d, i) => <option key={d} value={i}>{d}</option>)}
+            {monthly && <option value={LAST_DAY}>Last day of the month</option>}
           </Select>
         </Field>
       </div>
-      {monthly && day !== null && (
+      {monthly && day !== null && day !== LAST_DAY && (
         <Field label="Which one">
           <Select value={week} onChange={(e) => setWeek(Number(e.target.value))}>
             {['1st', '2nd', '3rd', '4th'].map((n, i) => <option key={n} value={i + 1}>{n} {DAYS[day]} of the month</option>)}
