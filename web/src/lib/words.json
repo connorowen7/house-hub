@@ -1,1047 +1,9 @@
 [
 {
-"w": "abnegation",
-"p": "noun",
-"d": "The act of renouncing or rejecting something, especially one's own interests.",
-"e": "Washing everyone's dishes was an act of pure abnegation."
-},
-{
-"w": "abstemious",
-"p": "adjective",
-"d": "Sparing or moderate in eating and drinking.",
-"e": "Too abstemious to touch the leftover pizza."
-},
-{
-"w": "acerbic",
-"p": "adjective",
-"d": "Sharp and forthright in a way that stings; harshly critical.",
-"e": "An acerbic note about the sink appeared on the fridge."
-},
-{
-"w": "acumen",
-"p": "noun",
-"d": "The ability to make good judgments and quick decisions.",
-"e": "His financial acumen split the electric bill in seconds."
-},
-{
-"w": "adumbrate",
-"p": "verb",
-"d": "To outline faintly; to foreshadow.",
-"e": "The dark clouds adumbrated a cancelled barbecue."
-},
-{
-"w": "alacrity",
-"p": "noun",
-"d": "Brisk and cheerful readiness.",
-"e": "She took out the bins with surprising alacrity."
-},
-{
-"w": "amanuensis",
-"p": "noun",
-"d": "A person employed to write from dictation or to copy documents.",
-"e": "I'm not your amanuensis; write the shopping list yourself."
-},
-{
-"w": "anathema",
-"p": "noun",
-"d": "Something or someone intensely disliked or loathed.",
-"e": "Wet towels on the floor are anathema to this house."
-},
-{
-"w": "anodyne",
-"p": "adjective",
-"d": "Deliberately bland so as not to cause offense.",
-"e": "An anodyne reply to the group chat drama."
-},
-{
-"w": "antediluvian",
-"p": "adjective",
-"d": "Ridiculously old-fashioned; literally, from before the biblical Flood.",
-"e": "That antediluvian toaster needs replacing."
-},
-{
-"w": "apocryphal",
-"p": "adjective",
-"d": "Of doubtful authenticity, though widely repeated as true.",
-"e": "The story of who broke the lamp is apocryphal."
-},
-{
 "w": "apotheosis",
 "p": "noun",
 "d": "The highest point or most perfect example of something.",
 "e": "This lasagna is the apotheosis of Sunday dinner."
-},
-{
-"w": "approbation",
-"p": "noun",
-"d": "Approval or praise, especially formal approval.",
-"e": "The spotless kitchen won universal approbation."
-},
-{
-"w": "arrant",
-"p": "adjective",
-"d": "Complete or utter; used of something bad.",
-"e": "That's arrant nonsense about the thermostat."
-},
-{
-"w": "asperity",
-"p": "noun",
-"d": "Harshness of tone or manner.",
-"e": "He answered the rent question with some asperity."
-},
-{
-"w": "assiduous",
-"p": "adjective",
-"d": "Showing great care, attention, and persistence.",
-"e": "An assiduous scrub of the shower grout."
-},
-{
-"w": "atavistic",
-"p": "adjective",
-"d": "Relating to a return of ancestral traits or primitive instincts.",
-"e": "An atavistic urge to grill meat over open flame."
-},
-{
-"w": "attenuate",
-"p": "verb",
-"d": "To reduce the force, effect, or value of something.",
-"e": "Earplugs attenuate the neighbor's music."
-},
-{
-"w": "avuncular",
-"p": "adjective",
-"d": "Kind and friendly toward someone younger, like an uncle.",
-"e": "Avuncular advice on unclogging the sink."
-},
-{
-"w": "bathos",
-"p": "noun",
-"d": "An abrupt, unintentionally comic shift from the serious to the trivial.",
-"e": "His speech on house unity ended in bathos: 'also, buy milk.'"
-},
-{
-"w": "beleaguered",
-"p": "adjective",
-"d": "Beset by difficulties; under constant pressure.",
-"e": "The beleaguered dishwasher runs three times a day."
-},
-{
-"w": "bilious",
-"p": "adjective",
-"d": "Bad-tempered and irritable; also, nauseated.",
-"e": "A bilious mood before the first coffee."
-},
-{
-"w": "blandishment",
-"p": "noun",
-"d": "Flattering talk or action used to persuade someone.",
-"e": "No blandishment will get me to clean the oven."
-},
-{
-"w": "bloviate",
-"p": "verb",
-"d": "To talk at length in a pompous, empty way.",
-"e": "He bloviated about air fryers for an hour."
-},
-{
-"w": "bowdlerize",
-"p": "verb",
-"d": "To remove material considered offensive from a text, often weakening it.",
-"e": "The group chat was bowdlerized before Mom joined."
-},
-{
-"w": "brummagem",
-"p": "adjective",
-"d": "Cheap and showy; counterfeit.",
-"e": "A brummagem chandelier from the flea market."
-},
-{
-"w": "bucolic",
-"p": "adjective",
-"d": "Relating to the pleasant aspects of countryside life.",
-"e": "A bucolic picnic by the lake."
-},
-{
-"w": "cachinnate",
-"p": "verb",
-"d": "To laugh loudly and immoderately.",
-"e": "They cachinnated through the entire movie."
-},
-{
-"w": "cacophony",
-"p": "noun",
-"d": "A harsh, discordant mixture of sounds.",
-"e": "The morning cacophony of three different alarms."
-},
-{
-"w": "cajole",
-"p": "verb",
-"d": "To persuade by flattery or gentle, persistent urging.",
-"e": "We cajoled him into hosting game night."
-},
-{
-"w": "callow",
-"p": "adjective",
-"d": "Inexperienced and immature.",
-"e": "A callow cook who boiled the pasta dry."
-},
-{
-"w": "calumny",
-"p": "noun",
-"d": "A false statement made to damage someone's reputation.",
-"e": "Blaming the cat for the crumbs is calumny."
-},
-{
-"w": "captious",
-"p": "adjective",
-"d": "Inclined to find fault or raise petty objections.",
-"e": "A captious review of my cooking."
-},
-{
-"w": "castigate",
-"p": "verb",
-"d": "To reprimand someone severely.",
-"e": "She castigated us for the overflowing bin."
-},
-{
-"w": "cavil",
-"p": "verb",
-"d": "To raise petty or unnecessary objections.",
-"e": "Don't cavil over who used more hot water."
-},
-{
-"w": "chicanery",
-"p": "noun",
-"d": "The use of trickery to achieve a goal.",
-"e": "Card-game chicanery will not be tolerated."
-},
-{
-"w": "circumlocution",
-"p": "noun",
-"d": "Using many words where fewer would do, especially to be evasive.",
-"e": "After much circumlocution, he admitted eating the cake."
-},
-{
-"w": "cognoscenti",
-"p": "noun",
-"d": "People who are especially well informed about a subject.",
-"e": "The coffee cognoscenti of the house approve."
-},
-{
-"w": "compunction",
-"p": "noun",
-"d": "A feeling of guilt that prevents or follows wrongdoing.",
-"e": "He finished the milk without compunction."
-},
-{
-"w": "concatenation",
-"p": "noun",
-"d": "A series of linked things or events.",
-"e": "A concatenation of mishaps ruined dinner."
-},
-{
-"w": "contumacious",
-"p": "adjective",
-"d": "Stubbornly disobedient to authority.",
-"e": "The contumacious cat ignores every house rule."
-},
-{
-"w": "contretemps",
-"p": "noun",
-"d": "A minor dispute or an unfortunate, unexpected mishap.",
-"e": "A brief contretemps over the remote."
-},
-{
-"w": "convivial",
-"p": "adjective",
-"d": "Friendly, lively, and enjoyable.",
-"e": "A convivial dinner with the neighbors."
-},
-{
-"w": "coruscate",
-"p": "verb",
-"d": "To flash or sparkle; to be brilliantly witty.",
-"e": "Her jokes coruscated all evening."
-},
-{
-"w": "crapulent",
-"p": "adjective",
-"d": "Unwell from eating or drinking too much.",
-"e": "A crapulent Sunday morning."
-},
-{
-"w": "crepuscular",
-"p": "adjective",
-"d": "Relating to twilight; active at dawn or dusk.",
-"e": "Crepuscular mosquitoes swarm the patio."
-},
-{
-"w": "cupidity",
-"p": "noun",
-"d": "Greed for money or possessions.",
-"e": "Pure cupidity made him take the last slice."
-},
-{
-"w": "cynosure",
-"p": "noun",
-"d": "A person or thing that is the center of attention or admiration.",
-"e": "The new TV is the cynosure of the living room."
-},
-{
-"w": "dalliance",
-"p": "noun",
-"d": "A brief or casual involvement with something or someone.",
-"e": "A short dalliance with a keto diet."
-},
-{
-"w": "decorous",
-"p": "adjective",
-"d": "In keeping with good taste and propriety; well behaved.",
-"e": "A decorous dinner for the in-laws."
-},
-{
-"w": "defenestrate",
-"p": "verb",
-"d": "To throw someone or something out of a window.",
-"e": "I'm about to defenestrate that alarm clock."
-},
-{
-"w": "deleterious",
-"p": "adjective",
-"d": "Causing harm or damage.",
-"e": "Midnight snacks are deleterious to sleep."
-},
-{
-"w": "deliquesce",
-"p": "verb",
-"d": "To melt away; to become liquid by absorbing moisture from the air.",
-"e": "The ice cream deliquesced on the counter."
-},
-{
-"w": "demotic",
-"p": "adjective",
-"d": "Of or used by ordinary people; colloquial.",
-"e": "The demotic language of the group chat."
-},
-{
-"w": "desuetude",
-"p": "noun",
-"d": "A state of disuse.",
-"e": "The treadmill has fallen into desuetude."
-},
-{
-"w": "desultory",
-"p": "adjective",
-"d": "Lacking a plan, purpose, or enthusiasm.",
-"e": "A desultory attempt at tidying."
-},
-{
-"w": "diaphanous",
-"p": "adjective",
-"d": "Light, delicate, and translucent.",
-"e": "Diaphanous curtains in the sunroom."
-},
-{
-"w": "diffident",
-"p": "adjective",
-"d": "Modest or shy from a lack of self-confidence.",
-"e": "A diffident knock on the bathroom door."
-},
-{
-"w": "dilatory",
-"p": "adjective",
-"d": "Slow to act; intended to cause delay.",
-"e": "Dilatory about paying his share of the rent."
-},
-{
-"w": "dissemble",
-"p": "verb",
-"d": "To conceal one's true motives, feelings, or beliefs.",
-"e": "He dissembled when asked about the dent in the car."
-},
-{
-"w": "dyspeptic",
-"p": "adjective",
-"d": "Irritable and gloomy; originally, suffering from indigestion.",
-"e": "A dyspeptic mood after the bills arrived."
-},
-{
-"w": "ebullient",
-"p": "adjective",
-"d": "Cheerful and full of energy.",
-"e": "An ebullient greeting at the front door."
-},
-{
-"w": "eldritch",
-"p": "adjective",
-"d": "Weird, sinister, or ghostly.",
-"e": "An eldritch noise from the attic."
-},
-{
-"w": "eleemosynary",
-"p": "adjective",
-"d": "Relating to or supported by charity.",
-"e": "Leftovers handed out in an eleemosynary spirit."
-},
-{
-"w": "emollient",
-"p": "adjective",
-"d": "Soothing or calming; tending to soften.",
-"e": "An emollient apology ended the argument."
-},
-{
-"w": "empyrean",
-"p": "adjective",
-"d": "Belonging to the highest heaven; sublime.",
-"e": "An empyrean slice of key lime pie."
-},
-{
-"w": "encomium",
-"p": "noun",
-"d": "A speech or piece of writing that praises someone highly.",
-"e": "An encomium to the new coffee maker."
-},
-{
-"w": "enervate",
-"p": "verb",
-"d": "To drain someone of energy or vitality.",
-"e": "The August heat enervated everyone."
-},
-{
-"w": "ennui",
-"p": "noun",
-"d": "Listlessness and dissatisfaction arising from boredom.",
-"e": "Sunday-evening ennui on the couch."
-},
-{
-"w": "evanescent",
-"p": "adjective",
-"d": "Quickly fading or disappearing.",
-"e": "The evanescent joy of a clean kitchen."
-},
-{
-"w": "equanimity",
-"p": "noun",
-"d": "Mental calmness and composure, especially under stress.",
-"e": "She faced the flooded laundry room with equanimity."
-},
-{
-"w": "eructation",
-"p": "noun",
-"d": "The act of belching.",
-"e": "A loud eructation ended the meal."
-},
-{
-"w": "esurient",
-"p": "adjective",
-"d": "Hungry or greedy.",
-"e": "An esurient raid on the pantry."
-},
-{
-"w": "excoriate",
-"p": "verb",
-"d": "To criticize severely; literally, to strip off the skin.",
-"e": "The review excoriated my chili."
-},
-{
-"w": "execrable",
-"p": "adjective",
-"d": "Extremely bad or unpleasant.",
-"e": "Execrable Wi-Fi tonight."
-},
-{
-"w": "exiguous",
-"p": "adjective",
-"d": "Very small in size or amount; meager.",
-"e": "An exiguous slice of birthday cake."
-},
-{
-"w": "expatiate",
-"p": "verb",
-"d": "To speak or write at length on a subject.",
-"e": "He expatiated on the correct way to fold towels."
-},
-{
-"w": "extirpate",
-"p": "verb",
-"d": "To root out and destroy completely.",
-"e": "We must extirpate the fruit flies."
-},
-{
-"w": "factotum",
-"p": "noun",
-"d": "A helper who does all kinds of jobs.",
-"e": "The house factotum fixes everything."
-},
-{
-"w": "fastidious",
-"p": "adjective",
-"d": "Very attentive to accuracy and detail; hard to please.",
-"e": "Fastidious about how the dishwasher is loaded."
-},
-{
-"w": "feckless",
-"p": "adjective",
-"d": "Lacking initiative or strength of character; irresponsible.",
-"e": "A feckless attempt at assembling the shelf."
-},
-{
-"w": "fecund",
-"p": "adjective",
-"d": "Highly fertile; producing abundant growth or ideas.",
-"e": "The fecund herb garden on the balcony."
-},
-{
-"w": "fulminate",
-"p": "verb",
-"d": "To protest loudly and bitterly.",
-"e": "She fulminated about the parking situation."
-},
-{
-"w": "fustian",
-"p": "noun",
-"d": "Pompous or pretentious speech or writing.",
-"e": "The house rules are written in pure fustian."
-},
-{
-"w": "gainsay",
-"p": "verb",
-"d": "To deny or contradict.",
-"e": "No one can gainsay her lasagna skills."
-},
-{
-"w": "gallimaufry",
-"p": "noun",
-"d": "A confused jumble or medley of things.",
-"e": "A gallimaufry of leftovers in the fridge."
-},
-{
-"w": "garrulous",
-"p": "adjective",
-"d": "Excessively talkative, especially about trivial matters.",
-"e": "A garrulous neighbor at the mailbox."
-},
-{
-"w": "gormandize",
-"p": "verb",
-"d": "To eat greedily; to gorge.",
-"e": "We gormandized on Thanksgiving leftovers."
-},
-{
-"w": "grandiloquent",
-"p": "adjective",
-"d": "Pompous or extravagant in language or style.",
-"e": "A grandiloquent toast to the new couch."
-},
-{
-"w": "halcyon",
-"p": "adjective",
-"d": "Idyllically happy and peaceful, especially of a past time.",
-"e": "The halcyon days before the roof leaked."
-},
-{
-"w": "hebetude",
-"p": "noun",
-"d": "Mental dullness or sluggishness.",
-"e": "Post-lunch hebetude set in."
-},
-{
-"w": "hegemony",
-"p": "noun",
-"d": "Dominance or leadership of one group or person over others.",
-"e": "His hegemony over the TV remote."
-},
-{
-"w": "hirsute",
-"p": "adjective",
-"d": "Hairy.",
-"e": "A distressingly hirsute shower drain."
-},
-{
-"w": "histrionic",
-"p": "adjective",
-"d": "Overly theatrical or melodramatic.",
-"e": "A histrionic reaction to a small spider."
-},
-{
-"w": "iconoclast",
-"p": "noun",
-"d": "A person who attacks cherished beliefs or institutions.",
-"e": "The iconoclast who puts pineapple on pizza."
-},
-{
-"w": "idiosyncratic",
-"p": "adjective",
-"d": "Peculiar to an individual.",
-"e": "An idiosyncratic way of loading the dishwasher."
-},
-{
-"w": "ignominious",
-"p": "adjective",
-"d": "Deserving or causing public disgrace.",
-"e": "An ignominious defeat at Monopoly."
-},
-{
-"w": "imbroglio",
-"p": "noun",
-"d": "An extremely confused, complicated, or embarrassing situation.",
-"e": "The thermostat imbroglio continues."
-},
-{
-"w": "impecunious",
-"p": "adjective",
-"d": "Having little or no money.",
-"e": "Impecunious until payday."
-},
-{
-"w": "imperious",
-"p": "adjective",
-"d": "Arrogant and domineering; expecting to be obeyed.",
-"e": "An imperious demand for the last cookie."
-},
-{
-"w": "importune",
-"p": "verb",
-"d": "To harass someone with persistent requests.",
-"e": "The dog importunes us at every meal."
-},
-{
-"w": "impugn",
-"p": "verb",
-"d": "To dispute the truth, validity, or honesty of something.",
-"e": "Don't impugn my parallel parking."
-},
-{
-"w": "inchoate",
-"p": "adjective",
-"d": "Just begun and not yet fully formed.",
-"e": "An inchoate plan for the garden."
-},
-{
-"w": "incorrigible",
-"p": "adjective",
-"d": "Not able to be corrected or reformed.",
-"e": "An incorrigible late-night snacker."
-},
-{
-"w": "indefatigable",
-"p": "adjective",
-"d": "Tireless; persisting without flagging.",
-"e": "An indefatigable robot vacuum."
-},
-{
-"w": "ineffable",
-"p": "adjective",
-"d": "Too great or extreme to be expressed in words.",
-"e": "The ineffable joy of a cancelled meeting."
-},
-{
-"w": "inexorable",
-"p": "adjective",
-"d": "Impossible to stop or prevent.",
-"e": "The inexorable growth of the laundry pile."
-},
-{
-"w": "ingenuous",
-"p": "adjective",
-"d": "Innocent, unsuspecting, and candid.",
-"e": "An ingenuous question about who pays the bills."
-},
-{
-"w": "inimical",
-"p": "adjective",
-"d": "Tending to obstruct or harm; hostile.",
-"e": "Clutter is inimical to a calm mind."
-},
-{
-"w": "insouciant",
-"p": "adjective",
-"d": "Showing a casual lack of concern.",
-"e": "An insouciant shrug at the pile of dishes."
-},
-{
-"w": "internecine",
-"p": "adjective",
-"d": "Destructive to both sides; relating to conflict within a group.",
-"e": "Internecine warfare over the thermostat."
-},
-{
-"w": "intransigent",
-"p": "adjective",
-"d": "Unwilling to change one's views or to compromise.",
-"e": "Intransigent about the air-conditioning setting."
-},
-{
-"w": "inveigle",
-"p": "verb",
-"d": "To persuade someone by deception or flattery.",
-"e": "She inveigled me into cooking dinner."
-},
-{
-"w": "irascible",
-"p": "adjective",
-"d": "Easily angered; hot-tempered.",
-"e": "Irascible before breakfast."
-},
-{
-"w": "jejune",
-"p": "adjective",
-"d": "Naive and simplistic; also, dull and uninteresting.",
-"e": "A jejune argument about breakfast cereal."
-},
-{
-"w": "jeremiad",
-"p": "noun",
-"d": "A long, mournful complaint or list of woes.",
-"e": "A jeremiad about the electric bill."
-},
-{
-"w": "juggernaut",
-"p": "noun",
-"d": "A huge, powerful, and overwhelming force.",
-"e": "The laundry pile has become a juggernaut."
-},
-{
-"w": "kakistocracy",
-"p": "noun",
-"d": "Government by the least suitable or competent people.",
-"e": "Chore week was briefly a kakistocracy."
-},
-{
-"w": "lachrymose",
-"p": "adjective",
-"d": "Tearful or given to weeping.",
-"e": "A lachrymose movie night."
-},
-{
-"w": "laconic",
-"p": "adjective",
-"d": "Using very few words.",
-"e": "A laconic reply: 'k.'"
-},
-{
-"w": "largesse",
-"p": "noun",
-"d": "Generosity in giving money or gifts.",
-"e": "Thanks to his largesse, tonight's pizza is free."
-},
-{
-"w": "lassitude",
-"p": "noun",
-"d": "Physical or mental weariness; lack of energy.",
-"e": "Monday-morning lassitude."
-},
-{
-"w": "legerdemain",
-"p": "noun",
-"d": "Sleight of hand; skillful trickery or deception.",
-"e": "Remote-control legerdemain."
-},
-{
-"w": "limn",
-"p": "verb",
-"d": "To depict or describe in painting or words.",
-"e": "She limned the sunset from the patio."
-},
-{
-"w": "logorrhea",
-"p": "noun",
-"d": "Excessive and often incoherent talkativeness.",
-"e": "Coffee-fueled logorrhea at breakfast."
-},
-{
-"w": "lucubration",
-"p": "noun",
-"d": "Laborious study or work, especially late at night.",
-"e": "Late-night lucubrations at the kitchen table."
-},
-{
-"w": "lugubrious",
-"p": "adjective",
-"d": "Looking or sounding sad and dismal.",
-"e": "A lugubrious sigh at the empty fridge."
-},
-{
-"w": "machination",
-"p": "noun",
-"d": "A crafty scheme or plot.",
-"e": "Elaborate machinations to avoid dish duty."
-},
-{
-"w": "maladroit",
-"p": "adjective",
-"d": "Clumsy; inept.",
-"e": "A maladroit attempt to hang the shelves."
-},
-{
-"w": "malapropism",
-"p": "noun",
-"d": "The comic misuse of a word in place of a similar-sounding one.",
-"e": "'For all intensive purposes' is his favorite malapropism."
-},
-{
-"w": "malinger",
-"p": "verb",
-"d": "To fake or exaggerate illness to avoid work.",
-"e": "Malingering on cleaning day."
-},
-{
-"w": "mellifluous",
-"p": "adjective",
-"d": "Sweet and smooth; pleasant to hear.",
-"e": "A mellifluous doorbell chime."
-},
-{
-"w": "mendacious",
-"p": "adjective",
-"d": "Not telling the truth; lying.",
-"e": "A mendacious claim about doing the dishes."
-},
-{
-"w": "mendicant",
-"p": "noun",
-"d": "A beggar.",
-"e": "The dog becomes a mendicant at dinnertime."
-},
-{
-"w": "meretricious",
-"p": "adjective",
-"d": "Superficially attractive but having no real value.",
-"e": "A meretricious gadget from a late-night ad."
-},
-{
-"w": "minatory",
-"p": "adjective",
-"d": "Expressing or conveying a threat.",
-"e": "A minatory note taped to the fridge."
-},
-{
-"w": "misanthrope",
-"p": "noun",
-"d": "A person who dislikes humankind and avoids society.",
-"e": "A total misanthrope before coffee."
-},
-{
-"w": "modicum",
-"p": "noun",
-"d": "A small quantity of something desirable.",
-"e": "A modicum of quiet, please."
-},
-{
-"w": "mordant",
-"p": "adjective",
-"d": "Sharply critical or sarcastic; biting.",
-"e": "Mordant wit at the dinner table."
-},
-{
-"w": "mountebank",
-"p": "noun",
-"d": "A person who deceives others, especially to get their money; a charlatan.",
-"e": "A mountebank selling miracle mops."
-},
-{
-"w": "mulct",
-"p": "verb",
-"d": "To extract money from someone by a fine, a tax, or fraud.",
-"e": "Mulcted by the parking meter again."
-},
-{
-"w": "nescient",
-"p": "adjective",
-"d": "Lacking knowledge; ignorant.",
-"e": "Nescient about how the washing machine works."
-},
-{
-"w": "noisome",
-"p": "adjective",
-"d": "Having an extremely offensive smell; disagreeable.",
-"e": "A noisome smell from the trash can."
-},
-{
-"w": "nonplussed",
-"p": "adjective",
-"d": "So surprised and confused as to be unsure how to react.",
-"e": "Nonplussed by the empty fridge."
-},
-{
-"w": "obdurate",
-"p": "adjective",
-"d": "Stubbornly refusing to change one's opinion or course.",
-"e": "Obdurate about the thermostat setting."
-},
-{
-"w": "obloquy",
-"p": "noun",
-"d": "Strong public criticism, or the disgrace that results from it.",
-"e": "He faced obloquy for burning the toast."
-},
-{
-"w": "obsequious",
-"p": "adjective",
-"d": "Excessively eager to please or obey.",
-"e": "An obsequious offer to carry the groceries."
-},
-{
-"w": "obstreperous",
-"p": "adjective",
-"d": "Noisy and difficult to control.",
-"e": "An obstreperous party next door."
-},
-{
-"w": "officious",
-"p": "adjective",
-"d": "Annoyingly assertive of authority, especially in trivial matters.",
-"e": "An officious reminder about recycling."
-},
-{
-"w": "opprobrium",
-"p": "noun",
-"d": "Harsh criticism or public disgrace.",
-"e": "Opprobrium awaits whoever left the milk out."
-},
-{
-"w": "orotund",
-"p": "adjective",
-"d": "Full and imposing in sound; pompous in style.",
-"e": "An orotund toast at Thanksgiving."
-},
-{
-"w": "otiose",
-"p": "adjective",
-"d": "Serving no practical purpose; pointless.",
-"e": "An otiose debate about the toaster setting."
-},
-{
-"w": "palaver",
-"p": "noun",
-"d": "Prolonged, idle discussion; unnecessary fuss.",
-"e": "Such palaver over a light bulb."
-},
-{
-"w": "panegyric",
-"p": "noun",
-"d": "A public speech or text in praise of someone or something.",
-"e": "A panegyric to the new mattress."
-},
-{
-"w": "parsimonious",
-"p": "adjective",
-"d": "Extremely unwilling to spend money or use resources.",
-"e": "Parsimonious with the air conditioning."
-},
-{
-"w": "pellucid",
-"p": "adjective",
-"d": "Translucently clear; easily understood.",
-"e": "Pellucid instructions for the washer."
-},
-{
-"w": "penury",
-"p": "noun",
-"d": "Extreme poverty.",
-"e": "A week of penury before payday."
-},
-{
-"w": "peregrinate",
-"p": "verb",
-"d": "To travel or wander from place to place.",
-"e": "Peregrinating around the house looking for keys."
-},
-{
-"w": "perfidious",
-"p": "adjective",
-"d": "Deceitful and untrustworthy.",
-"e": "The perfidious cat stole my seat."
-},
-{
-"w": "perfunctory",
-"p": "adjective",
-"d": "Done with minimal effort or care, as a routine duty.",
-"e": "A perfunctory wipe of the counter."
-},
-{
-"w": "pernicious",
-"p": "adjective",
-"d": "Harmful, especially in a gradual or subtle way.",
-"e": "The pernicious creep of mold in the shower."
-},
-{
-"w": "perspicacious",
-"p": "adjective",
-"d": "Having keen insight and understanding.",
-"e": "A perspicacious guess about who ate the fries."
-},
-{
-"w": "petrichor",
-"p": "noun",
-"d": "The earthy smell produced when rain falls on dry ground.",
-"e": "Petrichor drifted in through the open window."
-},
-{
-"w": "phlegmatic",
-"p": "adjective",
-"d": "Having a calm, unemotional temperament.",
-"e": "A phlegmatic reaction to the power outage."
-},
-{
-"w": "pithy",
-"p": "adjective",
-"d": "Concise and forcefully expressive.",
-"e": "A pithy note: 'Dishes. Now.'"
-},
-{
-"w": "platitude",
-"p": "noun",
-"d": "A remark used too often to be interesting or meaningful.",
-"e": "'It is what it is' is his favorite platitude."
-},
-{
-"w": "plenipotentiary",
-"p": "noun",
-"d": "A person given full power to act on behalf of others.",
-"e": "She is the house plenipotentiary for landlord talks."
-},
-{
-"w": "plethora",
-"p": "noun",
-"d": "An excess or overabundance.",
-"e": "A plethora of mismatched socks."
-},
-{
-"w": "polemic",
-"p": "noun",
-"d": "A strong written or spoken attack on an idea or person.",
-"e": "A polemic against paper plates."
-},
-{
-"w": "pontificate",
-"p": "verb",
-"d": "To express opinions in a pompous, dogmatic way.",
-"e": "He pontificated about coffee beans."
-},
-{
-"w": "prevaricate",
-"p": "verb",
-"d": "To speak evasively; to avoid telling the whole truth.",
-"e": "He prevaricated about the broken mug."
-},
-{
-"w": "probity",
-"p": "noun",
-"d": "Strong moral principles; honesty and decency.",
-"e": "A person of probity always replaces the milk."
-},
-{
-"w": "proclivity",
-"p": "noun",
-"d": "A natural tendency to choose or do something regularly.",
-"e": "A proclivity for midnight snacks."
-},
-{
-"w": "prolix",
-"p": "adjective",
-"d": "Using too many words; tediously lengthy.",
-"e": "A prolix voicemail about the recycling."
 },
 {
 "w": "propinquity",
@@ -1050,556 +12,10 @@
 "e": "Propinquity to the fridge is everything."
 },
 {
-"w": "pugnacious",
+"w": "bucolic",
 "p": "adjective",
-"d": "Eager or quick to argue or fight.",
-"e": "Pugnacious about board game rules."
-},
-{
-"w": "pulchritude",
-"p": "noun",
-"d": "Physical beauty.",
-"e": "The pulchritude of a freshly made bed."
-},
-{
-"w": "punctilious",
-"p": "adjective",
-"d": "Showing great attention to detail or correct behavior.",
-"e": "Punctilious about splitting the bills."
-},
-{
-"w": "pusillanimous",
-"p": "adjective",
-"d": "Lacking courage or determination; timid.",
-"e": "Too pusillanimous to check the noise in the garage."
-},
-{
-"w": "quiescent",
-"p": "adjective",
-"d": "In a state of inactivity or dormancy.",
-"e": "The quiescent house at 3 a.m."
-},
-{
-"w": "quixotic",
-"p": "adjective",
-"d": "Exceedingly idealistic; unrealistic and impractical.",
-"e": "A quixotic plan to never order takeout again."
-},
-{
-"w": "quotidian",
-"p": "adjective",
-"d": "Of or occurring every day; ordinary.",
-"e": "The quotidian ritual of making coffee."
-},
-{
-"w": "raconteur",
-"p": "noun",
-"d": "A person who tells anecdotes in a skillful and amusing way.",
-"e": "The house raconteur holds court at dinner."
-},
-{
-"w": "rapacious",
-"p": "adjective",
-"d": "Aggressively greedy or grasping.",
-"e": "A rapacious raid on the snack drawer."
-},
-{
-"w": "recalcitrant",
-"p": "adjective",
-"d": "Stubbornly uncooperative toward authority or control.",
-"e": "A recalcitrant jar lid."
-},
-{
-"w": "recondite",
-"p": "adjective",
-"d": "Little known; abstruse and obscure.",
-"e": "Recondite trivia at game night."
-},
-{
-"w": "redolent",
-"p": "adjective",
-"d": "Strongly smelling of something; strongly suggestive of something.",
-"e": "A kitchen redolent of garlic."
-},
-{
-"w": "refulgent",
-"p": "adjective",
-"d": "Shining very brightly.",
-"e": "Refulgent string lights on the porch."
-},
-{
-"w": "remonstrate",
-"p": "verb",
-"d": "To make a forceful, reproachful protest.",
-"e": "She remonstrated about the noise."
-},
-{
-"w": "renascent",
-"p": "adjective",
-"d": "Becoming active or popular again.",
-"e": "A renascent interest in board games."
-},
-{
-"w": "repine",
-"p": "verb",
-"d": "To feel or express discontent; to fret.",
-"e": "No use repining over spilled milk."
-},
-{
-"w": "restive",
-"p": "adjective",
-"d": "Unable to keep still, especially from boredom or dissatisfaction.",
-"e": "A restive dog waiting for its walk."
-},
-{
-"w": "reticent",
-"p": "adjective",
-"d": "Not revealing one's thoughts or feelings readily.",
-"e": "Reticent about the dent in the car."
-},
-{
-"w": "ribald",
-"p": "adjective",
-"d": "Coarsely or irreverently humorous, especially about sex.",
-"e": "Ribald jokes after midnight."
-},
-{
-"w": "rodomontade",
-"p": "noun",
-"d": "Boastful or inflated talk or behavior.",
-"e": "Rodomontade about his grilling skills."
-},
-{
-"w": "rubicund",
-"p": "adjective",
-"d": "Having a ruddy, healthy-looking complexion.",
-"e": "Rubicund cheeks after the morning run."
-},
-{
-"w": "saccharine",
-"p": "adjective",
-"d": "Excessively sweet or sentimental.",
-"e": "A saccharine holiday movie."
-},
-{
-"w": "sagacious",
-"p": "adjective",
-"d": "Having keen discernment and sound judgment.",
-"e": "A sagacious decision to order pizza."
-},
-{
-"w": "salubrious",
-"p": "adjective",
-"d": "Health-giving; pleasant and wholesome.",
-"e": "Salubrious morning air on the balcony."
-},
-{
-"w": "sanguine",
-"p": "adjective",
-"d": "Optimistic, especially in a difficult situation.",
-"e": "Sanguine about getting the deposit back."
-},
-{
-"w": "sardonic",
-"p": "adjective",
-"d": "Grimly mocking or cynical.",
-"e": "A sardonic 'great job' at the burnt toast."
-},
-{
-"w": "saturnine",
-"p": "adjective",
-"d": "Gloomy, dark, and brooding in temperament.",
-"e": "A saturnine mood on Monday morning."
-},
-{
-"w": "schadenfreude",
-"p": "noun",
-"d": "Pleasure derived from another person's misfortune.",
-"e": "A flash of schadenfreude when he lost at cards."
-},
-{
-"w": "scintilla",
-"p": "noun",
-"d": "A tiny trace or spark of something.",
-"e": "Not a scintilla of coffee left."
-},
-{
-"w": "sedulous",
-"p": "adjective",
-"d": "Showing dedication and diligence.",
-"e": "Sedulous care of the houseplants."
-},
-{
-"w": "sententious",
-"p": "adjective",
-"d": "Given to moralizing in a pompous way.",
-"e": "A sententious lecture on recycling."
-},
-{
-"w": "sequacious",
-"p": "adjective",
-"d": "Inclined to follow others without independent thought.",
-"e": "A sequacious vote for pizza, again."
-},
-{
-"w": "sesquipedalian",
-"p": "adjective",
-"d": "Characterized by long words; long-winded.",
-"e": "This sesquipedalian word of the day."
-},
-{
-"w": "simulacrum",
-"p": "noun",
-"d": "An image or representation; a superficial imitation.",
-"e": "A sad simulacrum of homemade bread."
-},
-{
-"w": "sinecure",
-"p": "noun",
-"d": "A position that requires little work but gives status or pay.",
-"e": "Being 'head of snacks' is a sinecure."
-},
-{
-"w": "solecism",
-"p": "noun",
-"d": "A grammatical mistake; a breach of etiquette.",
-"e": "Double-dipping is a social solecism."
-},
-{
-"w": "solipsism",
-"p": "noun",
-"d": "The view that only one's own mind is sure to exist; extreme self-absorption.",
-"e": "Pure solipsism to use up all the hot water."
-},
-{
-"w": "somnambulist",
-"p": "noun",
-"d": "A sleepwalker.",
-"e": "The somnambulist raided the fridge at 3 a.m."
-},
-{
-"w": "soporific",
-"p": "adjective",
-"d": "Tending to induce drowsiness or sleep.",
-"e": "A soporific documentary about moss."
-},
-{
-"w": "spurious",
-"p": "adjective",
-"d": "False or fake; not what it appears to be.",
-"e": "A spurious excuse about the lost keys."
-},
-{
-"w": "stentorian",
-"p": "adjective",
-"d": "Loud and powerful (of a voice).",
-"e": "A stentorian call of 'Dinner!'"
-},
-{
-"w": "stolid",
-"p": "adjective",
-"d": "Calm, dependable, and showing little emotion.",
-"e": "A stolid response to the burst pipe."
-},
-{
-"w": "strident",
-"p": "adjective",
-"d": "Loud and harsh; forceful in presenting a view.",
-"e": "A strident smoke alarm."
-},
-{
-"w": "stultify",
-"p": "verb",
-"d": "To make someone lose enthusiasm, especially through tedious routine.",
-"e": "Endless spreadsheets stultify the mind."
-},
-{
-"w": "subterfuge",
-"p": "noun",
-"d": "Deceit used to achieve a goal.",
-"e": "Subterfuge to skip dish duty."
-},
-{
-"w": "supercilious",
-"p": "adjective",
-"d": "Behaving as though one is superior to others.",
-"e": "A supercilious cat on the counter."
-},
-{
-"w": "supine",
-"p": "adjective",
-"d": "Lying face upward; also, passive or inactive.",
-"e": "Supine on the couch all afternoon."
-},
-{
-"w": "surfeit",
-"p": "noun",
-"d": "An excessive amount of something.",
-"e": "A surfeit of Thanksgiving leftovers."
-},
-{
-"w": "susurrus",
-"p": "noun",
-"d": "A whispering or rustling sound.",
-"e": "The soft susurrus of the ceiling fan."
-},
-{
-"w": "sybarite",
-"p": "noun",
-"d": "A person devoted to luxury and pleasure.",
-"e": "A true sybarite with a heated blanket."
-},
-{
-"w": "sycophant",
-"p": "noun",
-"d": "A person who flatters someone powerful to gain advantage.",
-"e": "The dog turns sycophant at dinnertime."
-},
-{
-"w": "taciturn",
-"p": "adjective",
-"d": "Reserved or uncommunicative in speech.",
-"e": "Taciturn until after coffee."
-},
-{
-"w": "tatterdemalion",
-"p": "adjective",
-"d": "Ragged or dilapidated in appearance.",
-"e": "A tatterdemalion couch cushion."
-},
-{
-"w": "temerity",
-"p": "noun",
-"d": "Excessive confidence or boldness; audacity.",
-"e": "He had the temerity to take the last slice."
-},
-{
-"w": "tendentious",
-"p": "adjective",
-"d": "Promoting a particular, often controversial, point of view.",
-"e": "A tendentious summary of who does the most chores."
-},
-{
-"w": "tenebrous",
-"p": "adjective",
-"d": "Dark and shadowy; obscure.",
-"e": "The tenebrous back corner of the garage."
-},
-{
-"w": "tergiversate",
-"p": "verb",
-"d": "To make evasive or contradictory statements; to change sides.",
-"e": "He tergiversated about the dinner plans."
-},
-{
-"w": "timorous",
-"p": "adjective",
-"d": "Showing nervousness or a lack of confidence.",
-"e": "A timorous peek into the old leftovers."
-},
-{
-"w": "tintinnabulation",
-"p": "noun",
-"d": "A ringing or tinkling sound, as of bells.",
-"e": "The tintinnabulation of the wind chimes."
-},
-{
-"w": "torpor",
-"p": "noun",
-"d": "A state of physical or mental inactivity; lethargy.",
-"e": "Post-Thanksgiving torpor."
-},
-{
-"w": "tractable",
-"p": "adjective",
-"d": "Easy to control or influence.",
-"e": "A surprisingly tractable puppy."
-},
-{
-"w": "transmogrify",
-"p": "verb",
-"d": "To transform in a surprising or magical way.",
-"e": "Leftovers transmogrified into soup."
-},
-{
-"w": "tremulous",
-"p": "adjective",
-"d": "Shaking slightly; timid or nervous.",
-"e": "A tremulous voice asking for a rent extension."
-},
-{
-"w": "truculent",
-"p": "adjective",
-"d": "Eager to argue or fight; aggressively defiant.",
-"e": "A truculent goose at the park."
-},
-{
-"w": "turpitude",
-"p": "noun",
-"d": "Depravity; wickedness.",
-"e": "The moral turpitude of eating someone's labeled leftovers."
-},
-{
-"w": "ubiquitous",
-"p": "adjective",
-"d": "Present or found everywhere.",
-"e": "Ubiquitous dog hair."
-},
-{
-"w": "ululate",
-"p": "verb",
-"d": "To howl or wail, often as an expression of strong emotion.",
-"e": "The dog ululated along with the sirens."
-},
-{
-"w": "umbrageous",
-"p": "adjective",
-"d": "Giving shade; also, easily offended.",
-"e": "An umbrageous spot under the palm tree."
-},
-{
-"w": "unctuous",
-"p": "adjective",
-"d": "Excessively flattering or ingratiating; oily.",
-"e": "An unctuous salesman at the door."
-},
-{
-"w": "usufruct",
-"p": "noun",
-"d": "The right to use another's property without damaging it.",
-"e": "We have usufruct of the landlord's grill."
-},
-{
-"w": "vacillate",
-"p": "verb",
-"d": "To waver between different opinions or actions.",
-"e": "Vacillating between pizza and tacos."
-},
-{
-"w": "vainglorious",
-"p": "adjective",
-"d": "Excessively proud of oneself; boastful.",
-"e": "A vainglorious victory dance after cards."
-},
-{
-"w": "vapid",
-"p": "adjective",
-"d": "Offering nothing stimulating or challenging; bland.",
-"e": "A vapid reality show."
-},
-{
-"w": "vellicate",
-"p": "verb",
-"d": "To twitch, or to cause to twitch.",
-"e": "His eye vellicated at the mess."
-},
-{
-"w": "venal",
-"p": "adjective",
-"d": "Open to bribery; motivated by money.",
-"e": "A venal referee bought with cookies."
-},
-{
-"w": "veracious",
-"p": "adjective",
-"d": "Speaking or representing the truth.",
-"e": "A veracious account of who broke the plate."
-},
-{
-"w": "verisimilitude",
-"p": "noun",
-"d": "The appearance of being true or real.",
-"e": "Fake plants with impressive verisimilitude."
-},
-{
-"w": "vertiginous",
-"p": "adjective",
-"d": "Extremely high or steep; causing dizziness.",
-"e": "A vertiginous pile of laundry."
-},
-{
-"w": "vicissitude",
-"p": "noun",
-"d": "A change of circumstances, usually an unwelcome one.",
-"e": "The vicissitudes of the Wi-Fi."
-},
-{
-"w": "vituperate",
-"p": "verb",
-"d": "To blame or insult someone in harsh, abusive language.",
-"e": "He vituperated the printer."
-},
-{
-"w": "vociferous",
-"p": "adjective",
-"d": "Expressing opinions loudly and forcefully.",
-"e": "Vociferous complaints about the heat."
-},
-{
-"w": "voluble",
-"p": "adjective",
-"d": "Speaking fluently, readily, and at length.",
-"e": "A voluble guest at dinner."
-},
-{
-"w": "waggish",
-"p": "adjective",
-"d": "Playfully humorous or mischievous.",
-"e": "A waggish note on the fridge."
-},
-{
-"w": "wheedle",
-"p": "verb",
-"d": "To use flattery or coaxing to get something.",
-"e": "She wheedled a second dessert."
-},
-{
-"w": "winsome",
-"p": "adjective",
-"d": "Attractive or appealing in a fresh, innocent way.",
-"e": "A winsome smile from the puppy."
-},
-{
-"w": "xenial",
-"p": "adjective",
-"d": "Relating to hospitality between host and guest.",
-"e": "A xenial welcome for the new housemate."
-},
-{
-"w": "zealot",
-"p": "noun",
-"d": "A person who is fanatical in pursuit of their ideals.",
-"e": "A recycling zealot."
-},
-{
-"w": "zeugma",
-"p": "noun",
-"d": "A figure of speech in which one word applies to two others in different senses.",
-"e": "'He lost his keys and his temper' is a zeugma."
-},
-{
-"w": "abecedarian",
-"p": "noun",
-"d": "A person learning the alphabet; a beginner.",
-"e": "An abecedarian in the kitchen."
-},
-{
-"w": "absquatulate",
-"p": "verb",
-"d": "To leave abruptly.",
-"e": "He absquatulated just before the dishes."
-},
-{
-"w": "accismus",
-"p": "noun",
-"d": "Pretending to refuse something one actually wants.",
-"e": "Her 'no dessert for me' was pure accismus."
-},
-{
-"w": "agelast",
-"p": "noun",
-"d": "A person who never laughs.",
-"e": "Even the agelast laughed at the cat video."
+"d": "Relating to the pleasant aspects of countryside life.",
+"e": "A bucolic picnic by the lake."
 },
 {
 "w": "anfractuous",
@@ -1608,322 +24,16 @@
 "e": "An anfractuous route to the grocery store."
 },
 {
-"w": "apophasis",
-"p": "noun",
-"d": "Raising a subject by saying it will not be mentioned.",
-"e": "'I won't mention the dishes' is apophasis."
+"w": "tatterdemalion",
+"p": "adjective",
+"d": "Ragged or dilapidated in appearance.",
+"e": "A tatterdemalion couch cushion."
 },
 {
-"w": "apricate",
+"w": "vacillate",
 "p": "verb",
-"d": "To bask in the sun.",
-"e": "The cat apricates on the windowsill."
-},
-{
-"w": "aristarch",
-"p": "noun",
-"d": "A severe critic.",
-"e": "The house aristarch of everyone's cooking."
-},
-{
-"w": "badinage",
-"p": "noun",
-"d": "Humorous or witty conversation.",
-"e": "Breakfast badinage."
-},
-{
-"w": "bibulous",
-"p": "adjective",
-"d": "Excessively fond of drinking alcohol.",
-"e": "A bibulous New Year's Eve."
-},
-{
-"w": "billingsgate",
-"p": "noun",
-"d": "Coarsely abusive language.",
-"e": "Billingsgate erupted over the parking spot."
-},
-{
-"w": "borborygmus",
-"p": "noun",
-"d": "A rumbling or gurgling noise from the intestines.",
-"e": "Borborygmus during the quiet movie scene."
-},
-{
-"w": "brobdingnagian",
-"p": "adjective",
-"d": "Gigantic; enormous.",
-"e": "A brobdingnagian pile of laundry."
-},
-{
-"w": "cacoethes",
-"p": "noun",
-"d": "An irresistible urge to do something inadvisable.",
-"e": "A cacoethes for online shopping."
-},
-{
-"w": "callithumpian",
-"p": "adjective",
-"d": "Like a noisy, boisterous parade.",
-"e": "A callithumpian birthday celebration."
-},
-{
-"w": "catawampus",
-"p": "adjective",
-"d": "Askew; not in line.",
-"e": "The rug is catawampus again."
-},
-{
-"w": "chiaroscuro",
-"p": "noun",
-"d": "Strong contrast between light and dark, especially in art.",
-"e": "Candlelit chiaroscuro at dinner."
-},
-{
-"w": "chthonic",
-"p": "adjective",
-"d": "Relating to or inhabiting the underworld.",
-"e": "Chthonic noises from the basement."
-},
-{
-"w": "claque",
-"p": "noun",
-"d": "A group of hired or fawning applauders.",
-"e": "His claque cheered his pancake flip."
-},
-{
-"w": "collywobbles",
-"p": "noun",
-"d": "Stomach pain or queasiness; nervousness.",
-"e": "Pre-exam collywobbles."
-},
-{
-"w": "comestible",
-"p": "noun",
-"d": "An item of food.",
-"e": "The comestibles are in the pantry."
-},
-{
-"w": "cruciverbalist",
-"p": "noun",
-"d": "A person who solves or constructs crossword puzzles.",
-"e": "The house cruciverbalist finished in ten minutes."
-},
-{
-"w": "defalcate",
-"p": "verb",
-"d": "To embezzle money held in trust.",
-"e": "Someone defalcated the snack fund."
-},
-{
-"w": "deipnosophist",
-"p": "noun",
-"d": "A person skilled in dinner-table conversation.",
-"e": "Our resident deipnosophist."
-},
-{
-"w": "embonpoint",
-"p": "noun",
-"d": "Plumpness of a person's figure.",
-"e": "Holiday embonpoint."
-},
-{
-"w": "estivate",
-"p": "verb",
-"d": "To spend a hot summer in a dormant or resting state.",
-"e": "The dog estivates under the AC vent."
-},
-{
-"w": "fanfaronade",
-"p": "noun",
-"d": "Arrogant or boastful talk; bluster.",
-"e": "Fanfaronade after winning Uno."
-},
-{
-"w": "frisson",
-"p": "noun",
-"d": "A sudden strong feeling of excitement or fear; a thrill.",
-"e": "A frisson as the oven timer went off."
-},
-{
-"w": "fugacious",
-"p": "adjective",
-"d": "Fleeting; tending to disappear.",
-"e": "The fugacious quiet of the house."
-},
-{
-"w": "gasconade",
-"p": "noun",
-"d": "Extravagant boasting.",
-"e": "Gasconade about his chili recipe."
-},
-{
-"w": "gourmand",
-"p": "noun",
-"d": "A person who enjoys eating, often to excess.",
-"e": "The house gourmand claims the leftovers."
-},
-{
-"w": "hiraeth",
-"p": "noun",
-"d": "A Welsh word for longing for a home one cannot return to.",
-"e": "Hiraeth for the old apartment."
-},
-{
-"w": "hobbledehoy",
-"p": "noun",
-"d": "A clumsy or awkward youth.",
-"e": "A hobbledehoy tripping over the rug."
-},
-{
-"w": "hypnopompic",
-"p": "adjective",
-"d": "Relating to the drowsy state just before waking.",
-"e": "Hypnopompic confusion at the alarm."
-},
-{
-"w": "hypnagogic",
-"p": "adjective",
-"d": "Relating to the drowsy state just before falling asleep.",
-"e": "Hypnagogic thoughts about breakfast."
-},
-{
-"w": "impignorate",
-"p": "verb",
-"d": "To pledge or pawn.",
-"e": "I'd impignorate my guitar for good tacos."
-},
-{
-"w": "jentacular",
-"p": "adjective",
-"d": "Relating to breakfast.",
-"e": "Jentacular pancakes for everyone."
-},
-{
-"w": "kerfuffle",
-"p": "noun",
-"d": "A commotion or fuss, especially over conflicting views.",
-"e": "A kerfuffle over the thermostat."
-},
-{
-"w": "lagniappe",
-"p": "noun",
-"d": "A small bonus gift given with a purchase.",
-"e": "A free cookie as lagniappe."
-},
-{
-"w": "lethologica",
-"p": "noun",
-"d": "The inability to recall a particular word or name.",
-"e": "Lethologica struck mid-story."
-},
-{
-"w": "lollygag",
-"p": "verb",
-"d": "To spend time aimlessly; to dawdle.",
-"e": "No lollygagging on chore day."
-},
-{
-"w": "mammothrept",
-"p": "noun",
-"d": "A spoiled child.",
-"e": "The cat is a total mammothrept."
-},
-{
-"w": "mumpsimus",
-"p": "noun",
-"d": "A stubborn adherence to a custom or error despite evidence it is wrong.",
-"e": "A mumpsimus about how to fold towels."
-},
-{
-"w": "nidificate",
-"p": "verb",
-"d": "To build a nest.",
-"e": "Birds nidificating in the gutter."
-},
-{
-"w": "nudiustertian",
-"p": "adjective",
-"d": "Relating to the day before yesterday.",
-"e": "Nudiustertian leftovers."
-},
-{
-"w": "objurgate",
-"p": "verb",
-"d": "To rebuke severely; to scold.",
-"e": "She objurgated the leaky faucet."
-},
-{
-"w": "oneiric",
-"p": "adjective",
-"d": "Relating to dreams or dreaming.",
-"e": "An oneiric haze on Sunday morning."
-},
-{
-"w": "opsimath",
-"p": "noun",
-"d": "A person who begins to learn or study late in life.",
-"e": "An opsimath learning to cook."
-},
-{
-"w": "oscitancy",
-"p": "noun",
-"d": "Drowsiness, as shown by yawning; dullness.",
-"e": "Afternoon oscitancy."
-},
-{
-"w": "pandiculation",
-"p": "noun",
-"d": "Stretching and yawning, especially on waking.",
-"e": "Morning pandiculation on the couch."
-},
-{
-"w": "parvenu",
-"p": "noun",
-"d": "A person who has recently gained wealth or status but lacks its manners.",
-"e": "A parvenu with a new espresso machine."
-},
-{
-"w": "perendinate",
-"p": "verb",
-"d": "To put off until the day after tomorrow.",
-"e": "I'll perendinate the vacuuming."
-},
-{
-"w": "persiflage",
-"p": "noun",
-"d": "Light and slightly mocking banter.",
-"e": "Persiflage over the burnt toast."
-},
-{
-"w": "philtrum",
-"p": "noun",
-"d": "The vertical groove between the nose and the upper lip.",
-"e": "A milk mustache right in the philtrum."
-},
-{
-"w": "pogonotrophy",
-"p": "noun",
-"d": "The growing of a beard.",
-"e": "Winter pogonotrophy has begun."
-},
-{
-"w": "pother",
-"p": "noun",
-"d": "A commotion or fuss.",
-"e": "A pother over the lost remote."
-},
-{
-"w": "quidnunc",
-"p": "noun",
-"d": "An inquisitive and gossipy person.",
-"e": "The neighborhood quidnunc."
-},
-{
-"w": "rapscallion",
-"p": "noun",
-"d": "A mischievous person; a rascal.",
-"e": "The rapscallion stole the last fry."
+"d": "To waver between different opinions or actions.",
+"e": "Vacillating between pizza and tacos."
 },
 {
 "w": "recumbentibus",
@@ -1932,112 +42,100 @@
 "e": "Her comeback was a recumbentibus."
 },
 {
-"w": "residuum",
+"w": "solipsism",
 "p": "noun",
-"d": "Something that remains after a process; a residue.",
-"e": "A residuum of rice stuck to the pot."
+"d": "The view that only one's own mind is sure to exist; extreme self-absorption.",
+"e": "Pure solipsism to use up all the hot water."
 },
 {
-"w": "resipiscence",
+"w": "usufruct",
 "p": "noun",
-"d": "Recognition of one's own error; a return to a better frame of mind.",
-"e": "A moment of resipiscence about the dishes."
+"d": "The right to use another's property without damaging it.",
+"e": "We have usufruct of the landlord's grill."
 },
 {
-"w": "rigmarole",
-"p": "noun",
-"d": "A lengthy and complicated procedure.",
-"e": "The rigmarole of setting up the new TV."
-},
-{
-"w": "scofflaw",
-"p": "noun",
-"d": "A person who flouts rules, especially minor ones.",
-"e": "A parking scofflaw."
-},
-{
-"w": "sciolist",
-"p": "noun",
-"d": "A person who pretends to be knowledgeable.",
-"e": "The wine sciolist at dinner."
-},
-{
-"w": "selcouth",
+"w": "decorous",
 "p": "adjective",
-"d": "Unfamiliar, rare, and strange, yet marvelous.",
-"e": "A selcouth cold snap in Fort Lauderdale."
+"d": "In keeping with good taste and propriety; well behaved.",
+"e": "A decorous dinner for the in-laws."
 },
 {
-"w": "snollygoster",
+"w": "concatenation",
 "p": "noun",
-"d": "A shrewd, unprincipled person, especially a politician.",
-"e": "The snollygoster who rigged the chore wheel."
+"d": "A series of linked things or events.",
+"e": "A concatenation of mishaps ruined dinner."
 },
 {
-"w": "sough",
+"w": "proclivity",
+"p": "noun",
+"d": "A natural tendency to choose or do something regularly.",
+"e": "A proclivity for midnight snacks."
+},
+{
+"w": "zealot",
+"p": "noun",
+"d": "A person who is fanatical in pursuit of their ideals.",
+"e": "A recycling zealot."
+},
+{
+"w": "compunction",
+"p": "noun",
+"d": "A feeling of guilt that prevents or follows wrongdoing.",
+"e": "He finished the milk without compunction."
+},
+{
+"w": "fecund",
+"p": "adjective",
+"d": "Highly fertile; producing abundant growth or ideas.",
+"e": "The fecund herb garden on the balcony."
+},
+{
+"w": "defenestrate",
 "p": "verb",
-"d": "To make a soft moaning or rushing sound, as wind in trees.",
-"e": "Wind soughing through the palms."
+"d": "To throw someone or something out of a window.",
+"e": "I'm about to defenestrate that alarm clock."
 },
 {
-"w": "spoonerism",
-"p": "noun",
-"d": "A slip in which the first sounds of two words are swapped.",
-"e": "'Tease my ears' is a spoonerism."
-},
-{
-"w": "sprezzatura",
-"p": "noun",
-"d": "Effortless grace that conceals the effort behind it.",
-"e": "Sprezzatura in plating the pasta."
-},
-{
-"w": "ultracrepidarian",
+"w": "avuncular",
 "p": "adjective",
-"d": "Giving opinions on matters beyond one's knowledge.",
-"e": "Ultracrepidarian advice about the car engine."
+"d": "Kind and friendly toward someone younger, like an uncle.",
+"e": "Avuncular advice on unclogging the sink."
 },
 {
-"w": "uxorious",
+"w": "salubrious",
 "p": "adjective",
-"d": "Excessively fond of or submissive to one's wife.",
-"e": "An uxorious anniversary toast."
+"d": "Health-giving; pleasant and wholesome.",
+"e": "Salubrious morning air on the balcony."
 },
 {
-"w": "velleity",
-"p": "noun",
-"d": "A wish too weak to lead to action.",
-"e": "A velleity to go to the gym."
+"w": "beleaguered",
+"p": "adjective",
+"d": "Beset by difficulties; under constant pressure.",
+"e": "The beleaguered dishwasher runs three times a day."
 },
 {
-"w": "vilipend",
+"w": "attenuate",
 "p": "verb",
-"d": "To belittle or treat as worthless.",
-"e": "Don't vilipend my cooking."
+"d": "To reduce the force, effect, or value of something.",
+"e": "Earplugs attenuate the neighbor's music."
 },
 {
-"w": "widdershins",
-"p": "adverb",
-"d": "In a direction contrary to the sun's course; counterclockwise.",
-"e": "Stir the soup widdershins for luck."
-},
-{
-"w": "wabbit",
-"p": "adjective",
-"d": "Exhausted or slightly unwell (Scottish).",
-"e": "Feeling wabbit after moving day."
-},
-{
-"w": "xenophile",
+"w": "dalliance",
 "p": "noun",
-"d": "A person attracted to foreign peoples, cultures, or customs.",
-"e": "The house xenophile cooks a new cuisine every week."
+"d": "A brief or casual involvement with something or someone.",
+"e": "A short dalliance with a keto diet."
 },
 {
-"w": "yclept",
+"w": "tendentious",
 "p": "adjective",
-"d": "By the name of; called (archaic).",
-"e": "A cat yclept Biscuit."
+"d": "Promoting a particular, often controversial, point of view.",
+"e": "A tendentious summary of who does the most chores."
+},
+{
+"w": "absquatulate",
+"p": "verb",
+"d": "To leave abruptly.",
+"e": "He absquatulated just before the dishes."
 },
 {
 "w": "zugzwang",
@@ -2046,28 +144,64 @@
 "e": "Zugzwang: every option ends with doing the dishes."
 },
 {
-"w": "apophenia",
-"p": "noun",
-"d": "The tendency to see meaningful connections between unrelated things.",
-"e": "Apophenia: sure the Wi-Fi dies whenever he showers."
+"w": "vertiginous",
+"p": "adjective",
+"d": "Extremely high or steep; causing dizziness.",
+"e": "A vertiginous pile of laundry."
 },
 {
-"w": "pareidolia",
+"w": "frisson",
 "p": "noun",
-"d": "The tendency to see patterns, especially faces, in random images.",
-"e": "Pareidolia: the outlet looks shocked."
+"d": "A sudden strong feeling of excitement or fear; a thrill.",
+"e": "A frisson as the oven timer went off."
 },
 {
-"w": "ataraxia",
-"p": "noun",
-"d": "A state of serene calmness.",
-"e": "Ataraxia in a hot bath."
+"w": "minatory",
+"p": "adjective",
+"d": "Expressing or conveying a threat.",
+"e": "A minatory note taped to the fridge."
 },
 {
-"w": "akrasia",
+"w": "transmogrify",
+"p": "verb",
+"d": "To transform in a surprising or magical way.",
+"e": "Leftovers transmogrified into soup."
+},
+{
+"w": "factotum",
 "p": "noun",
-"d": "Acting against one's better judgment through weakness of will.",
-"e": "Akrasia at the cookie jar."
+"d": "A helper who does all kinds of jobs.",
+"e": "The house factotum fixes everything."
+},
+{
+"w": "quidnunc",
+"p": "noun",
+"d": "An inquisitive and gossipy person.",
+"e": "The neighborhood quidnunc."
+},
+{
+"w": "brobdingnagian",
+"p": "adjective",
+"d": "Gigantic; enormous.",
+"e": "A brobdingnagian pile of laundry."
+},
+{
+"w": "amanuensis",
+"p": "noun",
+"d": "A person employed to write from dictation or to copy documents.",
+"e": "I'm not your amanuensis; write the shopping list yourself."
+},
+{
+"w": "cacoethes",
+"p": "noun",
+"d": "An irresistible urge to do something inadvisable.",
+"e": "A cacoethes for online shopping."
+},
+{
+"w": "resipiscence",
+"p": "noun",
+"d": "Recognition of one's own error; a return to a better frame of mind.",
+"e": "A moment of resipiscence about the dishes."
 },
 {
 "w": "anomie",
@@ -2076,82 +210,82 @@
 "e": "Holiday-week anomie."
 },
 {
-"w": "aporia",
-"p": "noun",
-"d": "An irresolvable contradiction; a state of puzzlement.",
-"e": "Aporia over what to watch tonight."
+"w": "defalcate",
+"p": "verb",
+"d": "To embezzle money held in trust.",
+"e": "Someone defalcated the snack fund."
 },
 {
-"w": "eudaimonia",
+"w": "borborygmus",
 "p": "noun",
-"d": "A state of flourishing and well-being.",
-"e": "Eudaimonia on a lazy Saturday."
+"d": "A rumbling or gurgling noise from the intestines.",
+"e": "Borborygmus during the quiet movie scene."
 },
 {
-"w": "acedia",
-"p": "noun",
-"d": "Spiritual or mental sloth; apathy.",
-"e": "Sunday acedia."
+"w": "vituperate",
+"p": "verb",
+"d": "To blame or insult someone in harsh, abusive language.",
+"e": "He vituperated the printer."
 },
 {
-"w": "verdigris",
+"w": "circumlocution",
 "p": "noun",
-"d": "A green or bluish patina formed on copper, brass, or bronze.",
-"e": "Verdigris on the old faucet."
+"d": "Using many words where fewer would do, especially to be evasive.",
+"e": "After much circumlocution, he admitted eating the cake."
 },
 {
-"w": "palimpsest",
-"p": "noun",
-"d": "Something reused or altered but still bearing traces of its earlier form.",
-"e": "The fridge whiteboard is a palimpsest of old lists."
+"w": "insouciant",
+"p": "adjective",
+"d": "Showing a casual lack of concern.",
+"e": "An insouciant shrug at the pile of dishes."
 },
 {
-"w": "pentimento",
+"w": "lucubration",
 "p": "noun",
-"d": "A visible trace of earlier work beneath a layer of paint.",
-"e": "A pentimento of the old wall color."
+"d": "Laborious study or work, especially late at night.",
+"e": "Late-night lucubrations at the kitchen table."
 },
 {
-"w": "tchotchke",
-"p": "noun",
-"d": "A small, cheap decorative object; a trinket.",
-"e": "Tchotchkes crowd every shelf."
+"w": "refulgent",
+"p": "adjective",
+"d": "Shining very brightly.",
+"e": "Refulgent string lights on the porch."
 },
 {
-"w": "kludge",
-"p": "noun",
-"d": "A clumsy but effective improvised solution.",
-"e": "The shower rail is a kludge of tape and hope."
+"w": "jejune",
+"p": "adjective",
+"d": "Naive and simplistic; also, dull and uninteresting.",
+"e": "A jejune argument about breakfast cereal."
 },
 {
-"w": "gewgaw",
+"w": "claque",
 "p": "noun",
-"d": "A showy but useless or worthless thing.",
-"e": "Gewgaws from the dollar store."
+"d": "A group of hired or fawning applauders.",
+"e": "His claque cheered his pancake flip."
 },
 {
-"w": "bricolage",
+"w": "badinage",
 "p": "noun",
-"d": "Something created from whatever materials are at hand.",
-"e": "A dinner of fridge bricolage."
+"d": "Humorous or witty conversation.",
+"e": "Breakfast badinage."
 },
 {
-"w": "miasma",
-"p": "noun",
-"d": "A highly unpleasant or unhealthy smell or vapor.",
-"e": "A miasma from the trash can."
+"w": "pernicious",
+"p": "adjective",
+"d": "Harmful, especially in a gradual or subtle way.",
+"e": "The pernicious creep of mold in the shower."
 },
 {
-"w": "fetor",
-"p": "noun",
-"d": "A strong, foul smell.",
-"e": "The fetor of forgotten leftovers."
+"w": "contumacious",
+"p": "adjective",
+"d": "Stubbornly disobedient to authority.",
+"e": "The contumacious cat ignores every house rule."
 },
 {
-"w": "effluvium",
-"p": "noun",
-"d": "An unpleasant or harmful odor or discharge.",
-"e": "The effluvium from the gym bag."
+"w": "officious",
+"p": "adjective",
+"d": "Annoyingly assertive of authority, especially in trivial matters.",
+"e": "An officious reminder about recycling."
 },
 {
 "w": "frowsty",
@@ -2160,40 +294,28 @@
 "e": "A frowsty room after the party."
 },
 {
-"w": "fug",
-"p": "noun",
-"d": "A warm, stuffy, or smoky atmosphere in a room.",
-"e": "Open a window and clear the fug."
+"w": "mulct",
+"p": "verb",
+"d": "To extract money from someone by a fine, a tax, or fraud.",
+"e": "Mulcted by the parking meter again."
 },
 {
-"w": "hygge",
-"p": "noun",
-"d": "A Danish quality of cosiness that brings contentment.",
-"e": "Candles, blankets, and hygge."
+"w": "ululate",
+"p": "verb",
+"d": "To howl or wail, often as an expression of strong emotion.",
+"e": "The dog ululated along with the sirens."
 },
 {
-"w": "gemütlichkeit",
+"w": "asperity",
 "p": "noun",
-"d": "Warmth, friendliness, and cosiness.",
-"e": "The gemütlichkeit of the kitchen at Christmas."
+"d": "Harshness of tone or manner.",
+"e": "He answered the rent question with some asperity."
 },
 {
-"w": "abditory",
+"w": "eructation",
 "p": "noun",
-"d": "A place for hiding or keeping valuables.",
-"e": "The abditory where the good snacks live."
-},
-{
-"w": "adoxography",
-"p": "noun",
-"d": "Skilled writing on a trivial subject.",
-"e": "His ode to the toaster is adoxography."
-},
-{
-"w": "cunctator",
-"p": "noun",
-"d": "A person who delays or procrastinates.",
-"e": "The cunctator will vacuum tomorrow."
+"d": "The act of belching.",
+"e": "A loud eructation ended the meal."
 },
 {
 "w": "flaneur",
@@ -2202,16 +324,22 @@
 "e": "A flaneur on the boardwalk."
 },
 {
-"w": "gongoozler",
-"p": "noun",
-"d": "An idle spectator, originally of activity on canals.",
-"e": "Gongoozlers watched us carry the couch upstairs."
+"w": "quiescent",
+"p": "adjective",
+"d": "In a state of inactivity or dormancy.",
+"e": "The quiescent house at 3 a.m."
 },
 {
-"w": "hornswoggle",
-"p": "verb",
-"d": "To cheat or deceive.",
-"e": "Hornswoggled at Monopoly again."
+"w": "palaver",
+"p": "noun",
+"d": "Prolonged, idle discussion; unnecessary fuss.",
+"e": "Such palaver over a light bulb."
+},
+{
+"w": "abecedarian",
+"p": "noun",
+"d": "A person learning the alphabet; a beginner.",
+"e": "An abecedarian in the kitchen."
 },
 {
 "w": "lucifugous",
@@ -2220,9 +348,1881 @@
 "e": "The lucifugous teenager's room."
 },
 {
+"w": "platitude",
+"p": "noun",
+"d": "A remark used too often to be interesting or meaningful.",
+"e": "'It is what it is' is his favorite platitude."
+},
+{
+"w": "reticent",
+"p": "adjective",
+"d": "Not revealing one's thoughts or feelings readily.",
+"e": "Reticent about the dent in the car."
+},
+{
+"w": "incorrigible",
+"p": "adjective",
+"d": "Not able to be corrected or reformed.",
+"e": "An incorrigible late-night snacker."
+},
+{
+"w": "convivial",
+"p": "adjective",
+"d": "Friendly, lively, and enjoyable.",
+"e": "A convivial dinner with the neighbors."
+},
+{
+"w": "antediluvian",
+"p": "adjective",
+"d": "Ridiculously old-fashioned; literally, from before the biblical Flood.",
+"e": "That antediluvian toaster needs replacing."
+},
+{
+"w": "inveigle",
+"p": "verb",
+"d": "To persuade someone by deception or flattery.",
+"e": "She inveigled me into cooking dinner."
+},
+{
+"w": "lugubrious",
+"p": "adjective",
+"d": "Looking or sounding sad and dismal.",
+"e": "A lugubrious sigh at the empty fridge."
+},
+{
+"w": "strident",
+"p": "adjective",
+"d": "Loud and harsh; forceful in presenting a view.",
+"e": "A strident smoke alarm."
+},
+{
+"w": "parvenu",
+"p": "noun",
+"d": "A person who has recently gained wealth or status but lacks its manners.",
+"e": "A parvenu with a new espresso machine."
+},
+{
+"w": "dyspeptic",
+"p": "adjective",
+"d": "Irritable and gloomy; originally, suffering from indigestion.",
+"e": "A dyspeptic mood after the bills arrived."
+},
+{
+"w": "hypnagogic",
+"p": "adjective",
+"d": "Relating to the drowsy state just before falling asleep.",
+"e": "Hypnagogic thoughts about breakfast."
+},
+{
+"w": "logorrhea",
+"p": "noun",
+"d": "Excessive and often incoherent talkativeness.",
+"e": "Coffee-fueled logorrhea at breakfast."
+},
+{
+"w": "callow",
+"p": "adjective",
+"d": "Inexperienced and immature.",
+"e": "A callow cook who boiled the pasta dry."
+},
+{
+"w": "dilatory",
+"p": "adjective",
+"d": "Slow to act; intended to cause delay.",
+"e": "Dilatory about paying his share of the rent."
+},
+{
+"w": "apophasis",
+"p": "noun",
+"d": "Raising a subject by saying it will not be mentioned.",
+"e": "'I won't mention the dishes' is apophasis."
+},
+{
+"w": "gemütlichkeit",
+"p": "noun",
+"d": "Warmth, friendliness, and cosiness.",
+"e": "The gemütlichkeit of the kitchen at Christmas."
+},
+{
+"w": "eldritch",
+"p": "adjective",
+"d": "Weird, sinister, or ghostly.",
+"e": "An eldritch noise from the attic."
+},
+{
+"w": "kerfuffle",
+"p": "noun",
+"d": "A commotion or fuss, especially over conflicting views.",
+"e": "A kerfuffle over the thermostat."
+},
+{
+"w": "ribald",
+"p": "adjective",
+"d": "Coarsely or irreverently humorous, especially about sex.",
+"e": "Ribald jokes after midnight."
+},
+{
+"w": "spurious",
+"p": "adjective",
+"d": "False or fake; not what it appears to be.",
+"e": "A spurious excuse about the lost keys."
+},
+{
+"w": "obsequious",
+"p": "adjective",
+"d": "Excessively eager to please or obey.",
+"e": "An obsequious offer to carry the groceries."
+},
+{
+"w": "ignominious",
+"p": "adjective",
+"d": "Deserving or causing public disgrace.",
+"e": "An ignominious defeat at Monopoly."
+},
+{
+"w": "pulchritude",
+"p": "noun",
+"d": "Physical beauty.",
+"e": "The pulchritude of a freshly made bed."
+},
+{
+"w": "mendicant",
+"p": "noun",
+"d": "A beggar.",
+"e": "The dog becomes a mendicant at dinnertime."
+},
+{
+"w": "ennui",
+"p": "noun",
+"d": "Listlessness and dissatisfaction arising from boredom.",
+"e": "Sunday-evening ennui on the couch."
+},
+{
+"w": "gasconade",
+"p": "noun",
+"d": "Extravagant boasting.",
+"e": "Gasconade about his chili recipe."
+},
+{
+"w": "obstreperous",
+"p": "adjective",
+"d": "Noisy and difficult to control.",
+"e": "An obstreperous party next door."
+},
+{
+"w": "perendinate",
+"p": "verb",
+"d": "To put off until the day after tomorrow.",
+"e": "I'll perendinate the vacuuming."
+},
+{
+"w": "esurient",
+"p": "adjective",
+"d": "Hungry or greedy.",
+"e": "An esurient raid on the pantry."
+},
+{
+"w": "demotic",
+"p": "adjective",
+"d": "Of or used by ordinary people; colloquial.",
+"e": "The demotic language of the group chat."
+},
+{
+"w": "umbrageous",
+"p": "adjective",
+"d": "Giving shade; also, easily offended.",
+"e": "An umbrageous spot under the palm tree."
+},
+{
+"w": "opsimath",
+"p": "noun",
+"d": "A person who begins to learn or study late in life.",
+"e": "An opsimath learning to cook."
+},
+{
+"w": "ebullient",
+"p": "adjective",
+"d": "Cheerful and full of energy.",
+"e": "An ebullient greeting at the front door."
+},
+{
+"w": "simulacrum",
+"p": "noun",
+"d": "An image or representation; a superficial imitation.",
+"e": "A sad simulacrum of homemade bread."
+},
+{
+"w": "hygge",
+"p": "noun",
+"d": "A Danish quality of cosiness that brings contentment.",
+"e": "Candles, blankets, and hygge."
+},
+{
+"w": "cavil",
+"p": "verb",
+"d": "To raise petty or unnecessary objections.",
+"e": "Don't cavil over who used more hot water."
+},
+{
+"w": "gallimaufry",
+"p": "noun",
+"d": "A confused jumble or medley of things.",
+"e": "A gallimaufry of leftovers in the fridge."
+},
+{
+"w": "hobbledehoy",
+"p": "noun",
+"d": "A clumsy or awkward youth.",
+"e": "A hobbledehoy tripping over the rug."
+},
+{
+"w": "oscitancy",
+"p": "noun",
+"d": "Drowsiness, as shown by yawning; dullness.",
+"e": "Afternoon oscitancy."
+},
+{
+"w": "vainglorious",
+"p": "adjective",
+"d": "Excessively proud of oneself; boastful.",
+"e": "A vainglorious victory dance after cards."
+},
+{
+"w": "lagniappe",
+"p": "noun",
+"d": "A small bonus gift given with a purchase.",
+"e": "A free cookie as lagniappe."
+},
+{
+"w": "cunctator",
+"p": "noun",
+"d": "A person who delays or procrastinates.",
+"e": "The cunctator will vacuum tomorrow."
+},
+{
+"w": "gormandize",
+"p": "verb",
+"d": "To eat greedily; to gorge.",
+"e": "We gormandized on Thanksgiving leftovers."
+},
+{
+"w": "susurrus",
+"p": "noun",
+"d": "A whispering or rustling sound.",
+"e": "The soft susurrus of the ceiling fan."
+},
+{
+"w": "bowdlerize",
+"p": "verb",
+"d": "To remove material considered offensive from a text, often weakening it.",
+"e": "The group chat was bowdlerized before Mom joined."
+},
+{
+"w": "nescient",
+"p": "adjective",
+"d": "Lacking knowledge; ignorant.",
+"e": "Nescient about how the washing machine works."
+},
+{
+"w": "tenebrous",
+"p": "adjective",
+"d": "Dark and shadowy; obscure.",
+"e": "The tenebrous back corner of the garage."
+},
+{
+"w": "mendacious",
+"p": "adjective",
+"d": "Not telling the truth; lying.",
+"e": "A mendacious claim about doing the dishes."
+},
+{
+"w": "halcyon",
+"p": "adjective",
+"d": "Idyllically happy and peaceful, especially of a past time.",
+"e": "The halcyon days before the roof leaked."
+},
+{
+"w": "sardonic",
+"p": "adjective",
+"d": "Grimly mocking or cynical.",
+"e": "A sardonic 'great job' at the burnt toast."
+},
+{
+"w": "importune",
+"p": "verb",
+"d": "To harass someone with persistent requests.",
+"e": "The dog importunes us at every meal."
+},
+{
+"w": "vellicate",
+"p": "verb",
+"d": "To twitch, or to cause to twitch.",
+"e": "His eye vellicated at the mess."
+},
+{
+"w": "hypnopompic",
+"p": "adjective",
+"d": "Relating to the drowsy state just before waking.",
+"e": "Hypnopompic confusion at the alarm."
+},
+{
+"w": "rodomontade",
+"p": "noun",
+"d": "Boastful or inflated talk or behavior.",
+"e": "Rodomontade about his grilling skills."
+},
+{
+"w": "impecunious",
+"p": "adjective",
+"d": "Having little or no money.",
+"e": "Impecunious until payday."
+},
+{
+"w": "gongoozler",
+"p": "noun",
+"d": "An idle spectator, originally of activity on canals.",
+"e": "Gongoozlers watched us carry the couch upstairs."
+},
+{
+"w": "pother",
+"p": "noun",
+"d": "A commotion or fuss.",
+"e": "A pother over the lost remote."
+},
+{
+"w": "jentacular",
+"p": "adjective",
+"d": "Relating to breakfast.",
+"e": "Jentacular pancakes for everyone."
+},
+{
+"w": "taciturn",
+"p": "adjective",
+"d": "Reserved or uncommunicative in speech.",
+"e": "Taciturn until after coffee."
+},
+{
+"w": "probity",
+"p": "noun",
+"d": "Strong moral principles; honesty and decency.",
+"e": "A person of probity always replaces the milk."
+},
+{
+"w": "acumen",
+"p": "noun",
+"d": "The ability to make good judgments and quick decisions.",
+"e": "His financial acumen split the electric bill in seconds."
+},
+{
+"w": "subterfuge",
+"p": "noun",
+"d": "Deceit used to achieve a goal.",
+"e": "Subterfuge to skip dish duty."
+},
+{
+"w": "cachinnate",
+"p": "verb",
+"d": "To laugh loudly and immoderately.",
+"e": "They cachinnated through the entire movie."
+},
+{
+"w": "remonstrate",
+"p": "verb",
+"d": "To make a forceful, reproachful protest.",
+"e": "She remonstrated about the noise."
+},
+{
+"w": "internecine",
+"p": "adjective",
+"d": "Destructive to both sides; relating to conflict within a group.",
+"e": "Internecine warfare over the thermostat."
+},
+{
+"w": "diaphanous",
+"p": "adjective",
+"d": "Light, delicate, and translucent.",
+"e": "Diaphanous curtains in the sunroom."
+},
+{
+"w": "pandiculation",
+"p": "noun",
+"d": "Stretching and yawning, especially on waking.",
+"e": "Morning pandiculation on the couch."
+},
+{
+"w": "fanfaronade",
+"p": "noun",
+"d": "Arrogant or boastful talk; bluster.",
+"e": "Fanfaronade after winning Uno."
+},
+{
+"w": "venal",
+"p": "adjective",
+"d": "Open to bribery; motivated by money.",
+"e": "A venal referee bought with cookies."
+},
+{
+"w": "scofflaw",
+"p": "noun",
+"d": "A person who flouts rules, especially minor ones.",
+"e": "A parking scofflaw."
+},
+{
+"w": "adoxography",
+"p": "noun",
+"d": "Skilled writing on a trivial subject.",
+"e": "His ode to the toaster is adoxography."
+},
+{
+"w": "collywobbles",
+"p": "noun",
+"d": "Stomach pain or queasiness; nervousness.",
+"e": "Pre-exam collywobbles."
+},
+{
+"w": "lollygag",
+"p": "verb",
+"d": "To spend time aimlessly; to dawdle.",
+"e": "No lollygagging on chore day."
+},
+{
+"w": "redolent",
+"p": "adjective",
+"d": "Strongly smelling of something; strongly suggestive of something.",
+"e": "A kitchen redolent of garlic."
+},
+{
+"w": "blandishment",
+"p": "noun",
+"d": "Flattering talk or action used to persuade someone.",
+"e": "No blandishment will get me to clean the oven."
+},
+{
+"w": "sciolist",
+"p": "noun",
+"d": "A person who pretends to be knowledgeable.",
+"e": "The wine sciolist at dinner."
+},
+{
+"w": "callithumpian",
+"p": "adjective",
+"d": "Like a noisy, boisterous parade.",
+"e": "A callithumpian birthday celebration."
+},
+{
+"w": "mordant",
+"p": "adjective",
+"d": "Sharply critical or sarcastic; biting.",
+"e": "Mordant wit at the dinner table."
+},
+{
+"w": "repine",
+"p": "verb",
+"d": "To feel or express discontent; to fret.",
+"e": "No use repining over spilled milk."
+},
+{
+"w": "stolid",
+"p": "adjective",
+"d": "Calm, dependable, and showing little emotion.",
+"e": "A stolid response to the burst pipe."
+},
+{
+"w": "wabbit",
+"p": "adjective",
+"d": "Exhausted or slightly unwell (Scottish).",
+"e": "Feeling wabbit after moving day."
+},
+{
+"w": "fustian",
+"p": "noun",
+"d": "Pompous or pretentious speech or writing.",
+"e": "The house rules are written in pure fustian."
+},
+{
+"w": "largesse",
+"p": "noun",
+"d": "Generosity in giving money or gifts.",
+"e": "Thanks to his largesse, tonight's pizza is free."
+},
+{
+"w": "cynosure",
+"p": "noun",
+"d": "A person or thing that is the center of attention or admiration.",
+"e": "The new TV is the cynosure of the living room."
+},
+{
+"w": "intransigent",
+"p": "adjective",
+"d": "Unwilling to change one's views or to compromise.",
+"e": "Intransigent about the air-conditioning setting."
+},
+{
+"w": "abstemious",
+"p": "adjective",
+"d": "Sparing or moderate in eating and drinking.",
+"e": "Too abstemious to touch the leftover pizza."
+},
+{
+"w": "velleity",
+"p": "noun",
+"d": "A wish too weak to lead to action.",
+"e": "A velleity to go to the gym."
+},
+{
+"w": "empyrean",
+"p": "adjective",
+"d": "Belonging to the highest heaven; sublime.",
+"e": "An empyrean slice of key lime pie."
+},
+{
+"w": "noisome",
+"p": "adjective",
+"d": "Having an extremely offensive smell; disagreeable.",
+"e": "A noisome smell from the trash can."
+},
+{
+"w": "perfidious",
+"p": "adjective",
+"d": "Deceitful and untrustworthy.",
+"e": "The perfidious cat stole my seat."
+},
+{
+"w": "solecism",
+"p": "noun",
+"d": "A grammatical mistake; a breach of etiquette.",
+"e": "Double-dipping is a social solecism."
+},
+{
+"w": "opprobrium",
+"p": "noun",
+"d": "Harsh criticism or public disgrace.",
+"e": "Opprobrium awaits whoever left the milk out."
+},
+{
+"w": "rigmarole",
+"p": "noun",
+"d": "A lengthy and complicated procedure.",
+"e": "The rigmarole of setting up the new TV."
+},
+{
+"w": "ingenuous",
+"p": "adjective",
+"d": "Innocent, unsuspecting, and candid.",
+"e": "An ingenuous question about who pays the bills."
+},
+{
+"w": "sanguine",
+"p": "adjective",
+"d": "Optimistic, especially in a difficult situation.",
+"e": "Sanguine about getting the deposit back."
+},
+{
+"w": "torpor",
+"p": "noun",
+"d": "A state of physical or mental inactivity; lethargy.",
+"e": "Post-Thanksgiving torpor."
+},
+{
+"w": "cupidity",
+"p": "noun",
+"d": "Greed for money or possessions.",
+"e": "Pure cupidity made him take the last slice."
+},
+{
+"w": "orotund",
+"p": "adjective",
+"d": "Full and imposing in sound; pompous in style.",
+"e": "An orotund toast at Thanksgiving."
+},
+{
+"w": "palimpsest",
+"p": "noun",
+"d": "Something reused or altered but still bearing traces of its earlier form.",
+"e": "The fridge whiteboard is a palimpsest of old lists."
+},
+{
+"w": "gourmand",
+"p": "noun",
+"d": "A person who enjoys eating, often to excess.",
+"e": "The house gourmand claims the leftovers."
+},
+{
+"w": "unctuous",
+"p": "adjective",
+"d": "Excessively flattering or ingratiating; oily.",
+"e": "An unctuous salesman at the door."
+},
+{
+"w": "pellucid",
+"p": "adjective",
+"d": "Translucently clear; easily understood.",
+"e": "Pellucid instructions for the washer."
+},
+{
+"w": "imperious",
+"p": "adjective",
+"d": "Arrogant and domineering; expecting to be obeyed.",
+"e": "An imperious demand for the last cookie."
+},
+{
+"w": "chicanery",
+"p": "noun",
+"d": "The use of trickery to achieve a goal.",
+"e": "Card-game chicanery will not be tolerated."
+},
+{
+"w": "pogonotrophy",
+"p": "noun",
+"d": "The growing of a beard.",
+"e": "Winter pogonotrophy has begun."
+},
+{
+"w": "excoriate",
+"p": "verb",
+"d": "To criticize severely; literally, to strip off the skin.",
+"e": "The review excoriated my chili."
+},
+{
+"w": "tintinnabulation",
+"p": "noun",
+"d": "A ringing or tinkling sound, as of bells.",
+"e": "The tintinnabulation of the wind chimes."
+},
+{
+"w": "perfunctory",
+"p": "adjective",
+"d": "Done with minimal effort or care, as a routine duty.",
+"e": "A perfunctory wipe of the counter."
+},
+{
+"w": "fastidious",
+"p": "adjective",
+"d": "Very attentive to accuracy and detail; hard to please.",
+"e": "Fastidious about how the dishwasher is loaded."
+},
+{
+"w": "enervate",
+"p": "verb",
+"d": "To drain someone of energy or vitality.",
+"e": "The August heat enervated everyone."
+},
+{
+"w": "lethologica",
+"p": "noun",
+"d": "The inability to recall a particular word or name.",
+"e": "Lethologica struck mid-story."
+},
+{
+"w": "prolix",
+"p": "adjective",
+"d": "Using too many words; tediously lengthy.",
+"e": "A prolix voicemail about the recycling."
+},
+{
+"w": "eleemosynary",
+"p": "adjective",
+"d": "Relating to or supported by charity.",
+"e": "Leftovers handed out in an eleemosynary spirit."
+},
+{
+"w": "schadenfreude",
+"p": "noun",
+"d": "Pleasure derived from another person's misfortune.",
+"e": "A flash of schadenfreude when he lost at cards."
+},
+{
+"w": "adumbrate",
+"p": "verb",
+"d": "To outline faintly; to foreshadow.",
+"e": "The dark clouds adumbrated a cancelled barbecue."
+},
+{
+"w": "lachrymose",
+"p": "adjective",
+"d": "Tearful or given to weeping.",
+"e": "A lachrymose movie night."
+},
+{
+"w": "chthonic",
+"p": "adjective",
+"d": "Relating to or inhabiting the underworld.",
+"e": "Chthonic noises from the basement."
+},
+{
+"w": "prevaricate",
+"p": "verb",
+"d": "To speak evasively; to avoid telling the whole truth.",
+"e": "He prevaricated about the broken mug."
+},
+{
+"w": "recalcitrant",
+"p": "adjective",
+"d": "Stubbornly uncooperative toward authority or control.",
+"e": "A recalcitrant jar lid."
+},
+{
+"w": "billingsgate",
+"p": "noun",
+"d": "Coarsely abusive language.",
+"e": "Billingsgate erupted over the parking spot."
+},
+{
+"w": "ataraxia",
+"p": "noun",
+"d": "A state of serene calmness.",
+"e": "Ataraxia in a hot bath."
+},
+{
+"w": "miasma",
+"p": "noun",
+"d": "A highly unpleasant or unhealthy smell or vapor.",
+"e": "A miasma from the trash can."
+},
+{
+"w": "bibulous",
+"p": "adjective",
+"d": "Excessively fond of drinking alcohol.",
+"e": "A bibulous New Year's Eve."
+},
+{
+"w": "soporific",
+"p": "adjective",
+"d": "Tending to induce drowsiness or sleep.",
+"e": "A soporific documentary about moss."
+},
+{
+"w": "akrasia",
+"p": "noun",
+"d": "Acting against one's better judgment through weakness of will.",
+"e": "Akrasia at the cookie jar."
+},
+{
+"w": "pontificate",
+"p": "verb",
+"d": "To express opinions in a pompous, dogmatic way.",
+"e": "He pontificated about coffee beans."
+},
+{
+"w": "renascent",
+"p": "adjective",
+"d": "Becoming active or popular again.",
+"e": "A renascent interest in board games."
+},
+{
+"w": "ultracrepidarian",
+"p": "adjective",
+"d": "Giving opinions on matters beyond one's knowledge.",
+"e": "Ultracrepidarian advice about the car engine."
+},
+{
+"w": "contretemps",
+"p": "noun",
+"d": "A minor dispute or an unfortunate, unexpected mishap.",
+"e": "A brief contretemps over the remote."
+},
+{
+"w": "zeugma",
+"p": "noun",
+"d": "A figure of speech in which one word applies to two others in different senses.",
+"e": "'He lost his keys and his temper' is a zeugma."
+},
+{
+"w": "raconteur",
+"p": "noun",
+"d": "A person who tells anecdotes in a skillful and amusing way.",
+"e": "The house raconteur holds court at dinner."
+},
+{
+"w": "snollygoster",
+"p": "noun",
+"d": "A shrewd, unprincipled person, especially a politician.",
+"e": "The snollygoster who rigged the chore wheel."
+},
+{
+"w": "panegyric",
+"p": "noun",
+"d": "A public speech or text in praise of someone or something.",
+"e": "A panegyric to the new mattress."
+},
+{
+"w": "impugn",
+"p": "verb",
+"d": "To dispute the truth, validity, or honesty of something.",
+"e": "Don't impugn my parallel parking."
+},
+{
+"w": "vociferous",
+"p": "adjective",
+"d": "Expressing opinions loudly and forcefully.",
+"e": "Vociferous complaints about the heat."
+},
+{
+"w": "brummagem",
+"p": "adjective",
+"d": "Cheap and showy; counterfeit.",
+"e": "A brummagem chandelier from the flea market."
+},
+{
+"w": "emollient",
+"p": "adjective",
+"d": "Soothing or calming; tending to soften.",
+"e": "An emollient apology ended the argument."
+},
+{
+"w": "lassitude",
+"p": "noun",
+"d": "Physical or mental weariness; lack of energy.",
+"e": "Monday-morning lassitude."
+},
+{
+"w": "sinecure",
+"p": "noun",
+"d": "A position that requires little work but gives status or pay.",
+"e": "Being 'head of snacks' is a sinecure."
+},
+{
+"w": "expatiate",
+"p": "verb",
+"d": "To speak or write at length on a subject.",
+"e": "He expatiated on the correct way to fold towels."
+},
+{
+"w": "diffident",
+"p": "adjective",
+"d": "Modest or shy from a lack of self-confidence.",
+"e": "A diffident knock on the bathroom door."
+},
+{
+"w": "rubicund",
+"p": "adjective",
+"d": "Having a ruddy, healthy-looking complexion.",
+"e": "Rubicund cheeks after the morning run."
+},
+{
+"w": "aporia",
+"p": "noun",
+"d": "An irresolvable contradiction; a state of puzzlement.",
+"e": "Aporia over what to watch tonight."
+},
+{
+"w": "maladroit",
+"p": "adjective",
+"d": "Clumsy; inept.",
+"e": "A maladroit attempt to hang the shelves."
+},
+{
+"w": "truculent",
+"p": "adjective",
+"d": "Eager to argue or fight; aggressively defiant.",
+"e": "A truculent goose at the park."
+},
+{
+"w": "apocryphal",
+"p": "adjective",
+"d": "Of doubtful authenticity, though widely repeated as true.",
+"e": "The story of who broke the lamp is apocryphal."
+},
+{
+"w": "uxorious",
+"p": "adjective",
+"d": "Excessively fond of or submissive to one's wife.",
+"e": "An uxorious anniversary toast."
+},
+{
+"w": "objurgate",
+"p": "verb",
+"d": "To rebuke severely; to scold.",
+"e": "She objurgated the leaky faucet."
+},
+{
+"w": "deleterious",
+"p": "adjective",
+"d": "Causing harm or damage.",
+"e": "Midnight snacks are deleterious to sleep."
+},
+{
+"w": "effluvium",
+"p": "noun",
+"d": "An unpleasant or harmful odor or discharge.",
+"e": "The effluvium from the gym bag."
+},
+{
+"w": "sybarite",
+"p": "noun",
+"d": "A person devoted to luxury and pleasure.",
+"e": "A true sybarite with a heated blanket."
+},
+{
+"w": "desuetude",
+"p": "noun",
+"d": "A state of disuse.",
+"e": "The treadmill has fallen into desuetude."
+},
+{
+"w": "acedia",
+"p": "noun",
+"d": "Spiritual or mental sloth; apathy.",
+"e": "Sunday acedia."
+},
+{
+"w": "grandiloquent",
+"p": "adjective",
+"d": "Pompous or extravagant in language or style.",
+"e": "A grandiloquent toast to the new couch."
+},
+{
+"w": "saturnine",
+"p": "adjective",
+"d": "Gloomy, dark, and brooding in temperament.",
+"e": "A saturnine mood on Monday morning."
+},
+{
+"w": "tchotchke",
+"p": "noun",
+"d": "A small, cheap decorative object; a trinket.",
+"e": "Tchotchkes crowd every shelf."
+},
+{
 "w": "mondegreen",
 "p": "noun",
 "d": "A misheard word or phrase, especially in a song lyric.",
 "e": "His favorite mondegreen ruins every chorus."
+},
+{
+"w": "otiose",
+"p": "adjective",
+"d": "Serving no practical purpose; pointless.",
+"e": "An otiose debate about the toaster setting."
+},
+{
+"w": "sedulous",
+"p": "adjective",
+"d": "Showing dedication and diligence.",
+"e": "Sedulous care of the houseplants."
+},
+{
+"w": "parsimonious",
+"p": "adjective",
+"d": "Extremely unwilling to spend money or use resources.",
+"e": "Parsimonious with the air conditioning."
+},
+{
+"w": "hornswoggle",
+"p": "verb",
+"d": "To cheat or deceive.",
+"e": "Hornswoggled at Monopoly again."
+},
+{
+"w": "gainsay",
+"p": "verb",
+"d": "To deny or contradict.",
+"e": "No one can gainsay her lasagna skills."
+},
+{
+"w": "apricate",
+"p": "verb",
+"d": "To bask in the sun.",
+"e": "The cat apricates on the windowsill."
+},
+{
+"w": "cacophony",
+"p": "noun",
+"d": "A harsh, discordant mixture of sounds.",
+"e": "The morning cacophony of three different alarms."
+},
+{
+"w": "restive",
+"p": "adjective",
+"d": "Unable to keep still, especially from boredom or dissatisfaction.",
+"e": "A restive dog waiting for its walk."
+},
+{
+"w": "petrichor",
+"p": "noun",
+"d": "The earthy smell produced when rain falls on dry ground.",
+"e": "Petrichor drifted in through the open window."
+},
+{
+"w": "somnambulist",
+"p": "noun",
+"d": "A sleepwalker.",
+"e": "The somnambulist raided the fridge at 3 a.m."
+},
+{
+"w": "residuum",
+"p": "noun",
+"d": "Something that remains after a process; a residue.",
+"e": "A residuum of rice stuck to the pot."
+},
+{
+"w": "garrulous",
+"p": "adjective",
+"d": "Excessively talkative, especially about trivial matters.",
+"e": "A garrulous neighbor at the mailbox."
+},
+{
+"w": "perspicacious",
+"p": "adjective",
+"d": "Having keen insight and understanding.",
+"e": "A perspicacious guess about who ate the fries."
+},
+{
+"w": "hegemony",
+"p": "noun",
+"d": "Dominance or leadership of one group or person over others.",
+"e": "His hegemony over the TV remote."
+},
+{
+"w": "saccharine",
+"p": "adjective",
+"d": "Excessively sweet or sentimental.",
+"e": "A saccharine holiday movie."
+},
+{
+"w": "bilious",
+"p": "adjective",
+"d": "Bad-tempered and irritable; also, nauseated.",
+"e": "A bilious mood before the first coffee."
+},
+{
+"w": "modicum",
+"p": "noun",
+"d": "A small quantity of something desirable.",
+"e": "A modicum of quiet, please."
+},
+{
+"w": "dissemble",
+"p": "verb",
+"d": "To conceal one's true motives, feelings, or beliefs.",
+"e": "He dissembled when asked about the dent in the car."
+},
+{
+"w": "obloquy",
+"p": "noun",
+"d": "Strong public criticism, or the disgrace that results from it.",
+"e": "He faced obloquy for burning the toast."
+},
+{
+"w": "yclept",
+"p": "adjective",
+"d": "By the name of; called (archaic).",
+"e": "A cat yclept Biscuit."
+},
+{
+"w": "deliquesce",
+"p": "verb",
+"d": "To melt away; to become liquid by absorbing moisture from the air.",
+"e": "The ice cream deliquesced on the counter."
+},
+{
+"w": "impignorate",
+"p": "verb",
+"d": "To pledge or pawn.",
+"e": "I'd impignorate my guitar for good tacos."
+},
+{
+"w": "vicissitude",
+"p": "noun",
+"d": "A change of circumstances, usually an unwelcome one.",
+"e": "The vicissitudes of the Wi-Fi."
+},
+{
+"w": "supine",
+"p": "adjective",
+"d": "Lying face upward; also, passive or inactive.",
+"e": "Supine on the couch all afternoon."
+},
+{
+"w": "equanimity",
+"p": "noun",
+"d": "Mental calmness and composure, especially under stress.",
+"e": "She faced the flooded laundry room with equanimity."
+},
+{
+"w": "comestible",
+"p": "noun",
+"d": "An item of food.",
+"e": "The comestibles are in the pantry."
+},
+{
+"w": "sententious",
+"p": "adjective",
+"d": "Given to moralizing in a pompous way.",
+"e": "A sententious lecture on recycling."
+},
+{
+"w": "verdigris",
+"p": "noun",
+"d": "A green or bluish patina formed on copper, brass, or bronze.",
+"e": "Verdigris on the old faucet."
+},
+{
+"w": "execrable",
+"p": "adjective",
+"d": "Extremely bad or unpleasant.",
+"e": "Execrable Wi-Fi tonight."
+},
+{
+"w": "pusillanimous",
+"p": "adjective",
+"d": "Lacking courage or determination; timid.",
+"e": "Too pusillanimous to check the noise in the garage."
+},
+{
+"w": "catawampus",
+"p": "adjective",
+"d": "Askew; not in line.",
+"e": "The rug is catawampus again."
+},
+{
+"w": "malinger",
+"p": "verb",
+"d": "To fake or exaggerate illness to avoid work.",
+"e": "Malingering on cleaning day."
+},
+{
+"w": "acerbic",
+"p": "adjective",
+"d": "Sharp and forthright in a way that stings; harshly critical.",
+"e": "An acerbic note about the sink appeared on the fridge."
+},
+{
+"w": "spoonerism",
+"p": "noun",
+"d": "A slip in which the first sounds of two words are swapped.",
+"e": "'Tease my ears' is a spoonerism."
+},
+{
+"w": "quixotic",
+"p": "adjective",
+"d": "Exceedingly idealistic; unrealistic and impractical.",
+"e": "A quixotic plan to never order takeout again."
+},
+{
+"w": "assiduous",
+"p": "adjective",
+"d": "Showing great care, attention, and persistence.",
+"e": "An assiduous scrub of the shower grout."
+},
+{
+"w": "coruscate",
+"p": "verb",
+"d": "To flash or sparkle; to be brilliantly witty.",
+"e": "Her jokes coruscated all evening."
+},
+{
+"w": "estivate",
+"p": "verb",
+"d": "To spend a hot summer in a dormant or resting state.",
+"e": "The dog estivates under the AC vent."
+},
+{
+"w": "agelast",
+"p": "noun",
+"d": "A person who never laughs.",
+"e": "Even the agelast laughed at the cat video."
+},
+{
+"w": "rapacious",
+"p": "adjective",
+"d": "Aggressively greedy or grasping.",
+"e": "A rapacious raid on the snack drawer."
+},
+{
+"w": "extirpate",
+"p": "verb",
+"d": "To root out and destroy completely.",
+"e": "We must extirpate the fruit flies."
+},
+{
+"w": "sagacious",
+"p": "adjective",
+"d": "Having keen discernment and sound judgment.",
+"e": "A sagacious decision to order pizza."
+},
+{
+"w": "bloviate",
+"p": "verb",
+"d": "To talk at length in a pompous, empty way.",
+"e": "He bloviated about air fryers for an hour."
+},
+{
+"w": "philtrum",
+"p": "noun",
+"d": "The vertical groove between the nose and the upper lip.",
+"e": "A milk mustache right in the philtrum."
+},
+{
+"w": "cajole",
+"p": "verb",
+"d": "To persuade by flattery or gentle, persistent urging.",
+"e": "We cajoled him into hosting game night."
+},
+{
+"w": "waggish",
+"p": "adjective",
+"d": "Playfully humorous or mischievous.",
+"e": "A waggish note on the fridge."
+},
+{
+"w": "fulminate",
+"p": "verb",
+"d": "To protest loudly and bitterly.",
+"e": "She fulminated about the parking situation."
+},
+{
+"w": "tractable",
+"p": "adjective",
+"d": "Easy to control or influence.",
+"e": "A surprisingly tractable puppy."
+},
+{
+"w": "mountebank",
+"p": "noun",
+"d": "A person who deceives others, especially to get their money; a charlatan.",
+"e": "A mountebank selling miracle mops."
+},
+{
+"w": "scintilla",
+"p": "noun",
+"d": "A tiny trace or spark of something.",
+"e": "Not a scintilla of coffee left."
+},
+{
+"w": "encomium",
+"p": "noun",
+"d": "A speech or piece of writing that praises someone highly.",
+"e": "An encomium to the new coffee maker."
+},
+{
+"w": "peregrinate",
+"p": "verb",
+"d": "To travel or wander from place to place.",
+"e": "Peregrinating around the house looking for keys."
+},
+{
+"w": "selcouth",
+"p": "adjective",
+"d": "Unfamiliar, rare, and strange, yet marvelous.",
+"e": "A selcouth cold snap in Fort Lauderdale."
+},
+{
+"w": "oneiric",
+"p": "adjective",
+"d": "Relating to dreams or dreaming.",
+"e": "An oneiric haze on Sunday morning."
+},
+{
+"w": "nonplussed",
+"p": "adjective",
+"d": "So surprised and confused as to be unsure how to react.",
+"e": "Nonplussed by the empty fridge."
+},
+{
+"w": "vapid",
+"p": "adjective",
+"d": "Offering nothing stimulating or challenging; bland.",
+"e": "A vapid reality show."
+},
+{
+"w": "pithy",
+"p": "adjective",
+"d": "Concise and forcefully expressive.",
+"e": "A pithy note: 'Dishes. Now.'"
+},
+{
+"w": "mellifluous",
+"p": "adjective",
+"d": "Sweet and smooth; pleasant to hear.",
+"e": "A mellifluous doorbell chime."
+},
+{
+"w": "timorous",
+"p": "adjective",
+"d": "Showing nervousness or a lack of confidence.",
+"e": "A timorous peek into the old leftovers."
+},
+{
+"w": "fugacious",
+"p": "adjective",
+"d": "Fleeting; tending to disappear.",
+"e": "The fugacious quiet of the house."
+},
+{
+"w": "calumny",
+"p": "noun",
+"d": "A false statement made to damage someone's reputation.",
+"e": "Blaming the cat for the crumbs is calumny."
+},
+{
+"w": "xenial",
+"p": "adjective",
+"d": "Relating to hospitality between host and guest.",
+"e": "A xenial welcome for the new housemate."
+},
+{
+"w": "limn",
+"p": "verb",
+"d": "To depict or describe in painting or words.",
+"e": "She limned the sunset from the patio."
+},
+{
+"w": "tergiversate",
+"p": "verb",
+"d": "To make evasive or contradictory statements; to change sides.",
+"e": "He tergiversated about the dinner plans."
+},
+{
+"w": "supercilious",
+"p": "adjective",
+"d": "Behaving as though one is superior to others.",
+"e": "A supercilious cat on the counter."
+},
+{
+"w": "wheedle",
+"p": "verb",
+"d": "To use flattery or coaxing to get something.",
+"e": "She wheedled a second dessert."
+},
+{
+"w": "punctilious",
+"p": "adjective",
+"d": "Showing great attention to detail or correct behavior.",
+"e": "Punctilious about splitting the bills."
+},
+{
+"w": "veracious",
+"p": "adjective",
+"d": "Speaking or representing the truth.",
+"e": "A veracious account of who broke the plate."
+},
+{
+"w": "surfeit",
+"p": "noun",
+"d": "An excessive amount of something.",
+"e": "A surfeit of Thanksgiving leftovers."
+},
+{
+"w": "malapropism",
+"p": "noun",
+"d": "The comic misuse of a word in place of a similar-sounding one.",
+"e": "'For all intensive purposes' is his favorite malapropism."
+},
+{
+"w": "quotidian",
+"p": "adjective",
+"d": "Of or occurring every day; ordinary.",
+"e": "The quotidian ritual of making coffee."
+},
+{
+"w": "plenipotentiary",
+"p": "noun",
+"d": "A person given full power to act on behalf of others.",
+"e": "She is the house plenipotentiary for landlord talks."
+},
+{
+"w": "rapscallion",
+"p": "noun",
+"d": "A mischievous person; a rascal.",
+"e": "The rapscallion stole the last fry."
+},
+{
+"w": "winsome",
+"p": "adjective",
+"d": "Attractive or appealing in a fresh, innocent way.",
+"e": "A winsome smile from the puppy."
+},
+{
+"w": "castigate",
+"p": "verb",
+"d": "To reprimand someone severely.",
+"e": "She castigated us for the overflowing bin."
+},
+{
+"w": "misanthrope",
+"p": "noun",
+"d": "A person who dislikes humankind and avoids society.",
+"e": "A total misanthrope before coffee."
+},
+{
+"w": "hebetude",
+"p": "noun",
+"d": "Mental dullness or sluggishness.",
+"e": "Post-lunch hebetude set in."
+},
+{
+"w": "approbation",
+"p": "noun",
+"d": "Approval or praise, especially formal approval.",
+"e": "The spotless kitchen won universal approbation."
+},
+{
+"w": "recondite",
+"p": "adjective",
+"d": "Little known; abstruse and obscure.",
+"e": "Recondite trivia at game night."
+},
+{
+"w": "embonpoint",
+"p": "noun",
+"d": "Plumpness of a person's figure.",
+"e": "Holiday embonpoint."
+},
+{
+"w": "persiflage",
+"p": "noun",
+"d": "Light and slightly mocking banter.",
+"e": "Persiflage over the burnt toast."
+},
+{
+"w": "feckless",
+"p": "adjective",
+"d": "Lacking initiative or strength of character; irresponsible.",
+"e": "A feckless attempt at assembling the shelf."
+},
+{
+"w": "kludge",
+"p": "noun",
+"d": "A clumsy but effective improvised solution.",
+"e": "The shower rail is a kludge of tape and hope."
+},
+{
+"w": "machination",
+"p": "noun",
+"d": "A crafty scheme or plot.",
+"e": "Elaborate machinations to avoid dish duty."
+},
+{
+"w": "obdurate",
+"p": "adjective",
+"d": "Stubbornly refusing to change one's opinion or course.",
+"e": "Obdurate about the thermostat setting."
+},
+{
+"w": "irascible",
+"p": "adjective",
+"d": "Easily angered; hot-tempered.",
+"e": "Irascible before breakfast."
+},
+{
+"w": "widdershins",
+"p": "adverb",
+"d": "In a direction contrary to the sun's course; counterclockwise.",
+"e": "Stir the soup widdershins for luck."
+},
+{
+"w": "pareidolia",
+"p": "noun",
+"d": "The tendency to see patterns, especially faces, in random images.",
+"e": "Pareidolia: the outlet looks shocked."
+},
+{
+"w": "vilipend",
+"p": "verb",
+"d": "To belittle or treat as worthless.",
+"e": "Don't vilipend my cooking."
+},
+{
+"w": "sesquipedalian",
+"p": "adjective",
+"d": "Characterized by long words; long-winded.",
+"e": "This sesquipedalian word of the day."
+},
+{
+"w": "eudaimonia",
+"p": "noun",
+"d": "A state of flourishing and well-being.",
+"e": "Eudaimonia on a lazy Saturday."
+},
+{
+"w": "arrant",
+"p": "adjective",
+"d": "Complete or utter; used of something bad.",
+"e": "That's arrant nonsense about the thermostat."
+},
+{
+"w": "juggernaut",
+"p": "noun",
+"d": "A huge, powerful, and overwhelming force.",
+"e": "The laundry pile has become a juggernaut."
+},
+{
+"w": "crepuscular",
+"p": "adjective",
+"d": "Relating to twilight; active at dawn or dusk.",
+"e": "Crepuscular mosquitoes swarm the patio."
+},
+{
+"w": "hiraeth",
+"p": "noun",
+"d": "A Welsh word for longing for a home one cannot return to.",
+"e": "Hiraeth for the old apartment."
+},
+{
+"w": "fug",
+"p": "noun",
+"d": "A warm, stuffy, or smoky atmosphere in a room.",
+"e": "Open a window and clear the fug."
+},
+{
+"w": "crapulent",
+"p": "adjective",
+"d": "Unwell from eating or drinking too much.",
+"e": "A crapulent Sunday morning."
+},
+{
+"w": "anodyne",
+"p": "adjective",
+"d": "Deliberately bland so as not to cause offense.",
+"e": "An anodyne reply to the group chat drama."
+},
+{
+"w": "sough",
+"p": "verb",
+"d": "To make a soft moaning or rushing sound, as wind in trees.",
+"e": "Wind soughing through the palms."
+},
+{
+"w": "verisimilitude",
+"p": "noun",
+"d": "The appearance of being true or real.",
+"e": "Fake plants with impressive verisimilitude."
+},
+{
+"w": "tremulous",
+"p": "adjective",
+"d": "Shaking slightly; timid or nervous.",
+"e": "A tremulous voice asking for a rent extension."
+},
+{
+"w": "gewgaw",
+"p": "noun",
+"d": "A showy but useless or worthless thing.",
+"e": "Gewgaws from the dollar store."
+},
+{
+"w": "aristarch",
+"p": "noun",
+"d": "A severe critic.",
+"e": "The house aristarch of everyone's cooking."
+},
+{
+"w": "nudiustertian",
+"p": "adjective",
+"d": "Relating to the day before yesterday.",
+"e": "Nudiustertian leftovers."
+},
+{
+"w": "kakistocracy",
+"p": "noun",
+"d": "Government by the least suitable or competent people.",
+"e": "Chore week was briefly a kakistocracy."
+},
+{
+"w": "cognoscenti",
+"p": "noun",
+"d": "People who are especially well informed about a subject.",
+"e": "The coffee cognoscenti of the house approve."
+},
+{
+"w": "temerity",
+"p": "noun",
+"d": "Excessive confidence or boldness; audacity.",
+"e": "He had the temerity to take the last slice."
+},
+{
+"w": "inimical",
+"p": "adjective",
+"d": "Tending to obstruct or harm; hostile.",
+"e": "Clutter is inimical to a calm mind."
+},
+{
+"w": "jeremiad",
+"p": "noun",
+"d": "A long, mournful complaint or list of woes.",
+"e": "A jeremiad about the electric bill."
+},
+{
+"w": "mammothrept",
+"p": "noun",
+"d": "A spoiled child.",
+"e": "The cat is a total mammothrept."
+},
+{
+"w": "turpitude",
+"p": "noun",
+"d": "Depravity; wickedness.",
+"e": "The moral turpitude of eating someone's labeled leftovers."
+},
+{
+"w": "inchoate",
+"p": "adjective",
+"d": "Just begun and not yet fully formed.",
+"e": "An inchoate plan for the garden."
+},
+{
+"w": "plethora",
+"p": "noun",
+"d": "An excess or overabundance.",
+"e": "A plethora of mismatched socks."
+},
+{
+"w": "cruciverbalist",
+"p": "noun",
+"d": "A person who solves or constructs crossword puzzles.",
+"e": "The house cruciverbalist finished in ten minutes."
+},
+{
+"w": "imbroglio",
+"p": "noun",
+"d": "An extremely confused, complicated, or embarrassing situation.",
+"e": "The thermostat imbroglio continues."
+},
+{
+"w": "deipnosophist",
+"p": "noun",
+"d": "A person skilled in dinner-table conversation.",
+"e": "Our resident deipnosophist."
+},
+{
+"w": "captious",
+"p": "adjective",
+"d": "Inclined to find fault or raise petty objections.",
+"e": "A captious review of my cooking."
+},
+{
+"w": "legerdemain",
+"p": "noun",
+"d": "Sleight of hand; skillful trickery or deception.",
+"e": "Remote-control legerdemain."
+},
+{
+"w": "alacrity",
+"p": "noun",
+"d": "Brisk and cheerful readiness.",
+"e": "She took out the bins with surprising alacrity."
+},
+{
+"w": "desultory",
+"p": "adjective",
+"d": "Lacking a plan, purpose, or enthusiasm.",
+"e": "A desultory attempt at tidying."
+},
+{
+"w": "evanescent",
+"p": "adjective",
+"d": "Quickly fading or disappearing.",
+"e": "The evanescent joy of a clean kitchen."
+},
+{
+"w": "voluble",
+"p": "adjective",
+"d": "Speaking fluently, readily, and at length.",
+"e": "A voluble guest at dinner."
+},
+{
+"w": "meretricious",
+"p": "adjective",
+"d": "Superficially attractive but having no real value.",
+"e": "A meretricious gadget from a late-night ad."
+},
+{
+"w": "phlegmatic",
+"p": "adjective",
+"d": "Having a calm, unemotional temperament.",
+"e": "A phlegmatic reaction to the power outage."
+},
+{
+"w": "anathema",
+"p": "noun",
+"d": "Something or someone intensely disliked or loathed.",
+"e": "Wet towels on the floor are anathema to this house."
+},
+{
+"w": "sprezzatura",
+"p": "noun",
+"d": "Effortless grace that conceals the effort behind it.",
+"e": "Sprezzatura in plating the pasta."
+},
+{
+"w": "pugnacious",
+"p": "adjective",
+"d": "Eager or quick to argue or fight.",
+"e": "Pugnacious about board game rules."
+},
+{
+"w": "mumpsimus",
+"p": "noun",
+"d": "A stubborn adherence to a custom or error despite evidence it is wrong.",
+"e": "A mumpsimus about how to fold towels."
+},
+{
+"w": "hirsute",
+"p": "adjective",
+"d": "Hairy.",
+"e": "A distressingly hirsute shower drain."
+},
+{
+"w": "penury",
+"p": "noun",
+"d": "Extreme poverty.",
+"e": "A week of penury before payday."
+},
+{
+"w": "fetor",
+"p": "noun",
+"d": "A strong, foul smell.",
+"e": "The fetor of forgotten leftovers."
+},
+{
+"w": "sycophant",
+"p": "noun",
+"d": "A person who flatters someone powerful to gain advantage.",
+"e": "The dog turns sycophant at dinnertime."
+},
+{
+"w": "exiguous",
+"p": "adjective",
+"d": "Very small in size or amount; meager.",
+"e": "An exiguous slice of birthday cake."
+},
+{
+"w": "xenophile",
+"p": "noun",
+"d": "A person attracted to foreign peoples, cultures, or customs.",
+"e": "The house xenophile cooks a new cuisine every week."
+},
+{
+"w": "bricolage",
+"p": "noun",
+"d": "Something created from whatever materials are at hand.",
+"e": "A dinner of fridge bricolage."
+},
+{
+"w": "laconic",
+"p": "adjective",
+"d": "Using very few words.",
+"e": "A laconic reply: 'k.'"
+},
+{
+"w": "chiaroscuro",
+"p": "noun",
+"d": "Strong contrast between light and dark, especially in art.",
+"e": "Candlelit chiaroscuro at dinner."
+},
+{
+"w": "pentimento",
+"p": "noun",
+"d": "A visible trace of earlier work beneath a layer of paint.",
+"e": "A pentimento of the old wall color."
+},
+{
+"w": "stentorian",
+"p": "adjective",
+"d": "Loud and powerful (of a voice).",
+"e": "A stentorian call of 'Dinner!'"
+},
+{
+"w": "atavistic",
+"p": "adjective",
+"d": "Relating to a return of ancestral traits or primitive instincts.",
+"e": "An atavistic urge to grill meat over open flame."
+},
+{
+"w": "indefatigable",
+"p": "adjective",
+"d": "Tireless; persisting without flagging.",
+"e": "An indefatigable robot vacuum."
+},
+{
+"w": "polemic",
+"p": "noun",
+"d": "A strong written or spoken attack on an idea or person.",
+"e": "A polemic against paper plates."
+},
+{
+"w": "stultify",
+"p": "verb",
+"d": "To make someone lose enthusiasm, especially through tedious routine.",
+"e": "Endless spreadsheets stultify the mind."
+},
+{
+"w": "idiosyncratic",
+"p": "adjective",
+"d": "Peculiar to an individual.",
+"e": "An idiosyncratic way of loading the dishwasher."
+},
+{
+"w": "apophenia",
+"p": "noun",
+"d": "The tendency to see meaningful connections between unrelated things.",
+"e": "Apophenia: sure the Wi-Fi dies whenever he showers."
+},
+{
+"w": "histrionic",
+"p": "adjective",
+"d": "Overly theatrical or melodramatic.",
+"e": "A histrionic reaction to a small spider."
+},
+{
+"w": "inexorable",
+"p": "adjective",
+"d": "Impossible to stop or prevent.",
+"e": "The inexorable growth of the laundry pile."
+},
+{
+"w": "abnegation",
+"p": "noun",
+"d": "The act of renouncing or rejecting something, especially one's own interests.",
+"e": "Washing everyone's dishes was an act of pure abnegation."
+},
+{
+"w": "ubiquitous",
+"p": "adjective",
+"d": "Present or found everywhere.",
+"e": "Ubiquitous dog hair."
+},
+{
+"w": "iconoclast",
+"p": "noun",
+"d": "A person who attacks cherished beliefs or institutions.",
+"e": "The iconoclast who puts pineapple on pizza."
+},
+{
+"w": "abditory",
+"p": "noun",
+"d": "A place for hiding or keeping valuables.",
+"e": "The abditory where the good snacks live."
+},
+{
+"w": "sequacious",
+"p": "adjective",
+"d": "Inclined to follow others without independent thought.",
+"e": "A sequacious vote for pizza, again."
+},
+{
+"w": "ineffable",
+"p": "adjective",
+"d": "Too great or extreme to be expressed in words.",
+"e": "The ineffable joy of a cancelled meeting."
+},
+{
+"w": "accismus",
+"p": "noun",
+"d": "Pretending to refuse something one actually wants.",
+"e": "Her 'no dessert for me' was pure accismus."
+},
+{
+"w": "nidificate",
+"p": "verb",
+"d": "To build a nest.",
+"e": "Birds nidificating in the gutter."
+},
+{
+"w": "bathos",
+"p": "noun",
+"d": "An abrupt, unintentionally comic shift from the serious to the trivial.",
+"e": "His speech on house unity ended in bathos: 'also, buy milk.'"
 }
 ]

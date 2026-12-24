@@ -175,11 +175,6 @@ export function timeAgo(iso: string, now: Date = new Date()): string {
   return d === 1 ? 'yesterday' : `${d} days ago`;
 }
 
-export function dayOfYear(tz: string | null | undefined, date?: Date): number {
-  const n = localNow(tz, date);
-  return daysBetween(ymd(n.y, 1, 1), ymd(n.y, n.m, n.d)) + 1;
-}
-
 export function greeting(hour: number): string {
   if (hour < 5) return 'Up late';
   if (hour < 12) return 'Good morning';

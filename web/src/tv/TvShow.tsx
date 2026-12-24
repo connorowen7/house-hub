@@ -2,7 +2,7 @@
 // rather than newer CSS (flex gap, inset, etc.) so it renders on older smart-TV browsers.
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { choreSections, choreViews, groupByPerson, type ChoreView } from '../lib/chores';
-import { clockParts, dayOfYear, eventLabel, prettyDate, relativeDays, timeAgo, todayStr, upcoming, type Occurrence } from '../lib/dates';
+import { clockParts, daysBetween, eventLabel, prettyDate, relativeDays, timeAgo, todayStr, upcoming, type Occurrence } from '../lib/dates';
 import { balances, fmtMoney, settle } from '../lib/money';
 import { mixed, photosForRound, photoUrl } from '../lib/photos';
 import { useHouse } from '../lib/store';
@@ -288,7 +288,8 @@ function HomeSlide({ now, weather }: { now: Date; weather: WeatherData | null })
   const clockDrift = useDrift(14, 60e3);
   const clock = clockParts(tz, now);
   const today = todayStr(tz, now);
-  const word = words[(dayOfYear(tz, now) - 1) % words.length];
+  // Counts days without restarting each year, so every word gets a turn. The list is ordered to keep similar words weeks apart.
+  const word = words[daysBetween('1970-01-01', today) % words.length];
   const dinner = t.dinner_pick.find((d) => d.date === today);
   const unit = house?.temp_unit || 'celsius';
 
